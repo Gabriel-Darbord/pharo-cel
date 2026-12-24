@@ -48,8 +48,9 @@ CELEntriesMap class >> searchLimit [
 CELEntriesMap >> asPharoValueIn: aRun [
 
 	| dictionary |
-	aRun spend: keys size.
+	aRun spend: (keys inject: keys size into: [ :sum :key | sum + key celReadingCost ]).
 	dictionary := Dictionary new: keys size.
+	aRun spend: (self collisionCostWith: dictionary capacity).
 	keys with: values do: [ :key :value | dictionary at: (key asPharoValueIn: aRun) put: (value asPharoValueIn: aRun) ].
 	^ dictionary
 ]
@@ -62,6 +63,38 @@ CELEntriesMap >> atKey: aKey in: aRun ifAbsent: aBlock [
 	^ index = 0
 		  ifTrue: [ aBlock value ]
 		  ifFalse: [ values at: index ]
+]
+
+{ #category : 'private' }
+CELEntriesMap >> collisionCostWith: aCapacity [
+	"Answer what it costs beside the usual cost to put my keys into a hash table of this capacity. It is 0 for nearly all maps. But the author of a rule can choose keys that all want the same place in the table. Then the time grows with the square of their number."
+
+	| steps usual reading |
+	usual := keys size * 10.
+	keys size < 100 ifTrue: [ ^ 0 ].
+	steps := self collisionsWith: aCapacity.
+	steps <= usual ifTrue: [ ^ 0 ].
+	reading := keys inject: 0 into: [ :largest :key | largest max: key celReadingCost ].
+	^ steps - usual * (reading + 1)
+]
+
+{ #category : 'private' }
+CELEntriesMap >> collisionsWith: aCapacity [
+	"Answer how many times a key of mine finds a place of a hash table taken, and takes a step to the next place. The order of the keys does not matter. So I count the keys that want each place, and go once around the table. The round before finds out how many keys go on from its end to its beginning."
+
+	| wanted waiting steps |
+	wanted := Array new: aCapacity withAll: 0.
+	keys do: [ :key |
+			| place |
+			place := key hash \\ aCapacity + 1.
+			wanted at: place put: (wanted at: place) + 1 ].
+	waiting := 0.
+	2 timesRepeat: [
+			steps := 0.
+			wanted do: [ :count |
+					waiting := waiting + count - 1 max: 0.
+					steps := steps + waiting ] ].
+	^ steps
 ]
 
 { #category : 'private' }

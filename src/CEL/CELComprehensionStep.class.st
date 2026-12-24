@@ -13,22 +13,28 @@ Class {
 	#instVars : [
 		'range',
 		'firstIndex',
-		'secondIndex'
+		'secondIndex',
+		'turnCost'
 	],
 	#category : 'CEL-Evaluation',
 	#package : 'CEL',
 	#tag : 'Evaluation'
 }
 
+{ #category : 'accessing' }
+CELComprehensionStep class >> turnCostFor: aCount [
+	"What one turn costs beside what its parts spend, when so many nodes are evaluated in it. Some parts, such as numbers and `&&`, spend nothing. Many of them take time too."
+
+	^ 1 + (aCount // 50)
+]
+
 { #category : 'private' }
 CELComprehensionStep >> bindElement: anInteger of: elements from: aValue in: aRun [
 
-	aRun spend: 1.
-	secondIndex
-		ifNil: [ aRun localAt: firstIndex put: (elements celElementAt: anInteger in: aRun) ]
-		ifNotNil: [
-				aRun localAt: firstIndex put: (aValue celFirstOf: elements at: anInteger in: aRun).
-				aRun localAt: secondIndex put: (aValue celSecondOf: elements at: anInteger in: aRun) ]
+	aRun spend: turnCost.
+	secondIndex ifNil: [ aRun localAt: firstIndex put: (elements celElementAt: anInteger in: aRun) ] ifNotNil: [
+			aRun localAt: firstIndex put: (aValue celFirstOf: elements at: anInteger in: aRun).
+			aRun localAt: secondIndex put: (aValue celSecondOf: elements at: anInteger in: aRun) ]
 ]
 
 { #category : 'accessing' }
@@ -41,6 +47,13 @@ CELComprehensionStep >> firstIndex [
 CELComprehensionStep >> firstIndex: anObject [
 
 	firstIndex := anObject
+]
+
+{ #category : 'initialization' }
+CELComprehensionStep >> initialize [
+
+	super initialize.
+	turnCost := 1
 ]
 
 { #category : 'accessing' }
@@ -65,6 +78,18 @@ CELComprehensionStep >> secondIndex [
 CELComprehensionStep >> secondIndex: anObject [
 
 	secondIndex := anObject
+]
+
+{ #category : 'accessing' }
+CELComprehensionStep >> turnCost [
+
+	^ turnCost
+]
+
+{ #category : 'accessing' }
+CELComprehensionStep >> turnCost: anInteger [
+
+	turnCost := anInteger
 ]
 
 { #category : 'evaluating' }

@@ -3,7 +3,7 @@ I estimate what a rule costs before it runs. The answer is a range: what a CELRu
 
 I follow the steps that a CELPlanner makes. My visit methods answer the CELShape of the value, and I keep the cost of each node.
 
-What I do not count: a set, or another collection that is no list, where the type says `dyn`; and a regular expression that finds many things and reads the rest of the text again after each of them. Both are counted while the rule runs, so the limit stops them.
+What I do not count: a set, or another collection that is no list, where the type says `dyn`; a regular expression that finds many things and reads the rest of the text again after each of them; and keys with the same hash in a map that becomes a dictionary. All of this is counted while the rule runs, so the limit stops them.
 
 ```smalltalk
 (CELEnvironment new
@@ -19,7 +19,8 @@ Class {
 		'hints',
 		'scope',
 		'costs',
-		'cost'
+		'cost',
+		'nodeCount'
 	],
 	#category : 'CEL-Limits',
 	#package : 'CEL',
@@ -37,6 +38,16 @@ CELCostEstimator class >> sizes: aDictionary [
 CELCostEstimator >> add: aRangeOrNumber [
 
 	cost := cost + aRangeOrNumber
+]
+
+{ #category : 'private' }
+CELCostEstimator >> add: aSize turnsDoing: aBlock [
+	"Add the cost of a loop. The block answers what the parts of one turn cost."
+
+	| before each |
+	before := nodeCount.
+	each := aBlock value.
+	self add: each + (CELComprehensionStep turnCostFor: nodeCount - before) * aSize
 ]
 
 { #category : 'private' }
@@ -103,16 +114,16 @@ CELCostEstimator >> initialize [
 
 	super initialize.
 	hints := CELSizeHints none.
-	scope := OrderedCollection new.
+	scope := CELScope new.
 	costs := IdentityDictionary new.
-	cost := CELRange exactly: 0
+	cost := CELRange exactly: 0.
+	nodeCount := 0
 ]
 
 { #category : 'private' }
 CELCostEstimator >> localShapeOf: aName [
 
-	scope reverseDo: [ :each | each key = aName ifTrue: [ ^ each value ] ].
-	^ nil
+	^ scope at: aName
 ]
 
 { #category : 'private' }
@@ -164,6 +175,7 @@ CELCostEstimator >> sizeOf: aShape filteredBy: aNode [
 CELCostEstimator >> visit: aNode [
 
 	| shape own |
+	nodeCount := nodeCount + 1.
 	own := self costOfAll: [ shape := super visit: aNode ].
 	costs at: aNode put: own.
 	self add: own.
@@ -193,13 +205,9 @@ CELCostEstimator >> visitBind: aNode [
 { #category : 'visiting' }
 CELCostEstimator >> visitBlock: aNode [
 
-	| names shapes |
-	names := OrderedCollection new.
-	shapes := OrderedCollection new.
-	aNode slots do: [ :slot |
-			self addSometimes: [ shapes add: (self with: names shapes: shapes do: [ self visit: slot ]) ].
-			names add: '@index' , names size printString ].
-	^ self with: names shapes: shapes do: [ self visit: aNode body ]
+	^ scope during: [
+			  aNode slotsWithNamesDo: [ :slot :name | self addSometimes: [ scope at: name put: (self visit: slot) ] ].
+			  self visit: aNode body ]
 ]
 
 { #category : 'visiting' }
@@ -224,10 +232,9 @@ CELCostEstimator >> visitCall: aNode [
 CELCostEstimator >> visitCollect: aNode [
 
 	^ self withVariablesOf: aNode do: [ :range |
-			  | each elements |
-			  each := self costOfElement: aNode do: [ :shape | elements := shape ].
-			  self add: each + 1 * range size.
-			  CELListShape size: (self sizeOf: range filteredBy: aNode) elements: (elements ifNil: [ scope last value ]) ]
+			  | elements |
+			  self add: range size turnsDoing: [ self costOfElement: aNode do: [ :shape | elements := shape ] ].
+			  CELListShape size: (self sizeOf: range filteredBy: aNode) elements: (elements ifNil: [ scope last ]) ]
 ]
 
 { #category : 'visiting' }
@@ -305,9 +312,8 @@ CELCostEstimator >> visitMap: aNode [
 CELCostEstimator >> visitMapEntries: aNode [
 
 	^ self withVariablesOf: aNode do: [ :range |
-			  | each value result |
-			  each := self costOfElement: aNode do: [ :shape | value := shape ].
-			  self add: each + 1 * range size.
+			  | value result |
+			  self add: range size turnsDoing: [ self costOfElement: aNode do: [ :shape | value := shape ] ].
 			  result := self
 				            mapOf: (self sizeOf: range filteredBy: aNode)
 				            keys: range firstVariable
@@ -342,12 +348,11 @@ CELCostEstimator >> visitQuantifier: aNode [
 	"Only `exists_one` always looks at all elements."
 
 	self withVariablesOf: aNode do: [ :range |
-			| each size |
-			each := self costOfAll: [ self visit: aNode condition ].
+			| size |
 			size := aNode kind = #existsOne
 				        ifTrue: [ range size ]
 				        ifFalse: [ (range size min: 1) or: range size ].
-			self add: each + 1 * size ].
+			self add: size turnsDoing: [ self costOfAll: [ self visit: aNode condition ] ] ].
 	^ CELSingleShape new
 ]
 
@@ -380,8 +385,9 @@ CELCostEstimator >> visitStruct: aNode [
 { #category : 'private' }
 CELCostEstimator >> with: names shapes: shapes do: aBlock [
 
-	names with: shapes do: [ :name :shape | scope add: name -> shape ].
-	^ [ aBlock value ] ensure: [ scope removeLast: names size ]
+	^ scope during: [
+			  names with: shapes do: [ :name :shape | scope at: name put: shape ].
+			  aBlock value ]
 ]
 
 { #category : 'private' }

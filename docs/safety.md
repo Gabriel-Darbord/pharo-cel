@@ -8,7 +8,7 @@ A rule can use the variables, the functions and the types of its environment. It
 
 ## It stops
 
-Everything that a rule does has a cost. Reading a variable or a field costs about 1, and so does a call of a simple function. Going through a text costs 1 for 10 characters. A loop pays for each element, and an operation on a long list pays for its length. The cost is taken *before* the work is done, so a rule cannot even begin something that is too large.
+Everything that a rule does has a cost. Reading a variable or a field costs about 1, and so does a call of a simple function. Going through a text costs 1 for 10 characters. A loop pays for each element, and more if thousands of numbers or operators are repeated in it. An operation on a long list pays for its length. The cost is taken *before* the work is done, so a rule cannot even begin something that is too large.
 
 When the cost is more than the limit, the rule stops. No operator of the rule can hide this.
 
@@ -51,7 +51,7 @@ environment
 	compile: 'roles.all(a, roles.all(b, a == b))'. "CELCostError: The rule can cost 60201, and the limit is 1000"
 ```
 
-The estimate does not replace the limit. In two cases a rule can cost more than its largest estimate. One is a search for *all* matches of a pattern such as `a(.*b)?`. The other is a set of your program in a variable of the type `dyn`. And your values can be longer than you said. The limit counts all of this while the rule runs.
+The estimate does not replace the limit. In three cases a rule can cost more than its largest estimate. The first is a search for *all* matches of a pattern such as `a(.*b)?`. The second is a set of your program in a variable of the type `dyn`. The third is a map whose keys were chosen to have the same hash in Pharo: it is slow to make a dictionary of it, for the result or for a function of your program. And your values can be longer than you said. The limit counts all of this while the rule runs.
 
 ## Other limits
 
@@ -80,11 +80,15 @@ The estimate does not replace the limit. In two cases a rule can cost more than 
 | 100,000 different regular expressions | stopped | 326 ms | 553 MB |
 | `(a+)+` on 65,536 characters | gives its value | 5 ms | 1 MB |
 | `a{1000}` repeated 1,000 times, 4 times over | refused | 1 ms | 0 MB |
+| Large maps whose keys have the same hash | stopped | 9 ms | 18 MB |
+| A loop over a list of 40,000 numbers in the text | stopped | 295 ms | 476 MB |
 | Doubles with very many digits | stopped | 505 ms | 754 MB |
 | 10,000 brackets in each other | refused | 0 ms | 0 MB |
 | A text of 1,000,000 characters | refused | 0 ms | 0 MB |
 
-The other rules in the list take less. The slowest operation that was found takes about 3 microseconds for a cost of 1, so a rule stops within about 3 seconds in the worst case. With a limit of 10,000 this is 30 milliseconds.
+The other rules in the list take less. The slowest operation that was found takes about 4 microseconds for a cost of 1. It looks for the file of a time zone that does not exist. So a rule stops within about 4 seconds in the worst case. With a limit of 10,000 this is 40 milliseconds.
+
+To compile a rule has no cost, but the text has a largest length, and the time grows with it. `CELLimitTest>>largeRules` has texts of nearly 100,000 characters that were written to be slow: 40,000 values in a `cel.block`, or names with hundreds of parts. The slowest text that was found took less than 1 second to compile. The estimate, which `estimateLimit:` needs too, took less than 1 second more.
 
 ## What is left for you
 

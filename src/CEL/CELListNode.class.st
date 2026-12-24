@@ -81,12 +81,13 @@ CELListNode >> listElements [
 
 { #category : 'accessing' }
 CELListNode >> optionalIndexes [
+	"A set, because each element is looked up in it."
 
 	^ optionalIndexes
 ]
 
 { #category : 'accessing' }
-CELListNode >> optionalIndexes: anObject [
+CELListNode >> optionalIndexes: aCollection [
 
-	optionalIndexes := anObject
+	optionalIndexes := aCollection asSet
 ]

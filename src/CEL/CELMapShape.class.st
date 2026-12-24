@@ -75,5 +75,5 @@ CELMapShape >> textCost [
 { #category : 'costs' }
 CELMapShape >> weight [
 
-	^ self zeroTo: keys weight + elements weight + 1 * size
+	^ self zeroTo: keys weight + keys equalityCost + elements weight + 1 * size
 ]

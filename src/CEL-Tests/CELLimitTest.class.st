@@ -58,6 +58,9 @@ CELLimitTest >> expensiveRules [
 		  ('comparing two long lists' -> 'sets.equivalent(lists.range(10000), lists.range(10000))').
 		  ('maps in a loop' -> 'lists.range(1000).all(a, lists.range(1000).transformMap(k, v, v).size() > 0)').
 		  ('long texts as keys' -> (doubled value: '"aaaaaaaa"' value: 'v + v' value: 13 value: 'lists.range(100000).all(a, {v: a}[v] == a)')).
+		  ('keys with the same hash, handed over' -> 'cel.bind(m, lists.range(13000).transformMapEntry(i, v, {v * 268435456: v}), lists.range(35).map(x, m))').
+		  ('long texts as keys, handed over' -> (doubled value: '"aaaaaaaa"' value: 'v + v' value: 13 value: 'lists.range(100000).map(a, {v: a})')).
+		  ('a loop over many numbers' -> ('lists.range(100000).all(a, [' , (',' join: (Array new: 40000 withAll: '1')) , '] != [])')).
 		  ('numbers with many digits' -> 'lists.range(100000).all(a, "%.100f".format([1.0e308]).size() > 0)').
 		  ('numbers with too many digits' -> '"%.1000000000f".format([1.0])').
 		  ('the smallest doubles' -> 'lists.range(300000).all(a, string(4.9e-324) != "")').
@@ -78,6 +81,23 @@ CELLimitTest >> isStopped: aRule [
 	| result |
 	result := aRule resultWith: #(  ).
 	^ result isCELValue not and: [ result kind = #limitExceeded ]
+]
+
+{ #category : 'examples' }
+CELLimitTest >> largeRules [
+	"Rules nearly as long as the parser allows, made to take as much time as possible to compile. Each one is an association of what it tries and its text."
+
+	| repeat |
+	repeat := [ :text :count | ',' join: (Array new: count withAll: text) ].
+	^ {
+		  ('a block with many slots' -> ('cel.block([' , (repeat value: '1' value: 40000) , '], cel.index(0))')).
+		  ('a block with many lists' -> ('cel.block([' , (repeat value: '[1]' value: 20000) , '], cel.index(0))')).
+		  ('fields of fields' -> ('[' , (repeat value: 'd' , ('' join: (Array new: 245 withAll: '.a')) value: 200) , ']')).
+		  ('optional elements' -> ('[' , (repeat value: '?optional.none()' value: 5800) , ']')).
+		  ('empty lists' -> ('[' , (repeat value: '[]' value: 33000) , ']')).
+		  ('calls' -> ('[' , (repeat value: '[]+[]' value: 16000) , ']')).
+		  ('operands' -> ('&&' join: (Array new: 33000 withAll: 'd'))).
+		  ('entries' -> ('{' , (',' join: ((1 to: 8000) collect: [ :index | index printString , ':1' ])) , '}')) }
 ]
 
 { #category : 'running' }
@@ -107,9 +127,11 @@ CELLimitTest >> testCostIsCountedBeforeTheWork [
 
 { #category : 'tests' }
 CELLimitTest >> testEstimateWarnsOfExpensiveRules [
-	"What is stopped when it runs could be refused before. The one exception is written in the comment of CELRule>>#estimatedCost."
+	"What is stopped when it runs could be refused before. The exceptions are written in the comment of CELRule>>#estimatedCost."
 
-	(self expensiveRules reject: [ :each | each key = 'searches that read the rest each time' ]) do: [ :each |
+	| exceptions |
+	exceptions := #( 'searches that read the rest each time' 'keys with the same hash, handed over' ).
+	self expensiveRules reject: [ :each | exceptions includes: each key ] thenDo: [ :each |
 			| rule |
 			rule := [ environment compile: each value ]
 				        on: CELCompilationError
@@ -128,6 +150,41 @@ CELLimitTest >> testExpensiveRulesAreStopped [
 			        [ (environment compile: each value) resultWith: #(  ) ]
 				        on: CELCompilationError
 				        do: [ :error | error return ] ] timeToRun.
+			self assert: time < 15 seconds description: each key , ' takes too long' ]
+]
+
+{ #category : 'tests' }
+CELLimitTest >> testKeysThatCollideAreCounted [
+	"All multiples of this number have the same hash in Pharo, so a dictionary looks at all the keys before it, for each of them."
+
+	| cost |
+	cost := [ :factor |
+	        (environment compile: ('lists.range(1000).transformMapEntry(i, v, \{v * {1}: v\})' format: { factor })) evaluateWith:
+		        #(  ) ].
+	self assert: (cost value: 268435456) cost > ((cost value: 1) cost + 400000).
+	self assert: (cost value: 268435456) result equals: ((0 to: 999) collect: [ :each | each * 268435456 -> each ]) asDictionary
+]
+
+{ #category : 'tests' }
+CELLimitTest >> testKeysThatCollideAreCountedInArguments [
+
+	| rule |
+	environment function: 'count(map<int, int>) -> int' do: [ :map | map size ].
+	rule := environment compile: 'cel.bind(m, lists.range(2000).transformMapEntry(i, v, {v * 268435456: v}), count(m))'.
+	self assert: (self isStopped: rule)
+]
+
+{ #category : 'tests' }
+CELLimitTest >> testLargeRulesCompileInTime [
+	"The time is generous, because the machine can be busy. Alone, each one takes about a second or less."
+
+	environment variable: 'd' type: 'dyn'.
+	self largeRules do: [ :each |
+			| rule time |
+			time := [
+				        rule := environment compile: each value.
+				        rule estimatedCost.
+				        rule explainWith: { ('d' -> true) } ] timeToRun.
 			self assert: time < 15 seconds description: each key , ' takes too long' ]
 ]
 
@@ -177,6 +234,14 @@ CELLimitTest >> testLimitStopsOtherFunctionsOfTheProgram [
 ]
 
 { #category : 'tests' }
+CELLimitTest >> testLongKeysAreCounted [
+	"To hash a text reads all of it."
+
+	self assert:
+		(self isStopped: (environment compile: ('lists.range(1000).map(x, \{"{1}": x\})' format: { (String new: 20000 withAll: $a) })))
+]
+
+{ #category : 'tests' }
 CELLimitTest >> testNoOperatorHidesTheLimit [
 
 	| expensive |
@@ -189,4 +254,19 @@ CELLimitTest >> testNoOperatorHidesTheLimit [
 		('[1].exists(y, ' , expensive , ') || true').
 		('[1, 2].exists(y, y == 2 || ' , expensive , ')') } do: [ :each |
 			self assert: each -> ((environment compile: each) resultWith: #(  )) kind equals: each -> #limitExceeded ]
+]
+
+{ #category : 'tests' }
+CELLimitTest >> testPartsWithoutACostAreCountedInALoop [
+	"A number or `&&` costs nothing, but a loop with thousands of them does."
+
+	| each |
+	#( '[{1}] != []' ',' '{1}' '&&' 'cel.block([{1}], true)' ',' ) pairsDo: [ :text :separator |
+			| rule evaluation |
+			each := text format: { (separator join: (Array new: 5000 withAll: 'true')) }.
+			rule := environment compile: 'lists.range(100).all(x, ' , each , ')'.
+			evaluation := rule evaluateWith: #(  ).
+			self assert: evaluation result.
+			self assert: evaluation cost > 10000.
+			self assert: evaluation cost <= rule estimatedCost largest ]
 ]

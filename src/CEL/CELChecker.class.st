@@ -78,8 +78,7 @@ CELChecker >> listOf: aType [
 CELChecker >> localTypeOf: aName [
 	"Answer nil if there is no such local variable."
 
-	scope reverseDo: [ :each | each key = aName ifTrue: [ ^ each value ] ].
-	^ nil
+	^ scope at: aName
 ]
 
 { #category : 'literals' }
@@ -99,7 +98,7 @@ CELChecker >> setEnvironment: anEnvironment source: aString [
 
 	environment := anEnvironment.
 	source := aString.
-	scope := OrderedCollection new.
+	scope := CELScope new.
 	checked := OrderedCollection new.
 	matcher := CELTypeMatcher new.
 	matcher whenTooLarge: [ self signal: 'The types are too large' at: checked last ]
@@ -231,13 +230,9 @@ CELChecker >> visitBind: aNode [
 CELChecker >> visitBlock: aNode [
 	"Each slot can use those before it."
 
-	| names types |
-	names := OrderedCollection new.
-	types := OrderedCollection new.
-	aNode slots do: [ :slot |
-			types add: (self withAll: names types: types do: [ self visit: slot ]).
-			names add: '@index' , names size printString ].
-	^ self withAll: names types: types do: [ self visit: aNode body ]
+	^ scope during: [
+			  aNode slotsWithNamesDo: [ :slot :name | scope at: name put: (self visit: slot) ].
+			  self visit: aNode body ]
 ]
 
 { #category : 'visiting' }
@@ -422,8 +417,9 @@ CELChecker >> with: aName type: aType do: aBlock [
 CELChecker >> withAll: names types: types do: aBlock [
 	"Answer the value of the block, in which the names are local variables."
 
-	names with: types do: [ :name :type | scope add: name -> type ].
-	^ [ aBlock value ] ensure: [ scope removeLast: names size ]
+	^ scope during: [
+			  names with: types do: [ :name :type | scope at: name put: type ].
+			  aBlock value ]
 ]
 
 { #category : 'comprehensions' }

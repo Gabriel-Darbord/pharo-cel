@@ -52,3 +52,10 @@ CELBlockNode >> slots: anObject [
 
 	slots := anObject
 ]
+
+{ #category : 'enumerating' }
+CELBlockNode >> slotsWithNamesDo: aBlock [
+	"The block gets each slot and the name of its variable: `cel.index(0)` stands for `@index0`."
+
+	slots withIndexDo: [ :slot :index | aBlock value: slot value: '@index' , (index - 1) printString ]
+]

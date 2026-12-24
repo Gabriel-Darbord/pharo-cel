@@ -55,7 +55,7 @@ CELRule >> environment [
 CELRule >> estimatedCost [
 	"Answer a CELRange for what one evaluation costs, before it runs. Nothing is known about a rule whose types were not checked.
 
-	The smallest number holds if no part of the rule fails. The largest number holds for values that are not larger than the environment says: see CELEnvironment>>#sizeOf:atMost:. There are two exceptions. A search for all matches of a pattern such as `a(.*b)?`, which reads the rest of the text again after each match, can cost more. And so can a set that the program gives where the type is `dyn`, because it becomes a list each time."
+	The smallest number holds if no part of the rule fails. The largest number holds for values that are not larger than the environment says: see CELEnvironment>>#sizeOf:atMost:. There are three exceptions. A search for all matches of a pattern such as `a(.*b)?`, which reads the rest of the text again after each match, can cost more. And so can a set that the program gives where the type is `dyn`, because it becomes a list each time. The third one is a map whose keys have the same hash in Pharo, when it becomes a dictionary."
 
 	^ node type ifNil: [ CELRange any ] ifNotNil: [ self estimator cost ]
 ]

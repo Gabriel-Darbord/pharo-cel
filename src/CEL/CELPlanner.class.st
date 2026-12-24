@@ -12,7 +12,8 @@ Class {
 		'environment',
 		'variables',
 		'scope',
-		'localCount'
+		'localCount',
+		'nodeCount'
 	],
 	#category : 'CEL-Evaluation',
 	#package : 'CEL',
@@ -26,28 +27,31 @@ CELPlanner class >> for: anEnvironment [
 ]
 
 { #category : 'visiting - macros' }
-CELPlanner >> bind: namesAndValues body: aBody at: aNode [
+CELPlanner >> bind: aName to: aNode [
+	"The name stands for the value of the node from here on. Answer the index of the local variable."
 
-	| locals indexes body |
-	locals := OrderedCollection new.
-	indexes := OrderedCollection new.
-	namesAndValues pairsDo: [ :name :value |
-			| step index |
-			step := self with: locals do: [ self visit: value ].
-			index := self newLocal.
-			indexes add: index.
-			locals add: name -> [
-					CELLazyStep new
-						index: index;
-						value: step;
-						yourself ] ].
-	body := self with: locals do: [ self visit: aBody ].
-	^ self
-		  place: (CELBindStep new
-				   indexes: indexes asArray;
-				   body: body;
-				   yourself)
-		  at: aNode
+	| step index |
+	step := self visit: aNode.
+	index := self newLocal.
+	scope at: aName put: [
+			CELLazyStep new
+				index: index;
+				value: step;
+				yourself ].
+	^ index
+]
+
+{ #category : 'private - scope' }
+CELPlanner >> declareLocal: aName [
+	"Answer the index of a new local variable, which the name stands for from here on."
+
+	| index |
+	index := self newLocal.
+	scope at: aName put: [
+			CELLocalStep new
+				index: index;
+				yourself ].
+	^ index
 ]
 
 { #category : 'private' }
@@ -86,13 +90,10 @@ CELPlanner >> indexOfVariable: aVariable [
 			  variables size ]
 ]
 
-{ #category : 'private - scope' }
-CELPlanner >> local: aName index: anInteger [
+{ #category : 'private' }
+CELPlanner >> indexesOfOptional: entries [
 
-	^ aName -> [
-		  CELLocalStep new
-			  index: anInteger;
-			  yourself ]
+	^ ((1 to: entries size) select: [ :index | (entries at: index) isOptional ]) asSet
 ]
 
 { #category : 'accessing' }
@@ -105,8 +106,7 @@ CELPlanner >> localCount [
 CELPlanner >> localNamed: aName [
 	"Answer a block that makes the step for the innermost local variable, or nil."
 
-	scope reverseDo: [ :each | each key = aName ifTrue: [ ^ each value ] ].
-	^ nil
+	^ scope at: aName
 ]
 
 { #category : 'private - scope' }
@@ -139,12 +139,15 @@ CELPlanner >> place: aStep at: aNode [
 CELPlanner >> plan: aStep forComprehension: aNode do: aBlock [
 	"Evaluate the block while the variables of the comprehension are known."
 
-	| locals |
 	aStep range: (self visit: aNode range).
-	locals := aNode variables collect: [ :name | self local: name index: self newLocal ].
-	aStep firstIndex: localCount - aNode variables size + 1.
-	aNode variables size = 2 ifTrue: [ aStep secondIndex: localCount ].
-	self with: locals do: aBlock.
+	scope during: [
+			| indexes before |
+			indexes := aNode variables collect: [ :name | self declareLocal: name ].
+			aStep firstIndex: indexes first.
+			indexes size = 2 ifTrue: [ aStep secondIndex: indexes last ].
+			before := nodeCount.
+			aBlock value.
+			aStep turnCost: (CELComprehensionStep turnCostFor: nodeCount - before) ].
 	^ self place: aStep at: aNode
 ]
 
@@ -156,13 +159,25 @@ CELPlanner >> plan: aStep transformationOf: aNode [
 			  aNode transform ifNotNil: [ :transform | aStep transform: (self visit: transform) ] ]
 ]
 
+{ #category : 'visiting - macros' }
+CELPlanner >> planBody: aBody with: indexes at: aNode [
+
+	^ self
+		  place: (CELBindStep new
+				   indexes: indexes;
+				   body: (self visit: aBody);
+				   yourself)
+		  at: aNode
+]
+
 { #category : 'initialization' }
 CELPlanner >> setEnvironment: anEnvironment [
 
 	environment := anEnvironment.
 	variables := OrderedCollection new.
-	scope := OrderedCollection new.
-	localCount := 0
+	scope := CELScope new.
+	localCount := 0.
+	nodeCount := 0
 ]
 
 { #category : 'planning' }
@@ -205,27 +220,30 @@ CELPlanner >> undeclared: aName [
 ]
 
 { #category : 'visiting' }
+CELPlanner >> visit: aNode [
+
+	nodeCount := nodeCount + 1.
+	^ super visit: aNode
+]
+
+{ #category : 'visiting' }
 CELPlanner >> visitBind: aNode [
 
-	^ self
-		  bind: {
-				  aNode name.
-				  aNode value }
-		  body: aNode body
-		  at: aNode
+	^ scope during: [
+			  | index |
+			  index := self bind: aNode name to: aNode value.
+			  self planBody: aNode body with: { index } at: aNode ]
 ]
 
 { #category : 'visiting' }
 CELPlanner >> visitBlock: aNode [
 	"Each slot can use those before it."
 
-	^ self
-		  bind: (aNode slots withIndexCollect: [ :slot :index |
-					   {
-						   ('@index' , (index - 1) printString).
-						   slot } ]) flattened
-		  body: aNode body
-		  at: aNode
+	^ scope during: [
+			  | indexes |
+			  indexes := OrderedCollection new.
+			  aNode slotsWithNamesDo: [ :slot :name | indexes add: (self bind: name to: slot) ].
+			  self planBody: aNode body with: indexes asArray at: aNode ]
 ]
 
 { #category : 'visiting' }
@@ -318,7 +336,7 @@ CELPlanner >> visitMap: aNode [
 		  place: (CELMapStep new
 				   keys: (aNode entries collect: [ :entry | self visit: entry key ] as: Array);
 				   values: (aNode entries collect: [ :entry | self visit: entry value ] as: Array);
-				   optionalIndexes: ((1 to: aNode entries size) select: [ :index | (aNode entries at: index) isOptional ]);
+				   optionalIndexes: (self indexesOfOptional: aNode entries);
 				   yourself)
 		  at: aNode
 ]
@@ -336,14 +354,15 @@ CELPlanner >> visitMapEntries: aNode [
 { #category : 'visiting' }
 CELPlanner >> visitOptionalMap: aNode [
 
-	| step index |
+	| step |
 	step := CELOptionalMapStep new.
 	step
 		target: (self visit: aNode target);
 		isFlat: aNode isFlat.
-	index := self newLocal.
-	step index: index.
-	self with: { (self local: aNode name index: index) } do: [ step body: (self visit: aNode body) ].
+	scope during: [
+			step
+				index: (self declareLocal: aNode name);
+				body: (self visit: aNode body) ].
 	^ self place: step at: aNode
 ]
 
@@ -402,15 +421,7 @@ CELPlanner >> visitStruct: aNode [
 				   message: message;
 				   fields: (entries collect: [ :entry | entry key ]);
 				   values: (entries collect: [ :entry | self visit: entry value ]);
-				   optionalIndexes: ((1 to: entries size) select: [ :index | (entries at: index) isOptional ]);
+				   optionalIndexes: (self indexesOfOptional: entries);
 				   yourself)
 		  at: aNode
-]
-
-{ #category : 'private - scope' }
-CELPlanner >> with: names do: aBlock [
-	"Evaluate the block while each name stands for a local variable. Each association gives a name and a block that answers its step."
-
-	scope addAll: names.
-	^ [ aBlock value ] ensure: [ scope removeLast: names size ]
 ]

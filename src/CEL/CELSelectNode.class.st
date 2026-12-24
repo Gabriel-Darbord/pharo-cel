@@ -14,7 +14,8 @@ Class {
 		'operand',
 		'field',
 		'isOptional',
-		'reference'
+		'reference',
+		'qualifiedName'
 	],
 	#category : 'CEL-Tree',
 	#package : 'CEL',
@@ -90,9 +91,10 @@ CELSelectNode >> precedence [
 
 { #category : 'accessing' }
 CELSelectNode >> qualifiedName [
+	"I keep my name, because a rule can have one with hundreds of parts, and each part is asked for the name that ends with it."
 
 	isOptional ifTrue: [ ^ nil ].
-	^ operand qualifiedName ifNotNil: [ :prefix | prefix , '.' , field ]
+	^ qualifiedName ifNil: [ qualifiedName := operand qualifiedName ifNotNil: [ :prefix | prefix , '.' , field ] ]
 ]
 
 { #category : 'accessing' }
