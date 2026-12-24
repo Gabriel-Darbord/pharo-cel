@@ -33,6 +33,15 @@ CELParserTest >> assert: aText printsAs: anotherText [
 	self assert: (CELParser parse: printed) printString equals: anotherText
 ]
 
+{ #category : 'asserting' }
+CELParserTest >> assertPrintsForReading: aText [
+	"What is printed must mean the same when it is read again. A text that cannot be read says nothing about printing."
+
+	| printed |
+	printed := ([ CELParser parse: aText ] on: CELSyntaxError do: [ ^ self ]) printString.
+	self assert: (CELParser parse: printed) printString equals: printed
+]
+
 { #category : 'tests - texts' }
 CELParserTest >> testBytes [
 
@@ -319,6 +328,13 @@ CELParserTest >> testPrintOtherLiterals [
 	self assert: '.a.b{c: 1, ?`d-e`: 2}' printsAs: '.a.b{c: 1, ?`d-e`: 2}'
 ]
 
+{ #category : 'tests' }
+CELParserTest >> testPrintRandomRules [
+
+	(CELComparedCase casesIn: (CELRepository fileNamed: 'conformance/cel-go/expressions.jsonl')) do: [ :case |
+		self assertPrintsForReading: case expression ]
+]
+
 { #category : 'tests - printing' }
 CELParserTest >> testPrintTexts [
 
@@ -326,6 +342,14 @@ CELParserTest >> testPrintTexts [
 	self assert: 'r"\d"' printsAs: '"\\d"'.
 	self assert: '"\u0001\x7f"' printsAs: '"\x01\x7F"'.
 	self assert: 'b"a\xffb"' printsAs: 'b"a\xFFb"'
+]
+
+{ #category : 'tests' }
+CELParserTest >> testPrintTheRulesOfTheOfficialSuite [
+
+	| suite |
+	suite := CELConformanceSuite new.
+	suite fileNames do: [ :name | (suite casesOf: name) do: [ :case | self assertPrintsForReading: case expression ] ]
 ]
 
 { #category : 'tests - names' }

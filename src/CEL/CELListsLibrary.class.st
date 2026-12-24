@@ -192,7 +192,7 @@ CELListsLibrary >> rangeCost: shapes [
 
 	| maximum |
 	maximum := self class maximumRange.
-	^ shapes first constant
+	^ (shapes first constantOf: CELType int)
 		  ifNil: [ CELRange from: 0 to: maximum ]
 		  ifNotNil: [ :number | CELRange exactly: ((number max: 0) min: maximum) ]
 ]

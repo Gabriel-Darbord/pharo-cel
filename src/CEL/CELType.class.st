@@ -557,19 +557,16 @@ CELType >> valueOf: anObject named: aName in: aRun [
 	"Answer the value of CEL for an object of the program that is declared as one of me, or a failure if it is something else."
 
 	| value |
-	value := anObject asCELValueIn: aRun.
+	value := self == Uint
+		         ifTrue: [ anObject asCELUnsignedValueIn: aRun ]
+		         ifFalse: [ anObject asCELValueIn: aRun ].
 	value isCELValue ifFalse: [ ^ value ].
 	(self accepts: value celType) ifTrue: [
 			^ self hasNumbersToConvert
 				  ifTrue: [ self convertPartsOf: value named: aName in: aRun ]
 				  ifFalse: [ value ] ].
 	(value isNil and: [ self isNullable ]) ifTrue: [ ^ nil ].
-	value celNumber ifNotNil: [ :number |
-			self == Uint ifTrue: [
-					^ number isInteger
-						  ifTrue: [ number checkedAsCELUint ]
-						  ifFalse: [ self mismatch: value named: aName ] ].
-			self == Double ifTrue: [ ^ number asFloat ] ].
+	self == Double ifTrue: [ value celNumber ifNotNil: [ :number | ^ number asFloat ] ].
 	^ self mismatch: value named: aName
 ]
 

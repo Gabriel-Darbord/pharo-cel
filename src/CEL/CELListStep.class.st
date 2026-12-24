@@ -44,31 +44,37 @@ CELListStep >> optionalIndexes: anObject [
 { #category : 'private' }
 CELListStep >> optionalValueIn: aRun [
 
-	| values |
+	| values unknown |
 	values := OrderedCollection new.
 	elements withIndexDo: [ :element :index |
 			| value |
 			value := element valueIn: aRun.
-			value isCELValue ifFalse: [ ^ value ].
-			(optionalIndexes includes: index)
-				ifFalse: [ values add: value ]
+			value isCELValue
+				ifFalse: [
+						value isFailure ifTrue: [ ^ value ].
+						unknown := self unknownOf: value with: unknown ]
 				ifTrue: [
-						value celType == CELType optional ifFalse: [ ^ self noOverloadOf: '[?]' for: { value } ].
-						value ifPresent: [ :present | values add: present ] ifNone: [  ] ] ].
-	^ values asArray
+						(optionalIndexes includes: index)
+							ifFalse: [ values add: value ]
+							ifTrue: [
+									value celType == CELType optional ifFalse: [ ^ self noOverloadOf: '[?]' for: { value } ].
+									value ifPresent: [ :present | values add: present ] ifNone: [ ] ] ] ].
+	^ unknown ifNil: [ values asArray ]
 ]
 
 { #category : 'evaluating' }
 CELListStep >> valueIn: aRun [
 
-	| values |
+	| values unknown |
 	aRun spend: 10.
 	optionalIndexes ifNotEmpty: [ ^ self optionalValueIn: aRun ].
 	values := Array new: elements size.
 	1 to: elements size do: [ :index |
 			| value |
 			value := (elements at: index) valueIn: aRun.
-			value isCELValue ifFalse: [ ^ value ].
+			value isCELValue ifFalse: [
+					value isFailure ifTrue: [ ^ value ].
+					unknown := self unknownOf: value with: unknown ].
 			values at: index put: value ].
-	^ values
+	^ unknown ifNil: [ values ]
 ]

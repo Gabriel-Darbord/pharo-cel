@@ -43,6 +43,15 @@ CELConversionLibrary >> cannotConvert: aString to: aType [
 				   aType runtimeName })
 ]
 
+{ #category : 'costs' }
+CELConversionLibrary >> decodedSize: shapes [
+	"One to four bytes become one character."
+
+	| size |
+	size := shapes first size.
+	^ CELRange from: (size smallest / 4) ceiling to: size largest
+]
+
 { #category : 'numbers' }
 CELConversionLibrary >> doubleFromNumber: aNumber [
 
@@ -55,7 +64,11 @@ CELConversionLibrary >> doubleFromNumber: aNumber [
 CELConversionLibrary >> doubleFromString: aString [
 
 	<cel: 'double(string) -> double' cost: #conversionCost:>
-	^ (CELDoubleFormat read: aString) ifNil: [ self cannotConvert: aString to: CELType double ]
+	| double |
+	double := (CELDoubleFormat read: aString) ifNil: [ ^ self cannotConvert: aString to: CELType double ].
+	^ (double isInfinite and: [ aString anySatisfy: [ :character | character isDigit ] ])
+		  ifTrue: [ CELFailure overflow: CELType double ]
+		  ifFalse: [ double ]
 ]
 
 { #category : 'time' }
@@ -160,7 +173,7 @@ CELConversionLibrary >> stringFromBool: aBoolean [
 { #category : 'texts' }
 CELConversionLibrary >> stringFromBytes: aByteArray [
 
-	<cel: 'string(bytes) -> string' cost: #textCost: size: #firstSize:>
+	<cel: 'string(bytes) -> string' cost: #textCost: size: #decodedSize:>
 	^ (CELUTF8 decode: aByteArray) ifNil: [ CELFailure kind: #invalidArgument message: 'The bytes are not valid UTF-8' ]
 ]
 

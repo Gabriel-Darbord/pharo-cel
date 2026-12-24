@@ -141,10 +141,15 @@ CELStandardLibrary >> int: anInteger minus: anotherInteger [
 
 { #category : 'arithmetic' }
 CELStandardLibrary >> int: anInteger modulo: anotherInteger [
+	"The smallest integer divided by -1 is an overflow. As in cel-go, its remainder is one too, although it is zero."
 
 	<cel: '_%_(int, int) -> int'>
+	| quotient |
 	anotherInteger = 0 ifTrue: [ ^ self modulusByZero ].
-	^ anInteger rem: anotherInteger
+	quotient := (anInteger quo: anotherInteger) checkedAsCELInt.
+	^ quotient isCELValue
+		  ifTrue: [ anInteger rem: anotherInteger ]
+		  ifFalse: [ quotient ]
 ]
 
 { #category : 'arithmetic' }

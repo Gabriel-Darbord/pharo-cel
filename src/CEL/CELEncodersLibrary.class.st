@@ -28,10 +28,10 @@ CELEncodersLibrary >> decode: aString [
 
 { #category : 'private' }
 CELEncodersLibrary >> decode: aString lastDigits: aPair [
-	"The signs `=` at the end can be there or not, but not in a wrong number."
+	"The signs `=` at the end can be there or not, but not in a wrong number. Ends of lines are skipped: long texts are often cut in lines."
 
 	| text bits count |
-	text := self withoutPadding: aString.
+	text := self withoutPadding: (aString reject: [ :character | character = Character cr or: [ character = Character lf ] ]).
 	text size \\ 4 = 1 ifTrue: [ ^ self wrongText ].
 	bits := 0.
 	count := 0.

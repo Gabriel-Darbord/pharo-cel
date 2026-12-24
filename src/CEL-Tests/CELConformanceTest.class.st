@@ -203,6 +203,22 @@ CELConformanceTest >> testTypeDeduction [
 ]
 
 { #category : 'tests' }
+CELConformanceTest >> testWhatIsLeftOut [
+	"The tests that use messages which the suite defines itself. The page docs/conformance.md has the same numbers."
+
+	| suite leftOut |
+	suite := CELConformanceSuite new.
+	leftOut := Dictionary new.
+	suite fileNames do: [ :name |
+			| count |
+			count := (suite casesOf: name) count: [ :case | suite isException: case ].
+			count = 0 ifFalse: [ leftOut at: name put: count ] ].
+	self assert: leftOut equals: (Dictionary newFromPairs:
+			 #( 'block_ext' 12 'comparisons' 44 'dynamic' 154 'enums' 39 'optionals' 11 'parse' 26 'proto2' 106 'proto2_ext' 18 'proto3'
+			    126 'sets_ext' 12 'string_ext' 3 'type_deduction' 37 'wrappers' 36 ))
+]
+
+{ #category : 'tests' }
 CELConformanceTest >> testWrappers [
 
 	self assertAllPassIn: 'wrappers'

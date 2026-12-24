@@ -161,10 +161,13 @@ CELRegexLibrary >> regexWithOneGroupFor: aPattern readingTimes: anInteger in: aR
 CELRegexLibrary >> replacedSize: shapes [
 	"A reference such as `\0` in the replacement can stand for the whole text."
 
-	| text replacement |
-	text := shapes first size largest.
-	replacement := shapes third size largest.
-	^ CELRange from: 0 to: text + (text + 1 * (replacement + (text * (replacement // 2))))
+	| text replacement references |
+	text := self firstSizeOrLess: shapes.
+	replacement := shapes third size.
+	references := replacement isLimited
+		              ifTrue: [ replacement largest // 2 ]
+		              ifFalse: [ replacement ].
+	^ (text + (text + 1 * (replacement + (text * references)))) orNothing
 ]
 
 { #category : 'spending rules' }

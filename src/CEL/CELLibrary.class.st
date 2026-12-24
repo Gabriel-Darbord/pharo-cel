@@ -242,7 +242,7 @@ CELLibrary >> patternCost: sizes [
 CELLibrary >> patternGrowthCost: shapes [
 	"A pattern such as `a{1000}` costs more than its size says. A pattern that is not known can be as large as the library allows."
 
-	^ (self costOfReading: shapes first size with: (self growthOfPattern: shapes second constant)) ceiling
+	^ (self costOfReading: shapes first size with: (self growthOfPattern: (shapes second constantOf: CELType string))) ceiling
 ]
 
 { #category : 'accessing' }

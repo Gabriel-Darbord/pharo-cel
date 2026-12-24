@@ -33,11 +33,29 @@ CELEstimateTest >> setUp [
 ]
 
 { #category : 'tests' }
+CELEstimateTest >> testArgumentsOfAnUnknownType [
+	"The number or the text is known, but the function wants something else."
+
+	#( 'size(lists.range(dyn("a")))' '"a".matches(dyn(1e300))' 'regex.replace("a", "b" + "", "c" + "")' ) do: [ :text |
+			| rule |
+			rule := CELEnvironment extended compile: text.
+			self assert: rule estimatedCost largest >= (rule evaluateWith: #(  )) cost ]
+]
+
+{ #category : 'tests' }
 CELEstimateTest >> testBranches [
 	"Only one branch of a condition runs, and the second operand of a logical operator can be left out."
 
 	self assert: (self estimateOf: 'number > 1 ? 1 : number + number + number') equals: (CELRange from: 2 to: 7).
 	self assert: (self estimateOf: 'number > 1 && number > 2') equals: (CELRange from: 2 to: 4)
+]
+
+{ #category : 'tests' }
+CELEstimateTest >> testBytesBecomeFewerCharacters [
+
+	| rule |
+	rule := CELEnvironment new compile: 'string(b"\xc3\xa9\xc3\xa9") + "ab" == ""'.
+	self assert: rule estimatedCost smallest <= (rule evaluateWith: #(  )) cost
 ]
 
 { #category : 'tests' }

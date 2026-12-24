@@ -45,28 +45,34 @@ CELMapStep >> optionalIndexes: anObject [
 { #category : 'evaluating' }
 CELMapStep >> valueIn: aRun [
 
-	| mapKeys mapValues |
+	| mapKeys mapValues unknown |
 	aRun spend: 30.
 	mapKeys := OrderedCollection new: keys size.
 	mapValues := OrderedCollection new: keys size.
 	1 to: keys size do: [ :index |
 			| key value |
 			key := (keys at: index) valueIn: aRun.
-			key isCELValue ifFalse: [ ^ key ].
+			key isCELValue ifFalse: [
+					key isFailure ifTrue: [ ^ key ].
+					unknown := self unknownOf: key with: unknown ].
 			value := (values at: index) valueIn: aRun.
-			value isCELValue ifFalse: [ ^ value ].
-			(optionalIndexes includes: index)
+			value isCELValue
 				ifFalse: [
-						mapKeys add: key.
-						mapValues add: value ]
+						value isFailure ifTrue: [ ^ value ].
+						unknown := self unknownOf: value with: unknown ]
 				ifTrue: [
-						value celType == CELType optional ifFalse: [ ^ self noOverloadOf: '{?}' for: { value } ].
-						value
-							ifPresent: [ :present |
+						(optionalIndexes includes: index)
+							ifFalse: [
 									mapKeys add: key.
-									mapValues add: present ]
-							ifNone: [  ] ] ].
-	^ self mapWithKeys: mapKeys asArray values: mapValues asArray in: aRun
+									mapValues add: value ]
+							ifTrue: [
+									value celType == CELType optional ifFalse: [ ^ self noOverloadOf: '{?}' for: { value } ].
+									value
+										ifPresent: [ :present |
+												mapKeys add: key.
+												mapValues add: present ]
+										ifNone: [ ] ] ] ].
+	^ unknown ifNil: [ self mapWithKeys: mapKeys asArray values: mapValues asArray in: aRun ]
 ]
 
 { #category : 'accessing' }

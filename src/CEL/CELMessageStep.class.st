@@ -49,18 +49,23 @@ CELMessageStep >> put: aValue at: aField in: aDictionary [
 { #category : 'evaluating' }
 CELMessageStep >> valueIn: aRun [
 
-	| found result |
+	| found result unknown |
 	aRun spend: 40.
 	found := OrderedDictionary new.
 	1 to: values size do: [ :index |
 			| value |
 			value := (values at: index) valueIn: aRun.
-			value isCELValue ifFalse: [ ^ value ].
-			(optionalIndexes includes: index)
-				ifFalse: [ self put: value at: (fields at: index) in: found ]
+			value isCELValue
+				ifFalse: [
+						value isFailure ifTrue: [ ^ value ].
+						unknown := self unknownOf: value with: unknown ]
 				ifTrue: [
-						value celType == CELType optional ifFalse: [ ^ self noOverloadOf: '{?}' for: { value } ].
-						value ifPresent: [ :present | self put: present at: (fields at: index) in: found ] ifNone: [  ] ] ].
+						(optionalIndexes includes: index)
+							ifFalse: [ self put: value at: (fields at: index) in: found ]
+							ifTrue: [
+									value celType == CELType optional ifFalse: [ ^ self noOverloadOf: '{?}' for: { value } ].
+									value ifPresent: [ :present | self put: present at: (fields at: index) in: found ] ifNone: [ ] ] ] ].
+	unknown ifNotNil: [ ^ unknown ].
 	result := message valueWith: found in: aRun.
 	^ result isCELValue
 		  ifTrue: [ result ]

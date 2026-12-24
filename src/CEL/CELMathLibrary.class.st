@@ -72,7 +72,8 @@ CELMathLibrary >> choose: aSelector from: aCollection in: aRun [
 			| element |
 			element := self element: index of: aCollection in: aRun.
 			element celNumber ifNil: [ ^ CELFailure noOverloadOf: 'math.greatest or math.least' for: { element celType } ].
-			best := best ifNil: [ element ] ifNotNil: [ self perform: aSelector with: best with: element ] ].
+			best := best ifNil: [ element ] ifNotNil: [ self perform: aSelector with: best with: element ].
+			best isCELValue ifFalse: [ ^ best ] ].
 	^ best
 ]
 
@@ -116,6 +117,7 @@ CELMathLibrary >> greatestOf: aNumber and: anotherNumber [
 	<cel: 'math.@max(double, uint) -> dyn'>
 	<cel: 'math.@max(uint, int) -> dyn'>
 	<cel: 'math.@max(uint, double) -> dyn'>
+	(aNumber celNumber isNaN or: [ anotherNumber celNumber isNaN ]) ifTrue: [ ^ self invalid: 'NaN has no order' ].
 	^ (self is: aNumber below: anotherNumber)
 		  ifTrue: [ anotherNumber ]
 		  ifFalse: [ aNumber ]
@@ -211,6 +213,7 @@ CELMathLibrary >> leastOf: aNumber and: anotherNumber [
 	<cel: 'math.@min(double, uint) -> dyn'>
 	<cel: 'math.@min(uint, int) -> dyn'>
 	<cel: 'math.@min(uint, double) -> dyn'>
+	(aNumber celNumber isNaN or: [ anotherNumber celNumber isNaN ]) ifTrue: [ ^ self invalid: 'NaN has no order' ].
 	^ (self is: anotherNumber below: aNumber)
 		  ifTrue: [ anotherNumber ]
 		  ifFalse: [ aNumber ]
@@ -252,7 +255,7 @@ CELMathLibrary >> round: aFloat with: aBlock [
 	| result |
 	(aFloat isFinite and: [ aFloat abs < 4503599627370496.0 ]) ifFalse: [ ^ aFloat ].
 	result := (aBlock value: aFloat) asFloat.
-	^ (result = 0.0 and: [ aFloat sign < 0 ])
+	^ (result = 0.0 and: [ aFloat signBit = 1 ])
 		  ifTrue: [ Float negativeZero ]
 		  ifFalse: [ result ]
 ]
@@ -287,14 +290,16 @@ CELMathLibrary >> shiftRight: anInteger by: aCount to: aBlock [
 
 { #category : 'functions' }
 CELMathLibrary >> signOf: aNumber [
+	"The sign of -0.0 is 0.0."
 
 	<cel: 'math.sign(double) -> double'>
 	<cel: 'math.sign(int) -> int'>
 	<cel: 'math.sign(uint) -> uint'>
 	aNumber celType == CELType int ifTrue: [ ^ aNumber sign ].
 	aNumber celType == CELType uint ifTrue: [ ^ CELUnsigned value: aNumber value sign ].
-	^ (aNumber isNaN or: [ aNumber = 0.0 ])
-		  ifTrue: [ aNumber ]
+	aNumber isNaN ifTrue: [ ^ aNumber ].
+	^ aNumber = 0.0
+		  ifTrue: [ 0.0 ]
 		  ifFalse: [ aNumber sign asFloat ]
 ]
 

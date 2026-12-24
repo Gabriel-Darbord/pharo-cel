@@ -40,17 +40,17 @@ CELShape >> addedTo: anEitherShape [
 	^ anEitherShape with: self
 ]
 
-{ #category : 'accessing' }
-CELShape >> constant [
-	"The number or the text that I am, or nil if it is not known."
-
-	^ constant
-]
-
 { #category : 'initialization' }
 CELShape >> constant: aValue [
 
 	constant := aValue
+]
+
+{ #category : 'accessing' }
+CELShape >> constantOf: aType [
+	"The number or the text that I am, or nil if it is not known, or if it is of another type: `dyn(1).matches(...)`."
+
+	^ constant ifNotNil: [ constant celType == aType ifTrue: [ constant ] ]
 ]
 
 { #category : 'accessing' }

@@ -89,7 +89,7 @@ CELCallStep >> valueIn: aRun [
 			value := (arguments at: index) valueIn: aRun.
 			value isCELValue ifFalse: [
 					value isFailure ifTrue: [ ^ value ].
-					unknown := unknown ifNil: [ value ] ifNotNil: [ unknown mergedWith: value ] ].
+					unknown := self unknownOf: value with: unknown ].
 			values at: index put: value ].
 	^ unknown ifNil: [ self callWith: values in: aRun ]
 ]

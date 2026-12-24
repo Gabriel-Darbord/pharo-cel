@@ -7,6 +7,12 @@ Integer class >> asCELTypeIn: anEnvironment [
 ]
 
 { #category : '*CEL' }
+Integer >> asCELUnsignedValueIn: aRun [
+
+	^ self checkedAsCELUint
+]
+
+{ #category : '*CEL' }
 Integer >> asCELValueIn: aRun [
 
 	^ self checkedAsCELInt

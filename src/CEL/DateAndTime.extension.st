@@ -10,7 +10,7 @@ DateAndTime class >> asCELTypeIn: anEnvironment [
 DateAndTime >> asCELValueIn: aRun [
 	"I am a timestamp if my year has one to four digits."
 
-	^ (self asSeconds between: CELTimestampFormat minimum and: CELTimestampFormat maximum)
+	^ (self asUnixTime between: CELTimestampFormat minimum and: CELTimestampFormat maximum)
 		  ifTrue: [ self ]
 		  ifFalse: [ CELFailure overflow: CELType timestamp ]
 ]

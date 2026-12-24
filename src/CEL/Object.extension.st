@@ -1,6 +1,13 @@
 Extension { #name : 'Object' }
 
 { #category : '*CEL' }
+Object >> asCELUnsignedValueIn: aRun [
+	"Answer my value where an unsigned integer is declared. Only integers differ from their usual value."
+
+	^ self asCELValueIn: aRun
+]
+
+{ #category : '*CEL' }
 Object >> asCELValueIn: aRun [
 	"Answer what a rule sees of me. A rule never gets an object of the program itself, only a CELObject that stands for it."
 

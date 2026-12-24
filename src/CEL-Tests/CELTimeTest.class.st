@@ -15,6 +15,21 @@ CELTimeTest >> assert: aText gives: anObject [
 	self assert: (CEL evaluate: aText) equals: anObject
 ]
 
+{ #category : 'tests' }
+CELTimeTest >> testFirstAndLastTimestampAsValues [
+
+	| rule first last |
+	rule := CELEnvironment new
+		        variable: 't' type: DateAndTime;
+		        compile: 'string(t)'.
+	first := DateAndTime year: 1 month: 1 day: 1 hour: 0 minute: 0 second: 0 offset: Duration zero.
+	last := DateAndTime year: 9999 month: 12 day: 31 hour: 23 minute: 59 second: 59 offset: Duration zero.
+	self assert: (rule valueWith: { ('t' -> first) }) equals: '0001-01-01T00:00:00Z'.
+	self assert: (rule valueWith: { ('t' -> last) }) equals: '9999-12-31T23:59:59Z'.
+	self assert: (rule resultWith: { ('t' -> (first - 1 second)) }) kind equals: #overflow.
+	self assert: (rule resultWith: { ('t' -> (last + 1 second)) }) kind equals: #overflow
+]
+
 { #category : 'tests - time zones' }
 CELTimeTest >> testNamesOfTimeZonesAreNoPaths [
 

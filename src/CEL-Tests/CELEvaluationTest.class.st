@@ -14,7 +14,7 @@ CELEvaluationTest >> assert: aText failsWith: aSymbol [
 
 	| result |
 	result := self resultOf: aText with: #(  ).
-	self assert: result isCELValue not description: [ aText , ' gave ' , result printString ].
+	self deny: result isCELValue description: [ aText , ' gave ' , result printString ].
 	self assert: result kind equals: aSymbol
 ]
 
@@ -63,6 +63,13 @@ CELEvaluationTest >> testDeclaredTypesConvertAndCheck [
 	self assert: ((environment compile: 'u == u') resultWith: { ('u' -> -1) }) kind equals: #overflow
 ]
 
+{ #category : 'tests' }
+CELEvaluationTest >> testDoublesTooLarge [
+
+	self assert: 'double("1e400")' failsWith: #overflow.
+	self assert: (self resultOf: 'double("-inf")' with: #(  )) equals: Float negativeInfinity
+]
+
 { #category : 'tests - errors' }
 CELEvaluationTest >> testErrorHasPosition [
 
@@ -90,6 +97,21 @@ CELEvaluationTest >> testKindsOfErrors [
 	self assert: 'dyn(1) + dyn("a")' failsWith: #noSuchOverload.
 	self assert: 'int("a")' failsWith: #invalidArgument.
 	self assert: '"a".matches("(")' failsWith: #invalidArgument
+]
+
+{ #category : 'tests' }
+CELEvaluationTest >> testLargestUnsignedNumbers [
+	"A large Integer fits only where the type says uint."
+
+	| environment large |
+	large := (2 raisedTo: 64) - 1.
+	environment := CELEnvironment new
+		               variable: 'u' type: 'uint';
+		               variable: 'us' type: 'list<uint>';
+		               yourself.
+	self assert: ((environment compile: 'u == 18446744073709551615u') valueWith: { ('u' -> large) }).
+	self assert: ((environment compile: 'us[0] == 18446744073709551615u') valueWith: { ('us' -> { large }) }).
+	self assert: ((environment compile: 'u') resultWith: { ('u' -> (large + 1)) }) kind equals: #overflow
 ]
 
 { #category : 'tests - errors' }
@@ -189,6 +211,15 @@ CELEvaluationTest >> testProcessesShareARule [
 					 ifFalse: [ index printString , index printString ]) ]
 ]
 
+{ #category : 'tests' }
+CELEvaluationTest >> testRemainder [
+
+	self assert: (self resultOf: '-7 % 3' with: #(  )) equals: -1.
+	self assert: (self resultOf: '7 % -3' with: #(  )) equals: 1.
+	self assert: '-9223372036854775808 % -1' failsWith: #overflow.
+	self assert: '-9223372036854775808 / -1' failsWith: #overflow
+]
+
 { #category : 'tests - values' }
 CELEvaluationTest >> testResultsAreObjectsOfPharo [
 
@@ -244,6 +275,20 @@ CELEvaluationTest >> testUnknownValueAndError [
 	self assert: (self resultOf: 'x && 1 / 0 > 0' with: unknown) names equals: #( 'x' ).
 	self assert: (self resultOf: '1 / 0 > 0 || x' with: unknown) names equals: #( 'x' ).
 	self assert: (self resultOf: 'x + 1 / 0' with: unknown) kind equals: #divisionByZero
+]
+
+{ #category : 'tests' }
+CELEvaluationTest >> testUnknownValueInsideOfALiteral [
+	"An error counts more, wherever it is, and unknown values come together."
+
+	| unknown |
+	unknown := {
+		           ('x' -> (CELUnknown named: 'x')).
+		           ('y' -> (CELUnknown named: 'y')) }.
+	#( '[x, 1, y]' '{x: 1, 2: y}' '[[x], [y]]' 'x + y' ) do: [ :text |
+		self assert: (self resultOf: text with: unknown) names sorted equals: #( 'x' 'y' ) ].
+	#( '[x, 1 / 0]' '{x: 1 / 0}' '{1: x, 1 / 0: 2}' 'x + (1 / 0)' ) do: [ :text |
+		self assert: (self resultOf: text with: unknown) kind equals: #divisionByZero ]
 ]
 
 { #category : 'tests - unknowns' }

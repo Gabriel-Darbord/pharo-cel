@@ -60,6 +60,13 @@ CELStep >> position: anObject [
 	position := anObject
 ]
 
+{ #category : 'private' }
+CELStep >> unknownOf: aValue with: anUnknown [
+	"All my parts are needed, so I answer every name that is not known. anUnknown is nil at first."
+
+	^ anUnknown ifNil: [ aValue ] ifNotNil: [ anUnknown mergedWith: aValue ]
+]
+
 { #category : 'evaluating' }
 CELStep >> valueIn: aRun [
 

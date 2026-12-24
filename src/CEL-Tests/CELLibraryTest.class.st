@@ -57,6 +57,12 @@ CELLibraryTest >> testAllExtensionsAreFound [
 ]
 
 { #category : 'tests' }
+CELLibraryTest >> testDecodeLines [
+
+	self assert: 'base64.decode("fn5+\r\nPw==\n")' gives: #[ 126 126 126 63 ]
+]
+
+{ #category : 'tests' }
 CELLibraryTest >> testEncoders [
 
 	self assert: 'base64.encode(b"~~~?")' gives: 'fn5+Pw=='.
@@ -77,6 +83,13 @@ CELLibraryTest >> testLists [
 	self assert: '[1, "a"].sort()' failsWith: #invalidArgument.
 	self assert: '[1, [2]].flatten(-1)' failsWith: #invalidArgument.
 	self assert: 'lists.range(1000001)' failsWith: #invalidArgument
+]
+
+{ #category : 'tests' }
+CELLibraryTest >> testNaNHasNoOrder [
+
+	#( 'math.greatest(0.0 / 0.0, 1.0)' 'math.greatest(1.0, 0.0 / 0.0, 2.0)' 'math.least([0.0 / 0.0, -1.0, 1.0])' ) do: [ :text |
+		self assert: text failsWith: #invalidArgument ]
 ]
 
 { #category : 'tests' }
@@ -129,6 +142,15 @@ CELLibraryTest >> testSetsOfLists [
 
 	#( '[1, 2].hasAll([1u])' '[1, 2].hasAny([3, 2.0])' '[1, 2].hasOnly([1, 2, 3])' '[1, 1, 2].hasExactly([2, 1])'
 	   '[].hasAll([])' '![].hasAny([])' '![1].hasAll([1, 2])' '![1, 4].hasOnly([1])' ) do: [ :text | self assert: text gives: true ]
+]
+
+{ #category : 'tests' }
+CELLibraryTest >> testSignOfZero [
+
+	self assert: 'string(math.ceil(-0.5))' gives: '-0'.
+	self assert: 'string(math.floor(-0.0))' gives: '-0'.
+	self assert: 'string(math.sign(-0.0))' gives: '0'.
+	self assert: 'string(math.abs(-0.0))' gives: '0'
 ]
 
 { #category : 'tests' }
