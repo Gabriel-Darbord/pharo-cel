@@ -1,0 +1,436 @@
+{
+ "name": "enums",
+ "description": "Tests for enum types.",
+ "section": [
+  {
+   "name": "legacy_proto2",
+   "description": "Legacy semantics where all enums are ints, proto2.",
+   "test": [
+    {
+     "name": "literal_global",
+     "expr": "GlobalEnum.GAZ",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "int64_value": "2"
+     }
+    },
+    {
+     "name": "literal_nested",
+     "expr": "TestAllTypes.NestedEnum.BAR",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "int64_value": "1"
+     }
+    },
+    {
+     "name": "literal_zero",
+     "expr": "GlobalEnum.GOO",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "int64_value": "0"
+     }
+    },
+    {
+     "name": "comparison",
+     "expr": "GlobalEnum.GAR == 1",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "bool_value": true
+     }
+    },
+    {
+     "name": "arithmetic",
+     "expr": "TestAllTypes.NestedEnum.BAR + 3",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "int64_value": "4"
+     }
+    },
+    {
+     "name": "type_global",
+     "expr": "type(GlobalEnum.GOO)",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "type_value": "int"
+     }
+    },
+    {
+     "name": "type_nested",
+     "expr": "type(TestAllTypes.NestedEnum.BAZ)",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "type_value": "int"
+     }
+    },
+    {
+     "name": "select_default",
+     "expr": "TestAllTypes{}.standalone_enum",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "int64_value": "0"
+     }
+    },
+    {
+     "name": "field_type",
+     "expr": "type(TestAllTypes{}.standalone_enum)",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "type_value": "int"
+     }
+    },
+    {
+     "name": "assign_standalone_name",
+     "expr": "TestAllTypes{standalone_enum: TestAllTypes.NestedEnum.BAZ}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "standalone_enum": "BAZ"
+      }
+     }
+    },
+    {
+     "name": "assign_standalone_int",
+     "expr": "TestAllTypes{standalone_enum: 1}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "standalone_enum": "BAR"
+      }
+     }
+    },
+    {
+     "name": "assign_standalone_int_too_big",
+     "expr": "TestAllTypes{standalone_enum: 5000000000}",
+     "container": "cel.expr.conformance.proto2",
+     "eval_error": {
+      "errors": [
+       {
+        "message": "range"
+       }
+      ]
+     }
+    },
+    {
+     "name": "assign_standalone_int_too_neg",
+     "expr": "TestAllTypes{standalone_enum: -7000000000}",
+     "container": "cel.expr.conformance.proto2",
+     "eval_error": {
+      "errors": [
+       {
+        "message": "range"
+       }
+      ]
+     }
+    },
+    {
+     "name": "access_repeated_enum",
+     "expr": "TestAllTypes{}.repeated_nested_enum",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "list_value": {}
+     }
+    },
+    {
+     "name": "assign_repeated_enum",
+     "expr": "TestAllTypes{  repeated_nested_enum: [    TestAllTypes.NestedEnum.FOO,    TestAllTypes.NestedEnum.BAR]}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "repeated_nested_enum": [
+        "FOO",
+        "BAR"
+       ]
+      }
+     }
+    },
+    {
+     "name": "list_enum_as_list_int",
+     "expr": "0 in TestAllTypes{  repeated_nested_enum: [    TestAllTypes.NestedEnum.FOO,    TestAllTypes.NestedEnum.BAR]}.repeated_nested_enum",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "bool_value": true
+     }
+    },
+    {
+     "name": "enum_as_int",
+     "expr": "TestAllTypes{standalone_enum: TestAllTypes.NestedEnum.FOO}.standalone_enum in [0]",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "bool_value": true
+     }
+    }
+   ]
+  },
+  {
+   "name": "legacy_proto3",
+   "description": "Legacy semantics where all enums are ints, proto3",
+   "test": [
+    {
+     "name": "literal_global",
+     "expr": "GlobalEnum.GAZ",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "int64_value": "2"
+     }
+    },
+    {
+     "name": "literal_nested",
+     "expr": "TestAllTypes.NestedEnum.BAR",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "int64_value": "1"
+     }
+    },
+    {
+     "name": "literal_zero",
+     "expr": "GlobalEnum.GOO",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "int64_value": "0"
+     }
+    },
+    {
+     "name": "comparison",
+     "expr": "GlobalEnum.GAR == 1",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "bool_value": true
+     }
+    },
+    {
+     "name": "arithmetic",
+     "expr": "TestAllTypes.NestedEnum.BAR + 3",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "int64_value": "4"
+     }
+    },
+    {
+     "name": "type_global",
+     "expr": "type(GlobalEnum.GOO)",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "type_value": "int"
+     }
+    },
+    {
+     "name": "type_nested",
+     "expr": "type(TestAllTypes.NestedEnum.BAZ)",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "type_value": "int"
+     }
+    },
+    {
+     "name": "select_default",
+     "expr": "TestAllTypes{}.standalone_enum",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "int64_value": "0"
+     }
+    },
+    {
+     "name": "select",
+     "expr": "x.standalone_enum",
+     "type_env": [
+      {
+       "name": "x",
+       "ident": {
+        "type": {
+         "message_type": "cel.expr.conformance.proto3.TestAllTypes"
+        }
+       }
+      }
+     ],
+     "container": "cel.expr.conformance.proto3",
+     "bindings": {
+      "x": {
+       "value": {
+        "object_value": {
+         "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+         "standalone_enum": "BAZ"
+        }
+       }
+      }
+     },
+     "value": {
+      "int64_value": "2"
+     }
+    },
+    {
+     "name": "select_big",
+     "expr": "x.standalone_enum",
+     "type_env": [
+      {
+       "name": "x",
+       "ident": {
+        "type": {
+         "message_type": "cel.expr.conformance.proto3.TestAllTypes"
+        }
+       }
+      }
+     ],
+     "container": "cel.expr.conformance.proto3",
+     "bindings": {
+      "x": {
+       "value": {
+        "object_value": {
+         "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+         "standalone_enum": 108
+        }
+       }
+      }
+     },
+     "value": {
+      "int64_value": "108"
+     }
+    },
+    {
+     "name": "select_neg",
+     "expr": "x.standalone_enum",
+     "type_env": [
+      {
+       "name": "x",
+       "ident": {
+        "type": {
+         "message_type": "cel.expr.conformance.proto3.TestAllTypes"
+        }
+       }
+      }
+     ],
+     "container": "cel.expr.conformance.proto3",
+     "bindings": {
+      "x": {
+       "value": {
+        "object_value": {
+         "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+         "standalone_enum": -3
+        }
+       }
+      }
+     },
+     "value": {
+      "int64_value": "-3"
+     }
+    },
+    {
+     "name": "field_type",
+     "expr": "type(TestAllTypes{}.standalone_enum)",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "type_value": "int"
+     }
+    },
+    {
+     "name": "assign_standalone_name",
+     "expr": "TestAllTypes{standalone_enum: TestAllTypes.NestedEnum.BAZ}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "standalone_enum": "BAZ"
+      }
+     }
+    },
+    {
+     "name": "assign_standalone_int",
+     "expr": "TestAllTypes{standalone_enum: 1}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "standalone_enum": "BAR"
+      }
+     }
+    },
+    {
+     "name": "assign_standalone_int_big",
+     "expr": "TestAllTypes{standalone_enum: 99}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "standalone_enum": 99
+      }
+     }
+    },
+    {
+     "name": "assign_standalone_int_neg",
+     "expr": "TestAllTypes{standalone_enum: -1}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "standalone_enum": -1
+      }
+     }
+    },
+    {
+     "name": "assign_standalone_int_too_big",
+     "expr": "TestAllTypes{standalone_enum: 5000000000}",
+     "container": "cel.expr.conformance.proto3",
+     "eval_error": {
+      "errors": [
+       {
+        "message": "range"
+       }
+      ]
+     }
+    },
+    {
+     "name": "assign_standalone_int_too_neg",
+     "expr": "TestAllTypes{standalone_enum: -7000000000}",
+     "container": "cel.expr.conformance.proto3",
+     "eval_error": {
+      "errors": [
+       {
+        "message": "range"
+       }
+      ]
+     }
+    },
+    {
+     "name": "access_repeated_enum",
+     "expr": "TestAllTypes{}.repeated_nested_enum",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "list_value": {}
+     }
+    },
+    {
+     "name": "assign_repeated_enum",
+     "expr": "TestAllTypes{  repeated_nested_enum: [    TestAllTypes.NestedEnum.FOO,    TestAllTypes.NestedEnum.BAR]}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "repeated_nested_enum": [
+        "FOO",
+        "BAR"
+       ]
+      }
+     }
+    },
+    {
+     "name": "list_enum_as_list_int",
+     "expr": "0 in TestAllTypes{  repeated_nested_enum: [    TestAllTypes.NestedEnum.FOO,    TestAllTypes.NestedEnum.BAR]}.repeated_nested_enum",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "bool_value": true
+     }
+    },
+    {
+     "name": "enum_as_int",
+     "expr": "TestAllTypes{standalone_enum: TestAllTypes.NestedEnum.FOO}.standalone_enum in [0]",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "bool_value": true
+     }
+    }
+   ]
+  }
+ ]
+}

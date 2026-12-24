@@ -1,0 +1,535 @@
+{
+ "name": "wrappers",
+ "description": "Conformance tests related to wrapper types.",
+ "section": [
+  {
+   "name": "bool",
+   "test": [
+    {
+     "name": "to_any",
+     "expr": "TestAllTypes{single_any: google.protobuf.BoolValue{value: true}}.single_any",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "bool_value": true
+     }
+    },
+    {
+     "name": "to_json",
+     "expr": "TestAllTypes{single_value: google.protobuf.BoolValue{value: true}}.single_value",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "bool_value": true
+     }
+    },
+    {
+     "name": "to_null",
+     "expr": "TestAllTypes{single_bool_wrapper: null} == TestAllTypes{}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "bool_value": true
+     }
+    }
+   ]
+  },
+  {
+   "name": "int32",
+   "test": [
+    {
+     "name": "to_any",
+     "expr": "TestAllTypes{single_any: google.protobuf.Int32Value{value: 1}}.single_any",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "int64_value": "1"
+     }
+    },
+    {
+     "name": "to_json",
+     "expr": "TestAllTypes{single_value: google.protobuf.Int32Value{value: 1}}.single_value",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "double_value": 1
+     }
+    },
+    {
+     "name": "to_null",
+     "expr": "TestAllTypes{single_int32_wrapper: null} == TestAllTypes{}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "bool_value": true
+     }
+    }
+   ]
+  },
+  {
+   "name": "int64",
+   "test": [
+    {
+     "name": "to_any",
+     "expr": "TestAllTypes{single_any: google.protobuf.Int64Value{value: 1}}.single_any",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "int64_value": "1"
+     }
+    },
+    {
+     "name": "to_json_number",
+     "expr": "TestAllTypes{single_value: google.protobuf.Int64Value{value: 1}}.single_value",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "double_value": 1
+     }
+    },
+    {
+     "name": "to_json_string",
+     "expr": "TestAllTypes{single_value: google.protobuf.Int64Value{value: 9223372036854775807}}.single_value",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "string_value": "9223372036854775807"
+     }
+    },
+    {
+     "name": "to_null",
+     "expr": "TestAllTypes{single_int64_wrapper: null} == TestAllTypes{}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "bool_value": true
+     }
+    }
+   ]
+  },
+  {
+   "name": "uint32",
+   "test": [
+    {
+     "name": "to_any",
+     "expr": "TestAllTypes{single_any: google.protobuf.UInt32Value{value: 1u}}.single_any",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "uint64_value": "1"
+     }
+    },
+    {
+     "name": "to_json",
+     "expr": "TestAllTypes{single_value: google.protobuf.UInt32Value{value: 1u}}.single_value",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "double_value": 1
+     }
+    },
+    {
+     "name": "to_null",
+     "expr": "TestAllTypes{single_uint32_wrapper: null} == TestAllTypes{}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "bool_value": true
+     }
+    }
+   ]
+  },
+  {
+   "name": "uint64",
+   "test": [
+    {
+     "name": "to_any",
+     "expr": "TestAllTypes{single_any: google.protobuf.UInt64Value{value: 1u}}.single_any",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "uint64_value": "1"
+     }
+    },
+    {
+     "name": "to_json_number",
+     "expr": "TestAllTypes{single_value: google.protobuf.UInt64Value{value: 1u}}.single_value",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "double_value": 1
+     }
+    },
+    {
+     "name": "to_json_string",
+     "expr": "TestAllTypes{single_value: google.protobuf.UInt64Value{value: 18446744073709551615u}}.single_value",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "string_value": "18446744073709551615"
+     }
+    },
+    {
+     "name": "to_null",
+     "expr": "TestAllTypes{single_uint64_wrapper: null} == TestAllTypes{}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "bool_value": true
+     }
+    }
+   ]
+  },
+  {
+   "name": "float",
+   "test": [
+    {
+     "name": "to_any",
+     "expr": "TestAllTypes{single_any: google.protobuf.FloatValue{value: 1.0}}.single_any",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "double_value": 1
+     }
+    },
+    {
+     "name": "to_json",
+     "expr": "TestAllTypes{single_value: google.protobuf.FloatValue{value: 1.0}}.single_value",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "double_value": 1
+     }
+    },
+    {
+     "name": "to_null",
+     "expr": "TestAllTypes{single_float_wrapper: null} == TestAllTypes{}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "bool_value": true
+     }
+    }
+   ]
+  },
+  {
+   "name": "double",
+   "test": [
+    {
+     "name": "to_any",
+     "expr": "TestAllTypes{single_any: google.protobuf.DoubleValue{value: 1.0}}.single_any",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "double_value": 1
+     }
+    },
+    {
+     "name": "to_json",
+     "expr": "TestAllTypes{single_value: google.protobuf.DoubleValue{value: 1.0}}.single_value",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "double_value": 1
+     }
+    },
+    {
+     "name": "to_null",
+     "expr": "TestAllTypes{single_double_wrapper: null} == TestAllTypes{}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "bool_value": true
+     }
+    }
+   ]
+  },
+  {
+   "name": "bytes",
+   "test": [
+    {
+     "name": "to_any",
+     "expr": "TestAllTypes{single_any: google.protobuf.BytesValue{value: b'foo'}}.single_any",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "bytes_value": "Zm9v"
+     }
+    },
+    {
+     "name": "to_json",
+     "expr": "TestAllTypes{single_value: google.protobuf.BytesValue{value: b'foo'}}.single_value",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "string_value": "Zm9v"
+     }
+    },
+    {
+     "name": "to_null",
+     "expr": "TestAllTypes{single_bytes_wrapper: null} == TestAllTypes{}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "bool_value": true
+     }
+    }
+   ]
+  },
+  {
+   "name": "string",
+   "test": [
+    {
+     "name": "to_any",
+     "expr": "TestAllTypes{single_any: google.protobuf.StringValue{value: 'foo'}}.single_any",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "string_value": "foo"
+     }
+    },
+    {
+     "name": "to_json",
+     "expr": "TestAllTypes{single_value: google.protobuf.StringValue{value: 'foo'}}.single_value",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "string_value": "foo"
+     }
+    },
+    {
+     "name": "to_null",
+     "expr": "TestAllTypes{single_string_wrapper: null} == TestAllTypes{}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "bool_value": true
+     }
+    }
+   ]
+  },
+  {
+   "name": "value",
+   "test": [
+    {
+     "name": "default_to_json",
+     "expr": "TestAllTypes{single_any: TestAllTypes{}.single_value}.single_any",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "null_value": null
+     }
+    }
+   ]
+  },
+  {
+   "name": "list_value",
+   "test": [
+    {
+     "name": "literal_to_any",
+     "expr": "TestAllTypes{single_any: []}.single_any",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "list_value": {}
+     }
+    }
+   ]
+  },
+  {
+   "name": "struct",
+   "test": [
+    {
+     "name": "literal_to_any",
+     "expr": "TestAllTypes{single_any: {}}.single_any",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "map_value": {}
+     }
+    }
+   ]
+  },
+  {
+   "name": "field_mask",
+   "test": [
+    {
+     "name": "to_json",
+     "expr": "TestAllTypes{single_value: google.protobuf.FieldMask{paths: ['foo', 'bar']}}.single_value",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "string_value": "foo,bar"
+     }
+    }
+   ]
+  },
+  {
+   "name": "duration",
+   "test": [
+    {
+     "name": "to_json",
+     "expr": "TestAllTypes{single_value: duration('1000000s')}.single_value",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "string_value": "1000000s"
+     }
+    },
+    {
+     "name": "max_value",
+     "expr": "google.protobuf.Duration{seconds: 315576000000, nanos: 999999999}",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/google.protobuf.Duration",
+       "value": "315576000000.999999999s"
+      }
+     }
+    },
+    {
+     "name": "min_value",
+     "expr": "google.protobuf.Duration{seconds: -315576000000, nanos: -999999999}",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/google.protobuf.Duration",
+       "value": "-315576000000.999999999s"
+      }
+     }
+    },
+    {
+     "name": "seconds_over",
+     "expr": "google.protobuf.Duration{seconds: 315576000001}",
+     "eval_error": {
+      "errors": [
+       {
+        "message": "range"
+       }
+      ]
+     }
+    },
+    {
+     "name": "seconds_under",
+     "expr": "google.protobuf.Duration{seconds: -315576000001}",
+     "eval_error": {
+      "errors": [
+       {
+        "message": "range"
+       }
+      ]
+     }
+    },
+    {
+     "name": "nanos_over",
+     "expr": "google.protobuf.Duration{nanos: 1000000000}",
+     "eval_error": {
+      "errors": [
+       {
+        "message": "range"
+       }
+      ]
+     }
+    },
+    {
+     "name": "nanos_under",
+     "expr": "google.protobuf.Duration{nanos: -1000000000}",
+     "eval_error": {
+      "errors": [
+       {
+        "message": "range"
+       }
+      ]
+     }
+    },
+    {
+     "name": "positive_seconds_negative_nanos",
+     "expr": "google.protobuf.Duration{seconds: 1, nanos: -1}",
+     "eval_error": {
+      "errors": [
+       {
+        "message": "sign"
+       }
+      ]
+     }
+    },
+    {
+     "name": "negative_seconds_positive_nanos",
+     "expr": "google.protobuf.Duration{seconds: -1, nanos: 1}",
+     "eval_error": {
+      "errors": [
+       {
+        "message": "sign"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "timestamp",
+   "test": [
+    {
+     "name": "to_json",
+     "expr": "TestAllTypes{single_value: timestamp('9999-12-31T23:59:59.999999999Z')}.single_value",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "string_value": "9999-12-31T23:59:59.999999999Z"
+     }
+    },
+    {
+     "name": "max_value",
+     "expr": "google.protobuf.Timestamp{seconds: 253402300799, nanos: 999999999}",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/google.protobuf.Timestamp",
+       "value": "9999-12-31T23:59:59.999999999Z"
+      }
+     }
+    },
+    {
+     "name": "min_value",
+     "expr": "google.protobuf.Timestamp{seconds: -62135596800, nanos: 0}",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/google.protobuf.Timestamp",
+       "value": "0001-01-01T00:00:00Z"
+      }
+     }
+    },
+    {
+     "name": "seconds_over",
+     "expr": "google.protobuf.Timestamp{seconds: 253402300800}",
+     "eval_error": {
+      "errors": [
+       {
+        "message": "range"
+       }
+      ]
+     }
+    },
+    {
+     "name": "seconds_under",
+     "expr": "google.protobuf.Timestamp{seconds: -62135596801}",
+     "eval_error": {
+      "errors": [
+       {
+        "message": "range"
+       }
+      ]
+     }
+    },
+    {
+     "name": "nanos_over",
+     "expr": "google.protobuf.Timestamp{nanos: 1000000000}",
+     "eval_error": {
+      "errors": [
+       {
+        "message": "range"
+       }
+      ]
+     }
+    },
+    {
+     "name": "nanos_under",
+     "expr": "google.protobuf.Timestamp{nanos: -1}",
+     "eval_error": {
+      "errors": [
+       {
+        "message": "range"
+       }
+      ]
+     }
+    },
+    {
+     "name": "negative_seconds_negative_nanos",
+     "expr": "google.protobuf.Timestamp{seconds: -1, nanos: -1}",
+     "eval_error": {
+      "errors": [
+       {
+        "message": "range"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "empty",
+   "test": [
+    {
+     "name": "to_json",
+     "expr": "TestAllTypes{single_value: google.protobuf.Empty{}}.single_value",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "map_value": {}
+     }
+    }
+   ]
+  }
+ ]
+}
