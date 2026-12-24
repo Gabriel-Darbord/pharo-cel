@@ -10,7 +10,8 @@ Class {
 	#superclass : 'Object',
 	#instVars : [
 		'size',
-		'constant'
+		'constant',
+		'patternGrowth'
 	],
 	#category : 'CEL-Limits',
 	#package : 'CEL',
@@ -144,6 +145,16 @@ CELShape >> orDifferent: aShape [
 	^ CELEitherShape of: {
 			  aShape.
 			  self }
+]
+
+{ #category : 'costs' }
+CELShape >> patternGrowth [
+	"A CELRange for how many instructions I have more than characters, as a regular expression. A pattern that is not known can be as large as the library allows. I remember it, because a rule can use the same text thousands of times."
+
+	^ patternGrowth ifNil: [
+			  patternGrowth := (self constantOf: CELType string)
+				                   ifNil: [ CELRange from: 0 to: CELRegex maximumSize ]
+				                   ifNotNil: [ :text | CELRange exactly: (CELRegex excessSizeOf: text) ] ]
 ]
 
 { #category : 'costs' }

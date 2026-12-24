@@ -9,7 +9,8 @@ Class {
 	#name : 'CELConstant',
 	#superclass : 'CELDeclaration',
 	#instVars : [
-		'value'
+		'value',
+		'literalShape'
 	],
 	#category : 'CEL-Evaluation',
 	#package : 'CEL',
@@ -28,6 +29,13 @@ CELConstant >> cost [
 	^ 0
 ]
 
+{ #category : 'estimating' }
+CELConstant >> literalShape [
+	"It is the same one each time, because it remembers what was found out about a pattern."
+
+	^ literalShape ifNil: [ literalShape := CELShape ofLiteral: value ]
+]
+
 { #category : 'initialization' }
 CELConstant >> setValue: anObject [
 
@@ -39,10 +47,10 @@ CELConstant >> shapeWith: aHints [
 	"The value is known, so its size is."
 
 	| shape |
+	(value celType == CELType int or: [ value celType == CELType string or: [ value celType == CELType bytes ] ]) ifTrue: [
+		^ self literalShape ].
 	shape := super shapeWith: aHints.
-	^ (value celType == CELType int or: [ value celType == CELType string or: [ value celType == CELType bytes ] ])
-		  ifTrue: [ CELShape ofLiteral: value ]
-		  ifFalse: [ shape size: (CELRange exactly: value celSize) ]
+	^ shape size: (CELRange exactly: value celSize)
 ]
 
 { #category : 'planning' }

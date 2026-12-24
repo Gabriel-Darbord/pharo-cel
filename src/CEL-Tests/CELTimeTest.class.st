@@ -42,6 +42,15 @@ CELTimeTest >> testNameOfATimeZoneCanChange [
 ]
 
 { #category : 'tests - time zones' }
+CELTimeTest >> testNamesOfTimeZonesAreExact [
+	"Some file systems find a file in small letters too. A rule gives the same answer on each of them."
+
+	self assert: (CELTimeZone named: 'Europe/Paris') isNotNil.
+	#( 'europe/paris' 'EUROPE/PARIS' 'Europe//Paris' 'Europe/Paris/' 'Europe/./Paris' ) do: [ :name |
+		self assert: (CELTimeZone named: name) equals: nil ]
+]
+
+{ #category : 'tests - time zones' }
 CELTimeTest >> testNamesOfTimeZonesAreNoPaths [
 
 	#( '../../../etc/passwd' '/etc/passwd' 'Europe/../Europe/Paris' 'Europe' 'nowhere' 'Europe/Paris ' '+1' '25:00' ) do: [ :name |
@@ -57,16 +66,6 @@ CELTimeTest >> testOldNamesOfTimeZones [
 			zone := CELTimeZone named: each value.
 			self assert: zone isNotNil description: [ each value ].
 			self assert: ((CELTimeZone named: each key) offsetAt: 1700000000) equals: (zone offsetAt: 1700000000) ]
-]
-
-{ #category : 'tests - time zones' }
-CELTimeTest >> testOtherSpellingsOfATimeZoneTakeNoMemory [
-	"Some file systems find a file in small letters too."
-
-	#( 'Europe/Paris' 'europe/paris' 'EUROPE/PARIS' 'Europe/Paris' ) do: [ :name |
-			| zone |
-			zone := CELTimeZone named: name.
-			self assert: (zone isNil or: [ zone == (CELTimeZone named: 'Europe/Paris') ]) description: name ]
 ]
 
 { #category : 'tests - durations' }
@@ -114,6 +113,36 @@ CELTimeTest >> testTimeZones [
 							 each second.
 							 each first })
 				gives: each third ]
+]
+
+{ #category : 'tests - time zones' }
+CELTimeTest >> testTimeZonesOfFolders [
+	"The files are looked for once and read once, so a rule cannot make the image go to the disk again and again. The first folder that has a name wins."
+
+	| before zone folder first second |
+	before := CELTimeZone folders.
+	zone := ((before collect: [ :each | each / 'Asia' / 'Kolkata' ]) detect: [ :each | each isFile ]) binaryReadStreamDo: [ :stream | stream upToEnd ].
+	folder := FileSystem memory root.
+	first := folder / 'first'.
+	second := folder / 'second'.
+	(first / 'Area') ensureCreateDirectory.
+	(second / 'Area' / 'Part') ensureCreateDirectory.
+	first / 'Area' / 'Here' binaryWriteStreamDo: [ :stream | stream nextPutAll: zone ].
+	first / 'readme' writeStreamDo: [ :stream | stream << 'no time zone' ].
+	second / 'Area' / 'Here' writeStreamDo: [ :stream | stream << 'no time zone' ].
+	second / 'Area' / 'Part' / 'There' binaryWriteStreamDo: [ :stream | stream nextPutAll: zone ].
+	second / 'Area' / 'Late' binaryWriteStreamDo: [ :stream | stream nextPutAll: zone ].
+	[
+		CELTimeZone folders: {
+				first.
+				(folder / 'missing').
+				second }.
+		self assert: ((CELTimeZone named: 'Area/Here') offsetAt: 1719792000) equals: 19800.
+		self assert: ((CELTimeZone named: 'Area/Part/There') offsetAt: 1719792000) equals: 19800.
+		#( 'Area' 'Area/Part' 'readme' 'Europe/Paris' ) do: [ :name | self assert: (CELTimeZone named: name) equals: nil ].
+		folder ensureDeleteAllChildren.
+		self assert: ((CELTimeZone named: 'Area/Here') offsetAt: 1719792000) equals: 19800.
+		self assert: (CELTimeZone named: 'Area/Late') equals: nil ] ensure: [ CELTimeZone folders: before ]
 ]
 
 { #category : 'tests - timestamps' }

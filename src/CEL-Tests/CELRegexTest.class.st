@@ -109,6 +109,22 @@ CELRegexTest >> testNoPatternIsTooLarge [
 ]
 
 { #category : 'tests - limits' }
+CELRegexTest >> testSizeIsKnownBeforeBuilding [
+	"The estimate of a cost counts the instructions without making them."
+
+	#( '' 'abc' '()' '(?:)' 'a|b|' '(a|b)c' '^a$' '\bx' 'a*' 'a+?' 'a?' '(a*)*' '(a*)+' '(?:a|)*' '(?:){3,}' '(?:){1000}'
+	   'a{0}' 'a{3}' 'a{2,}' 'a{0,}' 'a{2,5}' '(a?){0,}' '((a?){7}){3,9}' '((a{2,3}|b*)+c{4}){5}' '((a?){50}){33}' '(a{99}){90}' )
+		do: [ :pattern |
+				| regex |
+				regex := CELRegex on: pattern.
+				self assert: (CELRegexBuilder sizeFor: (CELRegexParser new parse: pattern)) equals: regex size.
+				self assert: (CELRegex excessSizeOf: pattern) equals: regex excessSize ].
+	#( 'a(' '(a{99}){99}' '((a{1000}){1000}){1000}' ) do: [ :pattern |
+			self should: [ CELRegex on: pattern ] raise: CELRegexError.
+			self assert: (CELRegex excessSizeOf: pattern) equals: 0 ]
+]
+
+{ #category : 'tests - limits' }
 CELRegexTest >> testStatesAreForgotten [
 	"The states of this pattern double with each number more. Only some of them are kept."
 

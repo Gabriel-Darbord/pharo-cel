@@ -31,6 +31,12 @@ CELRegexGroup >> instructionBefore: anInstruction in: aBuilder [
 	^ aBuilder mark: number * 2 + 1 before: (part instructionBefore: end in: aBuilder)
 ]
 
+{ #category : 'building' }
+CELRegexGroup >> instructionCount [
+
+	^ part instructionCount + 2
+]
+
 { #category : 'testing' }
 CELRegexGroup >> isBeginOfText [
 

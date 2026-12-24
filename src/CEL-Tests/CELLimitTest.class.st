@@ -12,6 +12,13 @@ Class {
 	#tag : 'Tests'
 }
 
+{ #category : 'accessing' }
+CELLimitTest >> defaultTimeLimit [
+	"There are many expensive rules, and the machine can be busy. The tests look at the time of each rule."
+
+	^ 2 minutes
+]
+
 { #category : 'examples' }
 CELLimitTest >> expensiveRules [
 	"Rules made to take as much time or memory as possible. Each one is an association of what it tries and its text."
@@ -65,6 +72,9 @@ CELLimitTest >> expensiveRules [
 		  ('numbers with too many digits' -> '"%.1000000000f".format([1.0])').
 		  ('the smallest doubles' -> 'lists.range(300000).all(a, string(4.9e-324) != "")').
 		  ('time zones' -> 'lists.range(300000).all(a, timestamp(a).getHours("America/New_York") >= 0)').
+		  ('a time zone that does not exist' -> ('lists.range(300000).all(a, timestamp(0).getHours("' , ('/' join: (Array new: 32 withAll: 'a')) , '") >= 0 || true)')).
+		  ('a time zone with a long name' -> (doubled value: '"::::::::"' value: 'v + v' value: 13 value: 'lists.range(300000).all(a, timestamp(0).getHours(v) >= 0 || true)')).
+		  ('a pattern that is found at each character' -> (doubled value: '"aaaaaaaa"' value: 'v + v' value: 11 value: 'lists.range(1000).all(a, regex.extractAll(v, r"\ba|a").size() > 0)')).
 		  ('brackets in each other' -> (nest value: 10000 value: '(' value: '1' value: ')')).
 		  ('lists in each other' -> (nest value: 10000 value: '[' value: '1' value: ']')).
 		  ('signs in front of each other' -> (nest value: 10000 value: '!' value: 'true' value: '')).
@@ -97,6 +107,9 @@ CELLimitTest >> largeRules [
 		  ('empty lists' -> ('[' , (repeat value: '[]' value: 33000) , ']')).
 		  ('calls' -> ('[' , (repeat value: '[]+[]' value: 16000) , ']')).
 		  ('operands' -> ('&&' join: (Array new: 33000 withAll: 'd'))).
+		  ('large patterns' -> ('[' , (repeat value: '"".matches("((a?){99}){33}")' value: 3300) , ']')).
+		  ('a long pattern used many times' -> ('cel.bind(p, "' , (String new: 40000 withAll: $a) , '", [' , (repeat value: '"".matches(p)' value: 3900) , '])')).
+		  ('sets of letters' -> ('"".matches(r"(?i)' , ('' join: (Array new: 30000 withAll: '\pL')) , '")')).
 		  ('entries' -> ('{' , (',' join: ((1 to: 8000) collect: [ :index | index printString , ':1' ])) , '}')) }
 ]
 
@@ -142,7 +155,7 @@ CELLimitTest >> testEstimateWarnsOfExpensiveRules [
 
 { #category : 'tests' }
 CELLimitTest >> testExpensiveRulesAreStopped [
-	"The time is generous, because the machine can be busy. Alone, each one takes less than a second."
+	"The time is generous, because the machine can be busy. Alone, each one takes about three seconds or less."
 
 	self expensiveRules do: [ :each |
 			| time |
@@ -242,6 +255,24 @@ CELLimitTest >> testLongKeysAreCounted [
 ]
 
 { #category : 'tests' }
+CELLimitTest >> testNamesOfTimeZonesAreCounted [
+	"The name is read from its beginning to its end, also when it is wrong."
+
+	environment
+		variable: 't' type: DateAndTime;
+		variable: 'name' type: 'string'.
+	#( 'getDate' 'getDayOfMonth' 'getDayOfWeek' 'getDayOfYear' 'getFullYear' 'getHours' 'getMilliseconds' 'getMinutes' 'getMonth'
+	   'getSeconds' ) do: [ :function |
+			| rule |
+			rule := environment compile: 't.' , function , '(name)'.
+			self
+				assert: (rule evaluateWith: {
+							 ('t' -> DateAndTime unixEpoch).
+							 ('name' -> (String new: 50000 withAll: $:)) }) cost > 5000
+				description: function ]
+]
+
+{ #category : 'tests' }
 CELLimitTest >> testNoOperatorHidesTheLimit [
 
 	| expensive |
@@ -269,4 +300,17 @@ CELLimitTest >> testPartsWithoutACostAreCountedInALoop [
 			self assert: evaluation result.
 			self assert: evaluation cost > 10000.
 			self assert: evaluation cost <= rule estimatedCost largest ]
+]
+
+{ #category : 'tests' }
+CELLimitTest >> testPatternsOfConstantsAreReadOnce [
+	"The shape of a constant remembers how large its pattern becomes."
+
+	| rule |
+	environment constant: 'P' type: 'string' value: '(a{50}){50}'.
+	rule := environment compile: '"".matches(P) && "".matches(P)'.
+	self assert: rule estimatedCost largest > 2000.
+	self
+		assert: rule estimatedCost largest
+		equals: (environment compile: '"".matches("(a{50}){50}") && "".matches("(a{50}){50}")') estimatedCost largest
 ]

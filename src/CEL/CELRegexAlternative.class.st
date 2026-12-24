@@ -30,6 +30,12 @@ CELRegexAlternative >> instructionBefore: anInstruction in: aBuilder [
 	^ ways allButLast reverse inject: ways last into: [ :second :first | aBuilder branchTo: first or: second ]
 ]
 
+{ #category : 'building' }
+CELRegexAlternative >> instructionCount [
+
+	^ (parts sum: [ :part | part instructionCount ]) + parts size - 1
+]
+
 { #category : 'testing' }
 CELRegexAlternative >> isBeginOfText [
 

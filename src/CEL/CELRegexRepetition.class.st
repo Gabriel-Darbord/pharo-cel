@@ -48,6 +48,15 @@ CELRegexRepetition >> instructionBefore: anInstruction in: aBuilder [
 		  ifNotNil: [ self repeat: minimum before: (self optionsBefore: anInstruction in: aBuilder) in: aBuilder ]
 ]
 
+{ #category : 'building' }
+CELRegexRepetition >> instructionCount [
+
+	| count |
+	count := part instructionCount.
+	maximum ifNotNil: [ ^ minimum * count + (maximum - minimum * (count + 1)) ].
+	^ (minimum max: 1) * count + self loopCount
+]
+
 { #category : 'testing' }
 CELRegexRepetition >> isBeginOfText [
 
@@ -77,6 +86,15 @@ CELRegexRepetition >> loopBefore: anInstruction in: aBuilder [
 	minimum > 0 ifTrue: [ ^ begin ].
 	part canBeEmpty ifFalse: [ ^ branch ].
 	^ self optionOf: begin before: anInstruction in: aBuilder
+]
+
+{ #category : 'building' }
+CELRegexRepetition >> loopCount [
+	"Answer how many branches #loopBefore:in: makes."
+
+	^ (minimum = 0 and: [ part canBeEmpty ])
+		  ifTrue: [ 2 ]
+		  ifFalse: [ 1 ]
 ]
 
 { #category : 'accessing' }

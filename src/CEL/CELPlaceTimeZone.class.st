@@ -1,7 +1,7 @@
 "
 I am the time zone of a place. I know when the difference to UTC changed, from the files of the operating system, and the rule for the time after the last change that is written there.
 
-The files have the format TZif, RFC 9636. I read them only from the folders of `CELTimeZone class >> folders`, and only when the name is made of letters, digits, `_`, `+`, `-` and `/`.
+The files have the format TZif, RFC 9636. Only the files in `CELTimeZone class >> folders` are read. A name never becomes a path: it is looked up among the names of these files.
 
 ```smalltalk
 (CELTimeZone named: 'Europe/Paris') offsetAt: 1719792000 ""7200""
@@ -22,20 +22,12 @@ Class {
 }
 
 { #category : 'instance creation' }
-CELPlaceTimeZone class >> fileNamed: aString in: aCollection [
-	"Answer the first file of this name in the folders that has a time zone in it, or nil."
-
-	aCollection do: [ :folder |
-			| file |
-			file := folder / aString.
-			(file isFile and: [ (file binaryReadStreamDo: [ :stream | stream next: 4 ]) = 'TZif' asByteArray ]) ifTrue: [ ^ file ] ].
-	^ nil
-]
-
-{ #category : 'instance creation' }
 CELPlaceTimeZone class >> fromFile: aFile [
+	"Answer nil if there is no time zone in the file."
 
-	^ self new setBytes: (aFile binaryReadStreamDo: [ :stream | stream next: (aFile size min: 1000000) ])
+	| bytes |
+	bytes := aFile binaryReadStreamDo: [ :stream | stream next: (aFile size min: 1000000) ].
+	^ (bytes beginsWith: 'TZif' asByteArray) ifTrue: [ self new setBytes: bytes ]
 ]
 
 { #category : 'accessing' }

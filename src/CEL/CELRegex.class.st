@@ -33,6 +33,26 @@ Class {
 }
 
 { #category : 'accessing' }
+CELRegex class >> excessOf: anInteger in: aString [
+	"Each character makes one instruction at most, unless it is repeated. Three more are always there."
+
+	^ anInteger - 3 - aString size max: 0
+]
+
+{ #category : 'accessing' }
+CELRegex class >> excessSizeOf: aString [
+	"Answer what #excessSize of my instance for this pattern would be, without building it: `(a{99}){99}` is short, and has thousands of instructions. Answer 0 if there is no such instance."
+
+	| size |
+	size := [ CELRegexBuilder sizeFor: (CELRegexParser new parse: aString) ]
+		        on: CELRegexError
+		        do: [ ^ 0 ].
+	^ size > self maximumSize
+		  ifTrue: [ 0 ]
+		  ifFalse: [ self excessOf: size in: aString ]
+]
+
+{ #category : 'accessing' }
 CELRegex class >> maximumSize [
 	"How many instructions a regular expression can become."
 
@@ -63,7 +83,7 @@ CELRegex >> allMatchesIn: aString [
 CELRegex >> excessSize [
 	"How many instructions I have more than the length of my pattern lets one expect. Only a repetition such as `a{1000}` makes them."
 
-	^ size - 3 - pattern size max: 0
+	^ self class excessOf: size in: pattern
 ]
 
 { #category : 'private - states' }

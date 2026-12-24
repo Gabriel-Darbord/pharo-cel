@@ -18,6 +18,13 @@ Class {
 	#tag : 'Regex'
 }
 
+{ #category : 'accessing' }
+CELRegexBuilder class >> sizeFor: aNode [
+	"Answer what the size of my instance would be after #programFor:, without a maximum."
+
+	^ aNode instructionCount + 3
+]
+
 { #category : 'building' }
 CELRegexBuilder >> add: anInstruction [
 

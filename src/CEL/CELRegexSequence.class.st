@@ -31,6 +31,12 @@ CELRegexSequence >> instructionBefore: anInstruction in: aBuilder [
 	^ next
 ]
 
+{ #category : 'building' }
+CELRegexSequence >> instructionCount [
+
+	^ parts sum: [ :part | part instructionCount ]
+]
+
 { #category : 'testing' }
 CELRegexSequence >> isBeginOfText [
 

@@ -36,7 +36,7 @@ CELTimeLibrary >> dateOf: aDateAndTime [
 { #category : 'calendar' }
 CELTimeLibrary >> dateOf: aDateAndTime in: aZone [
 
-	<cel: 'timestamp.getDate(string) -> int' cost: #conversionCost:>
+	<cel: 'timestamp.getDate(string) -> int' cost: #zoneCost:>
 	^ self at: aDateAndTime in: aZone do: [ :time | self dateOf: time ]
 ]
 
@@ -51,7 +51,7 @@ CELTimeLibrary >> dayOfMonthOf: aDateAndTime [
 { #category : 'calendar' }
 CELTimeLibrary >> dayOfMonthOf: aDateAndTime in: aZone [
 
-	<cel: 'timestamp.getDayOfMonth(string) -> int' cost: #conversionCost:>
+	<cel: 'timestamp.getDayOfMonth(string) -> int' cost: #zoneCost:>
 	^ self at: aDateAndTime in: aZone do: [ :time | self dayOfMonthOf: time ]
 ]
 
@@ -66,7 +66,7 @@ CELTimeLibrary >> dayOfWeekOf: aDateAndTime [
 { #category : 'calendar' }
 CELTimeLibrary >> dayOfWeekOf: aDateAndTime in: aZone [
 
-	<cel: 'timestamp.getDayOfWeek(string) -> int' cost: #conversionCost:>
+	<cel: 'timestamp.getDayOfWeek(string) -> int' cost: #zoneCost:>
 	^ self at: aDateAndTime in: aZone do: [ :time | self dayOfWeekOf: time ]
 ]
 
@@ -81,7 +81,7 @@ CELTimeLibrary >> dayOfYearOf: aDateAndTime [
 { #category : 'calendar' }
 CELTimeLibrary >> dayOfYearOf: aDateAndTime in: aZone [
 
-	<cel: 'timestamp.getDayOfYear(string) -> int' cost: #conversionCost:>
+	<cel: 'timestamp.getDayOfYear(string) -> int' cost: #zoneCost:>
 	^ self at: aDateAndTime in: aZone do: [ :time | self dayOfYearOf: time ]
 ]
 
@@ -123,7 +123,7 @@ CELTimeLibrary >> hoursOf: aDateAndTime [
 { #category : 'clock' }
 CELTimeLibrary >> hoursOf: aDateAndTime in: aZone [
 
-	<cel: 'timestamp.getHours(string) -> int' cost: #conversionCost:>
+	<cel: 'timestamp.getHours(string) -> int' cost: #zoneCost:>
 	^ self at: aDateAndTime in: aZone do: [ :time | self hoursOf: time ]
 ]
 
@@ -145,7 +145,7 @@ CELTimeLibrary >> millisecondsOf: aDateAndTime [
 { #category : 'clock' }
 CELTimeLibrary >> millisecondsOf: aDateAndTime in: aZone [
 
-	<cel: 'timestamp.getMilliseconds(string) -> int' cost: #conversionCost:>
+	<cel: 'timestamp.getMilliseconds(string) -> int' cost: #zoneCost:>
 	^ self at: aDateAndTime in: aZone do: [ :time | self millisecondsOf: time ]
 ]
 
@@ -166,7 +166,7 @@ CELTimeLibrary >> minutesOf: aDateAndTime [
 { #category : 'clock' }
 CELTimeLibrary >> minutesOf: aDateAndTime in: aZone [
 
-	<cel: 'timestamp.getMinutes(string) -> int' cost: #conversionCost:>
+	<cel: 'timestamp.getMinutes(string) -> int' cost: #zoneCost:>
 	^ self at: aDateAndTime in: aZone do: [ :time | self minutesOf: time ]
 ]
 
@@ -181,7 +181,7 @@ CELTimeLibrary >> monthOf: aDateAndTime [
 { #category : 'calendar' }
 CELTimeLibrary >> monthOf: aDateAndTime in: aZone [
 
-	<cel: 'timestamp.getMonth(string) -> int' cost: #conversionCost:>
+	<cel: 'timestamp.getMonth(string) -> int' cost: #zoneCost:>
 	^ self at: aDateAndTime in: aZone do: [ :time | self monthOf: time ]
 ]
 
@@ -202,7 +202,7 @@ CELTimeLibrary >> secondsOf: aDateAndTime [
 { #category : 'clock' }
 CELTimeLibrary >> secondsOf: aDateAndTime in: aZone [
 
-	<cel: 'timestamp.getSeconds(string) -> int' cost: #conversionCost:>
+	<cel: 'timestamp.getSeconds(string) -> int' cost: #zoneCost:>
 	^ self at: aDateAndTime in: aZone do: [ :time | self secondsOf: time ]
 ]
 
@@ -237,6 +237,13 @@ CELTimeLibrary >> yearOf: aDateAndTime [
 { #category : 'calendar' }
 CELTimeLibrary >> yearOf: aDateAndTime in: aZone [
 
-	<cel: 'timestamp.getFullYear(string) -> int' cost: #conversionCost:>
+	<cel: 'timestamp.getFullYear(string) -> int' cost: #zoneCost:>
 	^ self at: aDateAndTime in: aZone do: [ :time | self yearOf: time ]
+]
+
+{ #category : 'costs' }
+CELTimeLibrary >> zoneCost: sizes [
+	"The cost of finding the time zone, whose name is the second argument, and of asking it for the time."
+
+	^ sizes second * 0.1 + 5
 ]

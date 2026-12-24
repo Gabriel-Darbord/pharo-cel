@@ -124,15 +124,6 @@ CELLibrary >> functions [
 				               as: Array ]
 ]
 
-{ #category : 'spending rules' }
-CELLibrary >> growthOfPattern: aStringOrNil [
-
-	aStringOrNil ifNil: [ ^ CELRange from: 0 to: CELRegex maximumSize ].
-	^ CELRange exactly: ([ (CELRegex on: aStringOrNil) excessSize ]
-			   on: CELRegexError
-			   do: [ 0 ])
-]
-
 { #category : 'private' }
 CELLibrary >> implementationFor: anOverload in: aMethod [
 
@@ -240,9 +231,9 @@ CELLibrary >> patternCost: sizes [
 
 { #category : 'spending rules' }
 CELLibrary >> patternGrowthCost: shapes [
-	"A pattern such as `a{1000}` costs more than its size says. A pattern that is not known can be as large as the library allows."
+	"A pattern such as `a{1000}` costs more than its size says."
 
-	^ (self costOfReading: shapes first size with: (self growthOfPattern: (shapes second constantOf: CELType string))) ceiling
+	^ (self costOfReading: shapes first size with: shapes second patternGrowth) ceiling
 ]
 
 { #category : 'accessing' }

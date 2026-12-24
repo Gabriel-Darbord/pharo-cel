@@ -27,6 +27,13 @@ CELRegexNode >> instructionBefore: anInstruction in: aBuilder [
 	^ self subclassResponsibility
 ]
 
+{ #category : 'building' }
+CELRegexNode >> instructionCount [
+	"Answer how many instructions #instructionBefore:in: makes, without making them."
+
+	^ self subclassResponsibility
+]
+
 { #category : 'testing' }
 CELRegexNode >> isBeginOfText [
 	"Whether I can match only at the beginning of the text."

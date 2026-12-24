@@ -12,7 +12,8 @@ Class {
 	#classInstVars : [
 		'folders',
 		'places',
-		'aliases'
+		'aliases',
+		'session'
 	],
 	#category : 'CEL-Library',
 	#package : 'CEL',
@@ -38,14 +39,6 @@ CELTimeZone class >> aliases [
 				                'Zulu' 'Etc/UTC' ) ]
 ]
 
-{ #category : 'private' }
-CELTimeZone class >> fileNamed: aString [
-	"Answer nil if there is no such place."
-
-	^ (CELPlaceTimeZone fileNamed: aString in: self folders) ifNil: [
-		  self aliases at: aString ifPresent: [ :newName | CELPlaceTimeZone fileNamed: newName in: self folders ] ifAbsent: [ nil ] ]
-]
-
 { #category : 'accessing' }
 CELTimeZone class >> folders [
 	"The folders where an operating system can have its time zones. Windows has none: put the folder of a copy of the IANA database here."
@@ -59,16 +52,7 @@ CELTimeZone class >> folders [
 CELTimeZone class >> folders: aCollection [
 
 	folders := aCollection.
-	places := nil
-]
-
-{ #category : 'testing' }
-CELTimeZone class >> isPlaceName: aString [
-	"The name becomes a part of the path of a file, so it can have no dot in it, and no empty part."
-
-	^ (aString size between: 1 and: 64) and: [
-			  (aString allSatisfy: [ :each | each asciiValue < 128 and: [ each isAlphaNumeric or: [ '_+-/' includes: each ] ] ]) and: [
-				  ($/ split: aString) noneSatisfy: [ :part | part isEmpty ] ] ]
+	session := nil
 ]
 
 { #category : 'instance creation' }
@@ -79,21 +63,17 @@ CELTimeZone class >> named: aString [
 	(#( '' 'UTC' ) includes: aString) ifTrue: [ ^ CELFixedTimeZone offset: 0 ].
 	offset := self readOffset: aString.
 	offset ifNotNil: [ ^ CELFixedTimeZone offset: offset ].
-	^ (self isPlaceName: aString) ifTrue: [ self placeNamed: aString ]
+	^ self places at: aString ifPresent: [ :file | file zone ] ifAbsent: [ nil ]
 ]
 
 { #category : 'private' }
-CELTimeZone class >> placeNamed: aString [
-	"Some file systems find `europe/PARIS` too. I keep only one spelling of each name, the last one, so that a rule cannot fill the memory with thousands of them. A zone is read once."
+CELTimeZone class >> places [
+	"Answer a CELTimeZoneFile for each name. All names are read at once, so a rule never waits for the disk to look for a name that does not exist, and it cannot fill the memory with names. An image can start again on another machine, so the names are read again then."
 
-	| known file zone |
-	places ifNil: [ places := Dictionary new ].
-	known := places at: aString asLowercase ifAbsent: [ nil ].
-	(known isNotNil and: [ known key = aString ]) ifTrue: [ ^ known value ].
-	file := (self fileNamed: aString) ifNil: [ ^ nil ].
-	zone := known ifNil: [ CELPlaceTimeZone fromFile: file ] ifNotNil: [ known value ].
-	places at: aString asLowercase put: aString copy -> zone.
-	^ zone
+	session == Smalltalk session ifFalse: [
+			places := self readPlaces.
+			session := Smalltalk session ].
+	^ places
 ]
 
 { #category : 'private' }
@@ -113,6 +93,35 @@ CELTimeZone class >> readOffset: aString [
 	^ aString first = $-
 		  ifTrue: [ offset negated ]
 		  ifFalse: [ offset ]
+]
+
+{ #category : 'private' }
+CELTimeZone class >> readPlaces [
+	"The first folder that has a name wins."
+
+	| result |
+	result := Dictionary new.
+	self folders do: [ :folder | self readPlacesIn: folder prefix: '' into: result ].
+	self aliases keysAndValuesDo: [ :oldName :newName |
+		result at: newName ifPresent: [ :file | result at: oldName ifAbsentPut: [ file ] ] ].
+	^ result
+]
+
+{ #category : 'private' }
+CELTimeZone class >> readPlacesIn: aFolder prefix: aString into: aDictionary [
+	"No name has more than four parts, such as `posix/America/Indiana/Knox`. A link to a folder around it would go on forever."
+
+	| entries |
+	(aString occurrencesOf: $/) > 3 ifTrue: [ ^ self ].
+	entries := [ aFolder entries ]
+		           on: FileException , DirectoryDoesNotExist
+		           do: [ ^ self ].
+	entries do: [ :entry |
+			| place |
+			place := aString , entry basename.
+			entry isDirectory
+				ifTrue: [ self readPlacesIn: entry reference prefix: place , '/' into: aDictionary ]
+				ifFalse: [ aDictionary at: place ifAbsentPut: [ CELTimeZoneFile on: entry reference ] ] ]
 ]
 
 { #category : 'accessing' }

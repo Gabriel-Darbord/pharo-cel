@@ -122,3 +122,5 @@ A constant has the same value in all rules. A container is a prefix that a rule 
 ## Time zones
 
 The functions of time read the time zones from the files of the system, in `/usr/share/zoneinfo`. Windows does not have them. There, copy such a folder to the machine, and name it with `CELTimeZone folders:`. Without it, only `UTC` and differences such as `+02:00` work.
+
+The names are read once, when the first rule needs one. They are read again after the image was closed and opened, and after `CELTimeZone folders:`. Capital and small letters are different on each system: `Europe/Paris` is a time zone, and `europe/paris` is none.

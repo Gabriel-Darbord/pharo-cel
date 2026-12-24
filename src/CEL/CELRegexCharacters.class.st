@@ -31,6 +31,12 @@ CELRegexCharacters >> instructionBefore: anInstruction in: aBuilder [
 			   yourself)
 ]
 
+{ #category : 'building' }
+CELRegexCharacters >> instructionCount [
+
+	^ 1
+]
+
 { #category : 'accessing' }
 CELRegexCharacters >> set [
 
