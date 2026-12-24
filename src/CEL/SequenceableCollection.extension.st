@@ -1,0 +1,66 @@
+Extension { #name : 'SequenceableCollection' }
+
+{ #category : '*CEL' }
+SequenceableCollection >> asCELValueIn: aRun [
+	"I am a list. My elements become values of CEL when a rule reads them."
+
+	^ self
+]
+
+{ #category : '*CEL' }
+SequenceableCollection >> celElementAt: anInteger in: aRun [
+
+	^ (self at: anInteger) asCELValueIn: aRun
+]
+
+{ #category : '*CEL' }
+SequenceableCollection >> celEquals: aValue in: aRun [
+
+	aRun spend: 1.
+	aValue celType == CELType list ifFalse: [ ^ false ].
+	aValue size = self size ifFalse: [ ^ false ].
+	1 to: self size do: [ :index |
+			aRun spend: 1.
+			((aRun require: (self celElementAt: index in: aRun)) celEquals: (aRun require: (aValue celElementAt: index in: aRun)) in: aRun)
+				ifFalse: [ ^ false ] ].
+	^ true
+]
+
+{ #category : '*CEL' }
+SequenceableCollection >> celFirstOf: elements at: anInteger in: aRun [
+	"The first variable of a macro with two variables: an index, counted from 0."
+
+	^ anInteger - 1
+]
+
+{ #category : '*CEL' }
+SequenceableCollection >> celPrintOn: aStream [
+
+	aStream << '['.
+	self do: [ :each | each celPrintOn: aStream ] separatedBy: [ aStream << ', ' ].
+	aStream << ']'
+]
+
+{ #category : '*CEL' }
+SequenceableCollection >> celRangeIn: aRun [
+
+	^ self
+]
+
+{ #category : '*CEL' }
+SequenceableCollection >> celSecondOf: elements at: anInteger in: aRun [
+
+	^ self celElementAt: anInteger in: aRun
+]
+
+{ #category : '*CEL' }
+SequenceableCollection >> celSize [
+
+	^ self size
+]
+
+{ #category : '*CEL' }
+SequenceableCollection >> celType [
+
+	^ CELType list
+]

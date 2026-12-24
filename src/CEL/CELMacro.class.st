@@ -86,6 +86,12 @@ CELMacro class >> standard [
 			   expansion: [ :call | (call comprehension: CELCollectNode variables: 1) filter: (call argument: 2) ]) }
 ]
 
+{ #category : 'accessing' }
+CELMacro >> argumentCount [
+
+	^ argumentCount
+]
+
 { #category : 'initialization' }
 CELMacro >> beMember [
 
@@ -96,6 +102,19 @@ CELMacro >> beMember [
 CELMacro >> expand: aCall in: aParser [
 
 	^ expansion value: (CELMacroCall on: aCall parser: aParser)
+]
+
+{ #category : 'testing' }
+CELMacro >> hasSameSignatureAs: aMacro [
+
+	^ name = aMacro name and: [
+		  namespace = aMacro namespace and: [ isMember = aMacro isMember and: [ argumentCount = aMacro argumentCount ] ] ]
+]
+
+{ #category : 'testing' }
+CELMacro >> isMember [
+
+	^ isMember
 ]
 
 { #category : 'testing' }
@@ -110,6 +129,12 @@ CELMacro >> matches: aCall [
 CELMacro >> name [
 
 	^ name
+]
+
+{ #category : 'accessing' }
+CELMacro >> namespace [
+
+	^ namespace
 ]
 
 { #category : 'printing' }

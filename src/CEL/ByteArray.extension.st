@@ -1,6 +1,13 @@
 Extension { #name : 'ByteArray' }
 
 { #category : '*CEL' }
+ByteArray >> celEquals: aValue in: aRun [
+
+	aRun spend: self size // 10.
+	^ aValue celType == CELType bytes and: [ self = aValue ]
+]
+
+{ #category : '*CEL' }
 ByteArray >> celPrintOn: aStream [
 
 	aStream << 'b"'.
@@ -11,4 +18,16 @@ ByteArray >> celPrintOn: aStream [
 				ifTrue: [ aStream nextPut: character ]
 				ifFalse: [ aStream << '\x' << (byte printPaddedWith: $0 to: 2 base: 16) ] ].
 	aStream nextPut: $"
+]
+
+{ #category : '*CEL' }
+ByteArray >> celRangeIn: aRun [
+
+	^ CELFailure kind: #noSuchOverload message: 'A value of the type "bytes" has no elements'
+]
+
+{ #category : '*CEL' }
+ByteArray >> celType [
+
+	^ CELType bytes
 ]

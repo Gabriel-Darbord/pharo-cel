@@ -1,0 +1,85 @@
+"
+I count the instructions of a regular expression while they are made. A short pattern such as `(((a{100}){100}){100})` could need a million of them, so I refuse to make more than my maximum.
+"
+Class {
+	#name : 'CELRegexBuilder',
+	#superclass : 'Object',
+	#instVars : [
+		'size',
+		'maximumSize',
+		'hasAssertions'
+	],
+	#category : 'CEL-Regex',
+	#package : 'CEL',
+	#tag : 'Regex'
+}
+
+{ #category : 'building' }
+CELRegexBuilder >> add: anInstruction [
+
+	size := size + 1.
+	size > maximumSize ifTrue: [ CELRegexError signal: 'The pattern is too large' ].
+	anInstruction index: size.
+	^ anInstruction
+]
+
+{ #category : 'building' }
+CELRegexBuilder >> addAssertion: anInstruction [
+
+	hasAssertions := true.
+	^ self add: anInstruction
+]
+
+{ #category : 'building' }
+CELRegexBuilder >> branchTo: anInstruction or: anotherInstruction [
+
+	^ self add: (CELRegexBranchInstruction new
+			   first: anInstruction;
+			   second: anotherInstruction;
+			   yourself)
+]
+
+{ #category : 'accessing' }
+CELRegexBuilder >> hasAssertions [
+
+	^ hasAssertions
+]
+
+{ #category : 'initialization' }
+CELRegexBuilder >> initialize [
+
+	super initialize.
+	size := 0.
+	maximumSize := 10000.
+	hasAssertions := false
+]
+
+{ #category : 'building' }
+CELRegexBuilder >> mark: anInteger before: anInstruction [
+
+	^ self add: (CELRegexMarkInstruction new
+			   markIndex: anInteger;
+			   next: anInstruction;
+			   yourself)
+]
+
+{ #category : 'accessing' }
+CELRegexBuilder >> maximumSize [
+
+	^ maximumSize
+]
+
+{ #category : 'building' }
+CELRegexBuilder >> programFor: aNode [
+	"Answer the first instruction. The marks 1 and 2 are for the whole match."
+
+	| end |
+	end := self mark: 2 before: (self add: CELRegexEndInstruction new).
+	^ self mark: 1 before: (aNode instructionBefore: end in: self)
+]
+
+{ #category : 'accessing' }
+CELRegexBuilder >> size [
+
+	^ size
+]

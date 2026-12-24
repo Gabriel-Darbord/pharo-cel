@@ -1,0 +1,288 @@
+"
+I say what a rule can use: variables, functions, macros and types. What I do not know, a rule cannot reach. I compile the text of a rule into a CELRule.
+
+```smalltalk
+rule := CELEnvironment new
+	        variable: 'age' type: 'int';
+	        compile: 'age >= 18'.
+rule valueWith: { 'age' -> 20 } ""true""
+```
+
+- A type is a CELType, or its signature such as `list<string>`.
+- `library:` adds the functions, macros and types of a CELLibrary. `CELEnvironment extended` has all the libraries of this package.
+- `function:do:` adds one function that is a block.
+- `container:` is a prefix for names, as a package is in other languages: with the container `a.b`, the name `x` can stand for `a.b.x`, `a.x` or `x`, in this order.
+- `limit:` says what one evaluation can cost.
+"
+Class {
+	#name : 'CELEnvironment',
+	#superclass : 'Object',
+	#instVars : [
+		'container',
+		'declarations',
+		'types',
+		'functions',
+		'macros',
+		'limit',
+		'allowsOptionals',
+		'objectTypes'
+	],
+	#classInstVars : [
+		'typeConstants'
+	],
+	#category : 'CEL-Evaluation',
+	#package : 'CEL',
+	#tag : 'Evaluation'
+}
+
+{ #category : 'private' }
+CELEnvironment class >> constantForType: aName [
+
+	| type |
+	type := CELType fromString: aName.
+	^ CELConstant named: aName type: (CELType typeOf: type) value: type
+]
+
+{ #category : 'accessing' }
+CELEnvironment class >> defaultLimit [
+	"What one evaluation can cost if nobody says something else. Kubernetes takes the same number for one rule."
+
+	^ 1000000
+]
+
+{ #category : 'instance creation' }
+CELEnvironment class >> extended [
+	"Answer an environment with all the libraries of this package."
+
+	^ self new addExtensions
+]
+
+{ #category : 'accessing' }
+CELEnvironment class >> forgetTypeConstants [
+
+	typeConstants := nil
+]
+
+{ #category : 'accessing' }
+CELEnvironment class >> typeConstants [
+	"The names of types that every rule can use, as in `type(x) == int`."
+
+	^ typeConstants ifNil: [
+			  typeConstants := (#( 'bool' 'int' 'uint' 'double' 'string' 'bytes' 'list' 'map' 'type' 'null_type' 'google.protobuf.Timestamp'
+			                       'google.protobuf.Duration' ) collect: [ :name | name -> (self constantForType: name) ]) asDictionary ]
+]
+
+{ #category : 'initialization' }
+CELEnvironment >> addExtensions [
+
+	CELLibrary extensions do: [ :library | self library: library ]
+]
+
+{ #category : 'declaring' }
+CELEnvironment >> addFunction: aFunction [
+
+	functions at: aFunction name put: (aFunction overloads
+			 inject: (functions at: aFunction name ifAbsent: [ CELFunction named: aFunction name overloads: #(  ) ])
+			 into: [ :function :overload | function with: overload ])
+]
+
+{ #category : 'declaring' }
+CELEnvironment >> addType: aType [
+	"Rules can name the type."
+
+	types at: aType name asString put: aType.
+	declarations at: aType name asString put: (CELConstant named: aType name type: (CELType typeOf: aType) value: aType)
+]
+
+{ #category : 'accessing' }
+CELEnvironment >> allowsOptionals: aBoolean [
+	"Whether a rule can use `a.?b`, `a[?b]` and `[?a]`."
+
+	allowsOptionals := aBoolean
+]
+
+{ #category : 'looking up' }
+CELEnvironment >> candidatesFor: aName [
+	"Answer the names that the name can stand for, in the order in which they are tried."
+
+	| prefix |
+	aName first = $. ifTrue: [ ^ { aName allButFirst } ].
+	container ifEmpty: [ ^ { aName } ].
+	prefix := container.
+	^ Array streamContents: [ :stream |
+			  [ prefix isEmpty ] whileFalse: [
+					  stream nextPut: prefix , '.' , aName.
+					  prefix := (prefix includes: $.)
+						            ifTrue: [ prefix copyUpToLast: $. ]
+						            ifFalse: [ '' ] ].
+			  stream nextPut: aName ]
+]
+
+{ #category : 'compiling' }
+CELEnvironment >> compile: aString [
+
+	^ self compileUnchecked: aString
+]
+
+{ #category : 'compiling' }
+CELEnvironment >> compileUnchecked: aString [
+	"Answer a rule whose types are only looked at while it runs."
+
+	^ CELRule source: aString node: (self parse: aString) environment: self
+]
+
+{ #category : 'declaring' }
+CELEnvironment >> constant: aName type: aType value: anObject [
+
+	| type |
+	type := self typeFrom: aType.
+	declarations at: aName put: (CELConstant
+			 named: aName
+			 type: type
+			 value: (type valueOf: anObject named: aName in: (CELRun of: self bindings: Dictionary new limit: limit)))
+]
+
+{ #category : 'accessing' }
+CELEnvironment >> container [
+
+	^ container
+]
+
+{ #category : 'accessing' }
+CELEnvironment >> container: aName [
+
+	container := aName
+]
+
+{ #category : 'looking up' }
+CELEnvironment >> declarationNamed: aName [
+
+	^ declarations at: aName ifAbsent: [ self class typeConstants at: aName ifAbsent: [ nil ] ]
+]
+
+{ #category : 'looking up' }
+CELEnvironment >> declarationsFor: aName [
+	"Answer the variables and constants that the name can stand for."
+
+	^ (self candidatesFor: aName) collect: [ :name | self declarationNamed: name ] thenReject: [ :each | each isNil ]
+]
+
+{ #category : 'declaring' }
+CELEnvironment >> function: aSignature cost: aCost do: aBlock [
+	"The cost is a number, or a block that gets the sizes of the arguments. In the block use only `+`, `*`, `min:` and `max:`: the sizes are ranges when the cost is estimated."
+
+	| overload |
+	overload := CELSignatureReader readFunction: aSignature types: types.
+	overload
+		implementation: (CELBlockImplementation block: aBlock result: overload resultType);
+		costRule: (aCost isNumber
+				 ifTrue: [ [ :sizes | aCost ] ]
+				 ifFalse: [ aCost ]).
+	self addFunction: (CELFunction named: overload functionName overloads: { overload })
+]
+
+{ #category : 'declaring' }
+CELEnvironment >> function: aSignature do: aBlock [
+	"Add a function such as `string.shout() -> string`. The block gets the arguments as objects of Pharo, and first of all the value on which the function is called."
+
+	self function: aSignature cost: nil do: aBlock
+]
+
+{ #category : 'looking up' }
+CELEnvironment >> functionFor: aName [
+	"Answer the function that the name stands for, or nil."
+
+	(self candidatesFor: aName) do: [ :name | functions at: name ifPresent: [ :function | ^ function ] ].
+	^ nil
+]
+
+{ #category : 'initialization' }
+CELEnvironment >> initialize [
+
+	super initialize.
+	container := ''.
+	declarations := Dictionary new.
+	types := Dictionary new.
+	functions := Dictionary new.
+	macros := OrderedCollection withAll: CELMacro standard.
+	limit := self class defaultLimit.
+	allowsOptionals := false.
+	self
+		library: CELStandardLibrary;
+		library: CELConversionLibrary;
+		library: CELTimeLibrary
+]
+
+{ #category : 'declaring' }
+CELEnvironment >> library: aLibraryClass [
+	"Rules can use the functions, the macros and the types of the library."
+
+	| library |
+	library := aLibraryClass default.
+	library functions do: [ :function | self addFunction: function ].
+	macros addAllFirst: library macros.
+	library types do: [ :type | self addType: type ].
+	library prepare: self
+]
+
+{ #category : 'accessing' }
+CELEnvironment >> limit [
+
+	^ limit
+]
+
+{ #category : 'accessing' }
+CELEnvironment >> limit: anInteger [
+
+	limit := anInteger
+]
+
+{ #category : 'declaring' }
+CELEnvironment >> macro: aMacro [
+
+	macros addFirst: aMacro
+]
+
+{ #category : 'looking up' }
+CELEnvironment >> objectTypeOf: anObject [
+	"Answer the type of an object of the program."
+
+	^ CELType opaque
+]
+
+{ #category : 'compiling' }
+CELEnvironment >> parse: aString [
+
+	^ CELParser new
+		  macros: macros;
+		  allowsOptionals: allowsOptionals;
+		  parse: aString
+]
+
+{ #category : 'declaring' }
+CELEnvironment >> removeMacros [
+	"Forget the standard macros, `has` too. The macros of the other libraries stay."
+
+	macros := macros reject: [ :macro | CELMacro standard anySatisfy: [ :standard | standard hasSameSignatureAs: macro ] ]
+]
+
+{ #category : 'evaluating' }
+CELEnvironment >> runWith: aDictionary [
+
+	^ CELRun of: self bindings: aDictionary limit: limit
+]
+
+{ #category : 'private' }
+CELEnvironment >> typeFrom: anObject [
+
+	^ anObject isString
+		  ifTrue: [ CELSignatureReader readType: anObject types: types ]
+		  ifFalse: [ anObject ]
+]
+
+{ #category : 'declaring' }
+CELEnvironment >> variable: aName type: aType [
+	"The type is a CELType or a text such as `map<string, int>`."
+
+	declarations at: aName put: (CELVariable named: aName type: (self typeFrom: aType))
+]

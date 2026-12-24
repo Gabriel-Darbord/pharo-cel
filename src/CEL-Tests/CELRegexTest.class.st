@@ -1,0 +1,104 @@
+"
+I test the regular expressions, and that no pattern takes long.
+"
+Class {
+	#name : 'CELRegexTest',
+	#superclass : 'TestCase',
+	#category : 'CEL-Tests-Evaluation',
+	#package : 'CEL-Tests',
+	#tag : 'Evaluation'
+}
+
+{ #category : 'private' }
+CELRegexTest >> assert: aPattern matches: aText as: marks [
+	"The marks are the text of the first match and those of its groups."
+
+	| match |
+	match := (CELRegex on: aPattern) firstMatchIn: aText.
+	self assert: ((0 to: (CELRegex on: aPattern) groupCount) collect: [ :index | match group: index ]) equals: marks.
+	self assert: ((CELRegex on: aPattern) matches: aText)
+]
+
+{ #category : 'tests - matching' }
+CELRegexTest >> testAllMatches [
+
+	self assert: (((CELRegex on: 'b*') allMatchesIn: 'abc') collect: [ :match | match start ] as: Array) equals: #( 1 2 4 ).
+	self assert: (((CELRegex on: '^a') allMatchesIn: 'aaa') collect: [ :match | match start ] as: Array) equals: #( 1 )
+]
+
+{ #category : 'tests - matching' }
+CELRegexTest >> testCharacters [
+
+	{
+		('\d' -> '7').
+		('\D' -> 'x').
+		('\s' -> ' ').
+		('\pL' -> 'x').
+		('\p{Lu}' -> 'X').
+		('[[:alpha:]]' -> 'x').
+		('[^[:alpha:]]' -> '1').
+		('[]a]' -> ']').
+		('[a-]' -> '-').
+		('\x41' -> 'A').
+		('\x{1F600}' -> (Character value: 16r1F600) asString).
+		('\101' -> 'A').
+		('\Qa.b\E' -> 'a.b').
+		('(?i)straSSE' -> 'STRAsse').
+		('(?s).' -> String lf).
+		('a{,2}' -> 'a{,2}') } do: [ :each | self assert: each key matches: each value as: { each value } ].
+	self deny: ((CELRegex on: '.') matches: String lf).
+	self deny: ((CELRegex on: 'a$') matches: 'a' , String lf)
+]
+
+{ #category : 'tests - matching' }
+CELRegexTest >> testFirstMatch [
+
+	self assert: '(\w+)@(\w+)' matches: 'me: ada@home' as: #( 'ada@home' 'ada' 'home' ).
+	self assert: 'a|ab' matches: 'ab' as: #( 'a' ).
+	self assert: '(a*)(ab)*(b*)' matches: 'abb' as: { 'abb'. 'a'. nil. 'bb' }.
+	self assert: 'a+?' matches: 'aaa' as: #( 'a' ).
+	self assert: '(?U)a+' matches: 'aaa' as: #( 'a' ).
+	self assert: '(|a)+' matches: 'aaa' as: #( '' '' ).
+	self assert: '(a|b){2,3}' matches: 'abab' as: #( 'aba' 'a' ).
+	self assert: '\bfoo\b' matches: 'afoo foo' as: #( 'foo' ).
+	self assert: '(?m)^b$' matches: 'a' , String lf , 'b' as: #( 'b' )
+]
+
+{ #category : 'tests - limits' }
+CELRegexTest >> testNoPatternIsTooLarge [
+
+	{
+		'((a{100}){100}){100}'.
+		'(((x{1,1000}){1,1000}){1,1000})'.
+		(String new: 100000 withAll: $a).
+		(String new: 5000 withAll: $() } do: [ :pattern | self should: [ CELRegex on: pattern ] raise: CELRegexError ].
+	CELRegex on: '(?:(?:(?:){1000}){1000}){1000}'
+]
+
+{ #category : 'tests - limits' }
+CELRegexTest >> testStatesAreForgotten [
+	"The states of this pattern double with each number more. Only some of them are kept."
+
+	| random text |
+	random := Random seed: 42.
+	text := String new: 5000 streamContents: [ :stream | 5000 timesRepeat: [ stream nextPut: ('ab' at: (random nextInteger: 2)) ] ].
+	self assert: ((CELRegex on: 'a[ab]{14}c') matches: text , 'a' , (String new: 14 withAll: $b) , 'c')
+]
+
+{ #category : 'tests - limits' }
+CELRegexTest >> testTimeIsLinear [
+	"An engine that goes back would need more than a lifetime for each of these."
+
+	| text |
+	text := String new: 20000 withAll: $a.
+	#( '(a+)+b' '(a*)*b' '(a|aa)+b' '(a|a)*b' '(.*)(.*)(.*)(.*)(.*)b' '(a?){50}a{50}b' ) do: [ :pattern |
+		self should: [ self deny: ((CELRegex on: pattern) matches: text) ] notTakeMoreThan: 10 seconds ].
+	self assert: ((CELRegex on: '(a+)+$') firstMatchIn: text) text size equals: 20000
+]
+
+{ #category : 'tests - errors' }
+CELRegexTest >> testWrongPatterns [
+
+	#( '(' ')' '[' '[b-a]' '*' 'a**' 'a{2}{3}' 'a{3,2}' 'a{1001}' '\1' '\8' '\' '(?z)' '(?=a)' '(?P<a' '\p{Foo}' '[[:foo:]]'
+	   '\x4' '\C' '(?-)' ) do: [ :pattern | self should: [ CELRegex on: pattern ] raise: CELRegexError ]
+]

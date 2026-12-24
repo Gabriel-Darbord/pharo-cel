@@ -1,0 +1,87 @@
+Extension { #name : 'Object' }
+
+{ #category : '*CEL' }
+Object >> asCELValueIn: aRun [
+	"Answer what a rule sees of me. A rule never gets an object of the program itself, only a CELObject that stands for it."
+
+	^ aRun standInFor: self
+]
+
+{ #category : '*CEL' }
+Object >> asPharoValueIn: aRun [
+	"Answer what the program sees of a value that a rule made."
+
+	^ self
+]
+
+{ #category : '*CEL' }
+Object >> celEquals: aValue in: aRun [
+
+	^ self celType == aValue celType and: [ self = aValue ]
+]
+
+{ #category : '*CEL' }
+Object >> celFieldAt: aName in: aRun [
+
+	^ CELFailure noFieldsIn: self celType
+]
+
+{ #category : '*CEL' }
+Object >> celHasFieldAt: aName in: aRun [
+
+	^ CELFailure noFieldsIn: self celType
+]
+
+{ #category : '*CEL' }
+Object >> celKey [
+	"Answer me in the form that the keys of a map have, or nil if I cannot be a key."
+
+	^ nil
+]
+
+{ #category : '*CEL' }
+Object >> celNumber [
+	"Answer a number of Pharo if I am a number for a rule, or nil."
+
+	^ nil
+]
+
+{ #category : '*CEL' }
+Object >> celOptionalFieldAt: aName in: aRun [
+
+	^ CELFailure noFieldsIn: self celType
+]
+
+{ #category : '*CEL' }
+Object >> celPharoValue [
+	"The result of a rule: the errors of rules signal an exception here."
+
+	^ self
+]
+
+{ #category : '*CEL' }
+Object >> celRangeIn: aRun [
+	"Answer the list of what a macro such as `all` goes over: my elements, or my keys."
+
+	^ CELFailure kind: #noSuchOverload message: ('A value of the type "{1}" has no elements' format: { self celType runtimeName })
+]
+
+{ #category : '*CEL' }
+Object >> celSize [
+	"The number of parts of me that an operation can have to look at."
+
+	^ 1
+]
+
+{ #category : '*CEL' }
+Object >> celType [
+
+	^ CELType opaque
+]
+
+{ #category : '*CEL' }
+Object >> isCELValue [
+	"Errors and unknown values are not: see CELNoValue."
+
+	^ true
+]

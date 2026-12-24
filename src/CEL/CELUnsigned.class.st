@@ -45,8 +45,38 @@ CELUnsigned >> = anObject [
 	^ self class = anObject class and: [ value = anObject value ]
 ]
 
+{ #category : 'values' }
+CELUnsigned >> asCELValueIn: aRun [
+
+	^ self
+]
+
 { #category : 'converting' }
 CELUnsigned >> asInteger [
+
+	^ value
+]
+
+{ #category : 'values' }
+CELUnsigned >> asPharoValueIn: aRun [
+
+	^ value
+]
+
+{ #category : 'values' }
+CELUnsigned >> celEquals: aValue in: aRun [
+
+	^ value celEquals: aValue in: aRun
+]
+
+{ #category : 'values' }
+CELUnsigned >> celKey [
+
+	^ value
+]
+
+{ #category : 'values' }
+CELUnsigned >> celNumber [
 
 	^ value
 ]
@@ -57,6 +87,12 @@ CELUnsigned >> celPrintOn: aStream [
 	aStream
 		print: value;
 		<< 'u'
+]
+
+{ #category : 'values' }
+CELUnsigned >> celType [
+
+	^ CELType uint
 ]
 
 { #category : 'comparing' }
