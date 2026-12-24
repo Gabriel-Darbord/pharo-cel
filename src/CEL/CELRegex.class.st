@@ -159,9 +159,10 @@ CELRegex >> setOf: instructions after: aCodePoint [
 
 { #category : 'initialization' }
 CELRegex >> setPattern: aString [
+	"The pattern is copied. I can live longer than one evaluation, and the text can be one of the program, which may change it."
 
 	| parser node builder |
-	pattern := aString.
+	pattern := aString copy.
 	parser := CELRegexParser new.
 	node := parser parse: aString.
 	groupNames := parser groupNames asArray.

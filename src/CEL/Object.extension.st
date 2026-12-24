@@ -68,6 +68,13 @@ Object >> celKey [
 ]
 
 { #category : '*CEL' }
+Object >> celLiteral [
+	"Answer me as a value that a rule can have in its text. Nobody can change it, because every evaluation answers the same one."
+
+	^ self
+]
+
+{ #category : '*CEL' }
 Object >> celNumber [
 	"Answer a number of Pharo if I am a number for a rule, or nil."
 

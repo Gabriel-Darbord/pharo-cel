@@ -40,6 +40,12 @@ String >> celKey [
 ]
 
 { #category : '*CEL' }
+String >> celLiteral [
+
+	^ self copy beReadOnlyObject
+]
+
+{ #category : '*CEL' }
 String >> celPrintOn: aStream [
 
 	aStream nextPut: $".

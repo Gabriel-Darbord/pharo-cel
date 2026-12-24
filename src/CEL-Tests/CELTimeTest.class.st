@@ -31,6 +31,17 @@ CELTimeTest >> testFirstAndLastTimestampAsValues [
 ]
 
 { #category : 'tests - time zones' }
+CELTimeTest >> testNameOfATimeZoneCanChange [
+
+	| name |
+	name := 'Europe/Paris' copy.
+	self assert: ((CELTimeZone named: name) offsetAt: 1719792000) equals: 7200.
+	name replaceFrom: 1 to: 12 with: 'Asia/Kolkata'.
+	self assert: ((CELTimeZone named: name) offsetAt: 1719792000) equals: 19800.
+	self assert: ((CELTimeZone named: 'Europe/Paris') offsetAt: 1719792000) equals: 7200
+]
+
+{ #category : 'tests - time zones' }
 CELTimeTest >> testNamesOfTimeZonesAreNoPaths [
 
 	#( '../../../etc/passwd' '/etc/passwd' 'Europe/../Europe/Paris' 'Europe' 'nowhere' 'Europe/Paris ' '+1' '25:00' ) do: [ :name |
@@ -46,6 +57,16 @@ CELTimeTest >> testOldNamesOfTimeZones [
 			zone := CELTimeZone named: each value.
 			self assert: zone isNotNil description: [ each value ].
 			self assert: ((CELTimeZone named: each key) offsetAt: 1700000000) equals: (zone offsetAt: 1700000000) ]
+]
+
+{ #category : 'tests - time zones' }
+CELTimeTest >> testOtherSpellingsOfATimeZoneTakeNoMemory [
+	"Some file systems find a file in small letters too."
+
+	#( 'Europe/Paris' 'europe/paris' 'EUROPE/PARIS' 'Europe/Paris' ) do: [ :name |
+			| zone |
+			zone := CELTimeZone named: name.
+			self assert: (zone isNil or: [ zone == (CELTimeZone named: 'Europe/Paris') ]) description: name ]
 ]
 
 { #category : 'tests - durations' }

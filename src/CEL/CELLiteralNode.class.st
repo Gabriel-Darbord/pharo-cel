@@ -55,5 +55,5 @@ CELLiteralNode >> value [
 { #category : 'accessing' }
 CELLiteralNode >> value: anObject [
 
-	value := anObject
+	value := anObject celLiteral
 ]

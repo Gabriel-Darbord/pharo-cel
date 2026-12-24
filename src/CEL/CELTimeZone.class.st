@@ -38,6 +38,14 @@ CELTimeZone class >> aliases [
 				                'Zulu' 'Etc/UTC' ) ]
 ]
 
+{ #category : 'private' }
+CELTimeZone class >> fileNamed: aString [
+	"Answer nil if there is no such place."
+
+	^ (CELPlaceTimeZone fileNamed: aString in: self folders) ifNil: [
+		  self aliases at: aString ifPresent: [ :newName | CELPlaceTimeZone fileNamed: newName in: self folders ] ifAbsent: [ nil ] ]
+]
+
 { #category : 'accessing' }
 CELTimeZone class >> folders [
 	"The folders where an operating system can have its time zones. Windows has none: put the folder of a copy of the IANA database here."
@@ -71,9 +79,21 @@ CELTimeZone class >> named: aString [
 	(#( '' 'UTC' ) includes: aString) ifTrue: [ ^ CELFixedTimeZone offset: 0 ].
 	offset := self readOffset: aString.
 	offset ifNotNil: [ ^ CELFixedTimeZone offset: offset ].
-	(self isPlaceName: aString) ifFalse: [ ^ nil ].
+	^ (self isPlaceName: aString) ifTrue: [ self placeNamed: aString ]
+]
+
+{ #category : 'private' }
+CELTimeZone class >> placeNamed: aString [
+	"Some file systems find `europe/PARIS` too. I keep only one spelling of each name, the last one, so that a rule cannot fill the memory with thousands of them. A zone is read once."
+
+	| known file zone |
 	places ifNil: [ places := Dictionary new ].
-	^ places at: aString ifAbsent: [ (self readPlace: aString) ifNotNil: [ :zone | places at: aString put: zone ] ]
+	known := places at: aString asLowercase ifAbsent: [ nil ].
+	(known isNotNil and: [ known key = aString ]) ifTrue: [ ^ known value ].
+	file := (self fileNamed: aString) ifNil: [ ^ nil ].
+	zone := known ifNil: [ CELPlaceTimeZone fromFile: file ] ifNotNil: [ known value ].
+	places at: aString asLowercase put: aString copy -> zone.
+	^ zone
 ]
 
 { #category : 'private' }
@@ -93,13 +113,6 @@ CELTimeZone class >> readOffset: aString [
 	^ aString first = $-
 		  ifTrue: [ offset negated ]
 		  ifFalse: [ offset ]
-]
-
-{ #category : 'private' }
-CELTimeZone class >> readPlace: aString [
-
-	^ (CELPlaceTimeZone named: aString in: self folders) ifNil: [
-		  self aliases at: aString ifPresent: [ :newName | CELPlaceTimeZone named: newName in: self folders ] ifAbsent: [ nil ] ]
 ]
 
 { #category : 'accessing' }

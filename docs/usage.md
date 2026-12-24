@@ -75,6 +75,8 @@ For JSON that is already parsed, `map<string, dyn>` is a good type.
 
 Giving a value to a rule does not copy it. Only a collection without an order, such as a `Set`, becomes a list first. A rule never changes what you give to it.
 
+A text or bytes that stand in the rule itself are read-only when you get them, because each evaluation gives the same object. Take a `copy` to change one.
+
 ## Errors when a rule runs
 
 `valueWith:` signals an error. `resultWith:` answers it, which is better for many evaluations.

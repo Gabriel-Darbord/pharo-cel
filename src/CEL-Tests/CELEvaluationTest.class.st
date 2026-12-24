@@ -158,6 +158,16 @@ CELEvaluationTest >> testMessageNamesTheOperatorAsItIsWritten [
 		self assert: ((CELEnvironment new compileUnchecked: rule) resultWith: {  }) messageText equals: message ]
 ]
 
+{ #category : 'tests - evaluating' }
+CELEvaluationTest >> testNobodyCanChangeARule [
+	"The texts and the bytes of a rule are the same objects in each evaluation, so they are read-only."
+
+	#( '"hello"' 'b"abc"' '["a", "b"][0]' '{"a": "b"}.a' 'true ? "admin" : "none"' ) do: [ :text |
+			| value |
+			value := (CELEnvironment new compile: text) valueWith: #(  ).
+			self should: [ value at: 1 put: value last ] raise: ModificationForbidden ]
+]
+
 { #category : 'tests - comparing' }
 CELEvaluationTest >> testNumbersOfDifferentTypes [
 
@@ -193,6 +203,20 @@ CELEvaluationTest >> testObjectsOfPharoAreValues [
 	   'map[3] == "three"' 'map[3.0] == "three"' '"name" in map' 'identity["name"] == "Ada"' 'type(symbol) == string'
 	   'text.startsWith("he")' 'list.map(x, x * 2) == [2, 4]' ) do: [ :text |
 		self assert: (self resultOf: text with: bindings) equals: true ]
+]
+
+{ #category : 'tests - evaluating' }
+CELEvaluationTest >> testPatternOfTheProgramCanChange [
+	"The rule keeps the expression for the next evaluation, but not the text of the program."
+
+	| rule pattern |
+	rule := CELEnvironment new
+		        variable: 'pattern' type: 'string';
+		        compile: '"abc".matches(pattern)'.
+	pattern := 'abc' copy.
+	self assert: (rule valueWith: { ('pattern' -> pattern) }).
+	pattern at: 1 put: $x.
+	self deny: (rule valueWith: { ('pattern' -> 'xbc') })
 ]
 
 { #category : 'tests - evaluating' }
@@ -246,6 +270,15 @@ CELEvaluationTest >> testResultsAreObjectsOfPharo [
 	self assert: 'type(1u)' gives: CELType uint.
 	self assert: 'duration("90s")' gives: 90 seconds.
 	self assert: 'timestamp("2024-02-29T12:00:00Z")' gives: (DateAndTime fromString: '2024-02-29T12:00:00+00:00')
+]
+
+{ #category : 'tests - evaluating' }
+CELEvaluationTest >> testResultsThatARuleMakesCanChange [
+
+	| rule |
+	rule := CELEnvironment new compile: '["a" + "b"]'.
+	(rule valueWith: #(  )) first at: 1 put: $x.
+	self assert: (rule valueWith: #(  )) equals: #( 'ab' )
 ]
 
 { #category : 'tests - values' }

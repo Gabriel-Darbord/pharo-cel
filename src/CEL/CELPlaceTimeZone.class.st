@@ -22,16 +22,20 @@ Class {
 }
 
 { #category : 'instance creation' }
-CELPlaceTimeZone class >> named: aString in: aCollection [
+CELPlaceTimeZone class >> fileNamed: aString in: aCollection [
+	"Answer the first file of this name in the folders that has a time zone in it, or nil."
 
 	aCollection do: [ :folder |
-			| file bytes |
+			| file |
 			file := folder / aString.
-			bytes := file isFile
-				         ifTrue: [ file binaryReadStreamDo: [ :stream | stream next: (file size min: 1000000) ] ]
-				         ifFalse: [ #[  ] ].
-			(bytes beginsWith: 'TZif' asByteArray) ifTrue: [ ^ self new setBytes: bytes ] ].
+			(file isFile and: [ (file binaryReadStreamDo: [ :stream | stream next: 4 ]) = 'TZif' asByteArray ]) ifTrue: [ ^ file ] ].
 	^ nil
+]
+
+{ #category : 'instance creation' }
+CELPlaceTimeZone class >> fromFile: aFile [
+
+	^ self new setBytes: (aFile binaryReadStreamDo: [ :stream | stream next: (aFile size min: 1000000) ])
 ]
 
 { #category : 'accessing' }

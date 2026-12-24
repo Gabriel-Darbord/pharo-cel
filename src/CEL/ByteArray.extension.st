@@ -28,6 +28,12 @@ ByteArray >> celJSONIn: aRun [
 ]
 
 { #category : '*CEL' }
+ByteArray >> celLiteral [
+
+	^ self copy beReadOnlyObject
+]
+
+{ #category : '*CEL' }
 ByteArray >> celPrintOn: aStream [
 
 	aStream << 'b"'.
