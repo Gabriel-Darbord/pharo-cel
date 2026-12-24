@@ -1,6 +1,12 @@
 Extension { #name : 'ByteArray' }
 
 { #category : '*CEL' }
+ByteArray class >> asCELTypeIn: anEnvironment [
+
+	^ CELType bytes
+]
+
+{ #category : '*CEL' }
 ByteArray >> celEquals: aValue in: aRun [
 
 	aRun spend: self size // 10.

@@ -25,7 +25,8 @@ Class {
 		'macros',
 		'limit',
 		'allowsOptionals',
-		'objectTypes'
+		'objectTypes',
+		'nearestTypes'
 	],
 	#classInstVars : [
 		'typeConstants'
@@ -57,7 +58,7 @@ CELEnvironment class >> extended [
 	^ self new addExtensions
 ]
 
-{ #category : 'accessing' }
+{ #category : 'initialization' }
 CELEnvironment class >> forgetTypeConstants [
 
 	typeConstants := nil
@@ -69,7 +70,7 @@ CELEnvironment class >> typeConstants [
 
 	^ typeConstants ifNil: [
 			  typeConstants := (#( 'bool' 'int' 'uint' 'double' 'string' 'bytes' 'list' 'map' 'type' 'null_type' 'google.protobuf.Timestamp'
-			                       'google.protobuf.Duration' ) collect: [ :name | name -> (self constantForType: name) ]) asDictionary ]
+			                       'google.protobuf.Duration' ) collect: [ :typeName | typeName -> (self constantForType: typeName) ]) asDictionary ]
 ]
 
 { #category : 'initialization' }
@@ -84,6 +85,33 @@ CELEnvironment >> addFunction: aFunction [
 	functions at: aFunction name put: (aFunction overloads
 			 inject: (functions at: aFunction name ifAbsent: [ CELFunction named: aFunction name overloads: #(  ) ])
 			 into: [ :function :overload | function with: overload ])
+]
+
+{ #category : 'private' }
+CELEnvironment >> addObjectTypeFor: aClass named: aName [
+	"The type is there before its fields are read, because a field can have the same type."
+
+	| type |
+	(aClass lookupSelector: #asCELValueIn:) methodClass == Object ifFalse: [
+		CELSignatureError signal: ('{1} cannot be declared: rules have a type for its objects already' format: { aClass }) ].
+	((objectTypes includesKey: aClass) or: [ types includesKey: aName asString ]) ifTrue: [
+		CELSignatureError signal: ('{1} is declared already' format: { aName }) ].
+	aClass allSuperclasses
+		detect: [ :each | CELObjectType isDeclaredBy: each ]
+		ifFound: [ :superclass | self objectTypeFor: superclass ].
+	type := CELObjectType for: aClass named: aName in: self.
+	objectTypes at: aClass put: type.
+	self
+		linkObjectTypes;
+		addType: type.
+	type readPragmas.
+	^ type
+]
+
+{ #category : 'declaring' }
+CELEnvironment >> addOverload: anOverload [
+
+	self addFunction: (CELFunction named: anOverload functionName overloads: { anOverload })
 ]
 
 { #category : 'declaring' }
@@ -172,17 +200,36 @@ CELEnvironment >> declarationsFor: aName [
 ]
 
 { #category : 'declaring' }
+CELEnvironment >> declare: aClass [
+	"Rules can use the objects of the class as its pragmas say: see CELObjectType."
+
+	self objectTypeFor: aClass
+]
+
+{ #category : 'declaring' }
+CELEnvironment >> declare: aClass as: aName with: aBlock [
+	"Rules call the type by another name than that of the class."
+
+	aBlock value: (self addObjectTypeFor: aClass named: aName)
+]
+
+{ #category : 'declaring' }
+CELEnvironment >> declare: aClass with: aBlock [
+	"The block gets the CELObjectType of the class and adds fields and methods to it, beside those of its pragmas."
+
+	aBlock value: (self objectTypeFor: aClass)
+]
+
+{ #category : 'declaring' }
 CELEnvironment >> function: aSignature cost: aCost do: aBlock [
 	"The cost is a number, or a block that gets the sizes of the arguments. In the block use only `+`, `*`, `min:` and `max:`: the sizes are ranges when the cost is estimated."
 
 	| overload |
-	overload := CELSignatureReader readFunction: aSignature types: types.
+	overload := CELSignatureReader readFunction: aSignature types: self typeNames.
 	overload
 		implementation: (CELBlockImplementation block: aBlock result: overload resultType);
-		costRule: (aCost isNumber
-				 ifTrue: [ [ :sizes | aCost ] ]
-				 ifFalse: [ aCost ]).
-	self addFunction: (CELFunction named: overload functionName overloads: { overload })
+		cost: aCost.
+	self addOverload: overload
 ]
 
 { #category : 'declaring' }
@@ -207,6 +254,8 @@ CELEnvironment >> initialize [
 	container := ''.
 	declarations := Dictionary new.
 	types := Dictionary new.
+	objectTypes := IdentityDictionary new.
+	nearestTypes := IdentityDictionary new.
 	functions := Dictionary new.
 	macros := OrderedCollection withAll: CELMacro standard.
 	limit := self class defaultLimit.
@@ -241,17 +290,47 @@ CELEnvironment >> limit: anInteger [
 	limit := anInteger
 ]
 
+{ #category : 'private' }
+CELEnvironment >> linkObjectTypes [
+
+	nearestTypes := IdentityDictionary new.
+	objectTypes keysAndValuesDo: [ :class :type | type superType: (self nearestTypeOf: class superclass) ]
+]
+
 { #category : 'declaring' }
 CELEnvironment >> macro: aMacro [
 
 	macros addFirst: aMacro
 ]
 
+{ #category : 'private' }
+CELEnvironment >> nearestTypeOf: aClass [
+	"Answer the type of the class, or of its nearest superclass that has one, or nil."
+
+	aClass ifNil: [ ^ nil ].
+	^ objectTypes at: aClass ifAbsent: [ self nearestTypeOf: aClass superclass ]
+]
+
+{ #category : 'looking up' }
+CELEnvironment >> objectTypeFor: aClass [
+	"Answer the type of the objects of the class. A rule sees nothing of them if nothing was declared."
+
+	^ objectTypes at: aClass ifAbsent: [ self addObjectTypeFor: aClass named: aClass name ]
+]
+
 { #category : 'looking up' }
 CELEnvironment >> objectTypeOf: anObject [
-	"Answer the type of an object of the program."
+	"Answer the type of an object of the program. Processes can share me, so what I remember is replaced and never changed."
 
-	^ CELType opaque
+	| class |
+	class := anObject class.
+	^ nearestTypes at: class ifAbsent: [
+			  | type |
+			  type := (self nearestTypeOf: class) ifNil: [ CELType opaque ].
+			  nearestTypes := nearestTypes copy
+				                  at: class put: type;
+				                  yourself.
+			  type ]
 ]
 
 { #category : 'compiling' }
@@ -276,12 +355,17 @@ CELEnvironment >> runWith: aDictionary [
 	^ CELRun of: self bindings: aDictionary limit: limit
 ]
 
-{ #category : 'private' }
+{ #category : 'looking up' }
 CELEnvironment >> typeFrom: anObject [
+	"Answer the type for a CELType, a class of the program, or a text such as `map<string, int>`."
 
-	^ anObject isString
-		  ifTrue: [ CELSignatureReader readType: anObject types: types ]
-		  ifFalse: [ anObject ]
+	^ anObject asCELTypeIn: self
+]
+
+{ #category : 'looking up' }
+CELEnvironment >> typeNames [
+
+	^ CELTypeNames environment: self types: types
 ]
 
 { #category : 'declaring' }

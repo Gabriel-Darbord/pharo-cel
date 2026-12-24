@@ -268,6 +268,12 @@ CELType >> accepts: aType [
 	^ name == aType name
 ]
 
+{ #category : 'converting' }
+CELType >> asCELTypeIn: anEnvironment [
+
+	^ self
+]
+
 { #category : 'values' }
 CELType >> asCELValueIn: aRun [
 
@@ -325,6 +331,12 @@ CELType >> convertPartsOf: aValue named: aName in: aRun [
 CELType >> first [
 
 	^ parameters first
+]
+
+{ #category : 'objects' }
+CELType >> hasField: aName of: anObject in: aRun [
+
+	^ CELFailure noFieldsIn: self
 ]
 
 { #category : 'values' }
@@ -442,6 +454,12 @@ CELType >> mismatch: aValue named: aName [
 CELType >> name [
 
 	^ name
+]
+
+{ #category : 'objects' }
+CELType >> optionalField: aName of: anObject in: aRun [
+
+	^ CELFailure noFieldsIn: self
 ]
 
 { #category : 'accessing' }

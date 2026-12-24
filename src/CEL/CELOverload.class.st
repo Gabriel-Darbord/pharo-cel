@@ -45,6 +45,15 @@ CELOverload >> beMember [
 	isMember := true
 ]
 
+{ #category : 'accessing' }
+CELOverload >> cost: aCost [
+	"The cost is nil, a number, or a block that gets the sizes of the arguments."
+
+	costRule := aCost isNumber
+		            ifTrue: [ [ :sizes | aCost ] ]
+		            ifFalse: [ aCost ]
+]
+
 { #category : 'evaluating' }
 CELOverload >> costOf: values [
 

@@ -1,6 +1,12 @@
 Extension { #name : 'Integer' }
 
 { #category : '*CEL' }
+Integer class >> asCELTypeIn: anEnvironment [
+
+	^ CELType int
+]
+
+{ #category : '*CEL' }
 Integer >> asCELValueIn: aRun [
 
 	^ self checkedAsCELInt

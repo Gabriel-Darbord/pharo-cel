@@ -1,6 +1,12 @@
 Extension { #name : 'Duration' }
 
 { #category : '*CEL' }
+Duration class >> asCELTypeIn: anEnvironment [
+
+	^ CELType duration
+]
+
+{ #category : '*CEL' }
 Duration >> asCELValueIn: aRun [
 
 	^ self asNanoSeconds abs > CELDurationFormat maximum

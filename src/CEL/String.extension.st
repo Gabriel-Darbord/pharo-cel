@@ -1,6 +1,19 @@
 Extension { #name : 'String' }
 
 { #category : '*CEL' }
+String class >> asCELTypeIn: anEnvironment [
+
+	^ CELType string
+]
+
+{ #category : '*CEL' }
+String >> asCELTypeIn: anEnvironment [
+	"I am a signature such as `map<string, int>`."
+
+	^ CELSignatureReader readType: self types: anEnvironment typeNames
+]
+
+{ #category : '*CEL' }
 String >> celEquals: aValue in: aRun [
 
 	aRun spend: self size // 10.

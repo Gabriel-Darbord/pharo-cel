@@ -1,6 +1,12 @@
 Extension { #name : 'SequenceableCollection' }
 
 { #category : '*CEL' }
+SequenceableCollection class >> asCELTypeIn: anEnvironment [
+
+	^ CELType list
+]
+
+{ #category : '*CEL' }
 SequenceableCollection >> asCELValueIn: aRun [
 	"I am a list. My elements become values of CEL when a rule reads them."
 

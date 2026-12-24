@@ -1,6 +1,12 @@
 Extension { #name : 'Boolean' }
 
 { #category : '*CEL' }
+Boolean class >> asCELTypeIn: anEnvironment [
+
+	^ CELType bool
+]
+
+{ #category : '*CEL' }
 Boolean >> asCELValueIn: aRun [
 
 	^ self

@@ -46,22 +46,14 @@ CELObject >> celFieldAt: aName in: aRun [
 
 { #category : 'values' }
 CELObject >> celHasFieldAt: aName in: aRun [
-	"A field that holds nil is not set."
 
-	| value |
-	value := self celFieldAt: aName in: aRun.
-	^ value isCELValue
-		  ifTrue: [ value isNotNil ]
-		  ifFalse: [ value ]
+	^ type hasField: aName of: object in: aRun
 ]
 
 { #category : 'values' }
 CELObject >> celOptionalFieldAt: aName in: aRun [
 
-	| value |
-	value := self celFieldAt: aName in: aRun.
-	value isCELValue ifFalse: [ ^ value ].
-	^ value ifNil: [ CELOptional none ] ifNotNil: [ CELOptional with: value ]
+	^ type optionalField: aName of: object in: aRun
 ]
 
 { #category : 'values' }

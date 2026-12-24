@@ -1,6 +1,12 @@
 Extension { #name : 'Float' }
 
 { #category : '*CEL' }
+Float class >> asCELTypeIn: anEnvironment [
+
+	^ CELType double
+]
+
+{ #category : '*CEL' }
 Float >> asCELValueIn: aRun [
 
 	^ self
