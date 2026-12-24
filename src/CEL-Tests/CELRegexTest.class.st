@@ -97,6 +97,19 @@ CELRegexTest >> testFirstMatch [
 	self assert: '(?m)^b$' matches: 'a' , String lf , 'b' as: #( 'b' )
 ]
 
+{ #category : 'tests - matching' }
+CELRegexTest >> testManyGroups [
+	"A search can keep fewer groups than there are."
+
+	| regex search |
+	regex := CELRegex on: '(a)(b)(c)(d)(e)(f)(g)(h)(i)(j)(k)(l)'.
+	self assert: ((regex firstMatchIn: '_abcdefghijkl') group: 12) equals: 'l'.
+	search := CELRegexSearch for: regex in: '_abcdefghijkl'.
+	search groupCount: 1.
+	self assert: (search matchFrom: 1) text equals: 'abcdefghijkl'.
+	self assert: ((search matchFrom: 1) group: 1) equals: 'a'
+]
+
 { #category : 'tests - limits' }
 CELRegexTest >> testNoPatternIsTooLarge [
 
@@ -106,6 +119,22 @@ CELRegexTest >> testNoPatternIsTooLarge [
 		(String new: 100000 withAll: $a).
 		(String new: 5000 withAll: $() } do: [ :pattern | self should: [ CELRegex on: pattern ] raise: CELRegexError ].
 	CELRegex on: '(?:(?:(?:){1000}){1000}){1000}'
+]
+
+{ #category : 'tests - limits' }
+CELRegexTest >> testPartsThatMatchNothingAreLeftOut [
+	"Thousands of them in a part that is repeated thousands of times would take seconds to build."
+
+	{
+		('' -> '(?:)').
+		('' -> 'a{0}').
+		('' -> '(?:(?:)*){1000}').
+		('ab' -> 'a(?:)b(?:a|b){0}').
+		('a' -> '(?:(?:(?:a){1}){1,1})').
+		('(?:ab)*' -> '(?:(?:(?:a(?:)b)))*') } do: [ :pair |
+		self assert: (CELRegex on: pair value) size equals: (CELRegex on: pair key) size ].
+	self assert: (CELRegex on: '(a){0}(b)') groupCount equals: 2.
+	self deny: ((CELRegex on: '(?:)^b') matches: 'ab')
 ]
 
 { #category : 'tests - limits' }

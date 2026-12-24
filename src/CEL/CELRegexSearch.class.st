@@ -11,7 +11,8 @@ Class {
 	#instVars : [
 		'regex',
 		'text',
-		'meter'
+		'meter',
+		'groupCount'
 	],
 	#category : 'CEL-Regex',
 	#package : 'CEL',
@@ -49,6 +50,13 @@ CELRegexSearch >> codePointAt: anInteger [
 	^ (text at: anInteger ifAbsent: [ ^ nil ]) asInteger
 ]
 
+{ #category : 'accessing' }
+CELRegexSearch >> groupCount: anInteger [
+	"How many groups somebody will ask my matches for. Each thread keeps the positions of so many groups. Without me it keeps those of all groups, and then the time grows with the square of their number."
+
+	groupCount := anInteger
+]
+
 { #category : 'searching' }
 CELRegexSearch >> matchFrom: anInteger [
 	"Answer the first match that begins at this index or later, or nil."
@@ -62,7 +70,7 @@ CELRegexSearch >> matchFrom: anInteger [
 		threads := self threadsAt: position.
 		ways do: [ :way | threads add: way key marks: way value ].
 		(found isNil and: [ position = 1 or: [ regex isAnchored not ] ]) ifTrue: [
-			threads add: regex start marks: (Array new: regex groupCount + 1 * 2) ].
+			threads add: regex start marks: (Array new: groupCount + 1 * 2) ].
 		ways := self waysAfter: threads ifFound: [ :marks | found := marks ].
 		meter ifNotNil: [ meter value ].
 		position := position + 1.
@@ -81,6 +89,7 @@ CELRegexSearch >> meter: aBlock [
 CELRegexSearch >> setRegex: aRegex text: aString [
 
 	regex := aRegex.
+	groupCount := aRegex groupCount.
 	text := aString
 ]
 

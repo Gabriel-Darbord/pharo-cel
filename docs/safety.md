@@ -83,17 +83,20 @@ The estimate does not replace the limit. In three cases a rule can cost more tha
 | Large maps whose keys have the same hash | stopped | 9 ms | 18 MB |
 | A loop over a list of 40,000 numbers in the text | stopped | 295 ms | 476 MB |
 | A pattern that is found at each character of a text | stopped | 2.8 s | 4,408 MB |
+| Different patterns with 300 stars | stopped | 1.3 s | 939 MB |
+| A set of 1,024 letters, repeated 900 times | stopped | 1.0 s | 1,946 MB |
+| `\B` repeated 900 times | stopped | 930 ms | 3,550 MB |
 | A time zone with a long name | stopped | 700 ms | 303 MB |
 | A time zone that does not exist | stopped | 140 ms | 161 MB |
 | Doubles with very many digits | stopped | 505 ms | 754 MB |
 | 10,000 brackets in each other | refused | 0 ms | 0 MB |
 | A text of 1,000,000 characters | refused | 0 ms | 0 MB |
 
-The other rules in the list take less. The slowest operation that was found takes about 3 microseconds for a cost of 1. It is `regex.extractAll` with a pattern that is found at each character. So a rule stops within about 3 seconds in the worst case. With a limit of 10,000 this is 30 milliseconds. A busy computer takes longer.
+The other rules in the list take less. The slowest operations that were found are those of regular expressions. They take less than 4 microseconds for a cost of 1, also in some ten thousand rules with patterns made by chance. So a rule stops within about 4 seconds in the worst case. With a limit of 10,000 this is 40 milliseconds. A busy computer takes longer.
 
 One thing is not counted: the names of the time zones are read from the disk once, when a rule needs one for the first time. This takes some milliseconds. After that, a name that does not exist is no reason to look at the disk again.
 
-To compile a rule has no cost, but the text has a largest length, and the time grows with it. `CELLimitTest>>largeRules` has texts of nearly 100,000 characters that were written to be slow: 40,000 values in a `cel.block`, names with hundreds of parts, or thousands of large regular expressions. The slowest text that was found took less than 1 second to compile. The estimate, which `estimateLimit:` needs too, took less than 1 second more.
+To compile a rule has no cost, but the text has a largest length, and the time grows with it. `CELLimitTest>>largeRules` has texts of nearly 100,000 characters that were written to be slow: 40,000 values in a `cel.block`, names with hundreds of parts, thousands of large regular expressions, or hundreds of groups in each other. The slowest text that was found took less than 1 second to compile. The estimate, which `estimateLimit:` needs too, took less than 1 second more.
 
 ## What is left for you
 

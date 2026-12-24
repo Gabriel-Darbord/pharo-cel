@@ -20,6 +20,13 @@ CELRegexNode >> canBeEmpty [
 	^ self subclassResponsibility
 ]
 
+{ #category : 'testing' }
+CELRegexNode >> hasInstructions [
+	"Whether something is made for me. The parser leaves out a part such as `(?:)` or `a{0}`, because a pattern can have thousands of them and repeat them thousands of times."
+
+	^ true
+]
+
 { #category : 'building' }
 CELRegexNode >> instructionBefore: anInstruction in: aBuilder [
 	"Answer the instruction that matches me and then goes on with the argument."
@@ -39,4 +46,11 @@ CELRegexNode >> isBeginOfText [
 	"Whether I can match only at the beginning of the text."
 
 	^ false
+]
+
+{ #category : 'accessing' }
+CELRegexNode >> simplest [
+	"Answer the smallest node that matches the same as I do and makes the same instructions. So groups in each other such as `(?:(?:(?:a)))` do not make the tree deeper."
+
+	^ self
 ]

@@ -1,5 +1,5 @@
 "
-I count the instructions of a regular expression while they are made. A short pattern such as `(((a{100}){100}){100})` could need a million of them, so I refuse to make more than my maximum.
+I make the instructions of a regular expression and give each one its number. A short pattern such as `(((a{100}){100}){100})` could need a million of them. So I count them first, and refuse to make more than my maximum.
 
 ```smalltalk
 CELRegex on: '((a{100}){100}){100}' ""CELRegexError: The pattern is too large""
@@ -29,7 +29,6 @@ CELRegexBuilder class >> sizeFor: aNode [
 CELRegexBuilder >> add: anInstruction [
 
 	size := size + 1.
-	size > maximumSize ifTrue: [ CELRegexError signal: 'The pattern is too large' ].
 	anInstruction index: size.
 	^ anInstruction
 ]
@@ -82,9 +81,10 @@ CELRegexBuilder >> maximumSize [
 
 { #category : 'building' }
 CELRegexBuilder >> programFor: aNode [
-	"Answer the first instruction. The marks 1 and 2 are for the whole match."
+	"Answer the first instruction. The marks 1 and 2 are for the whole match. A pattern that is too large is refused before anything is built."
 
 	| end |
+	(self class sizeFor: aNode) > maximumSize ifTrue: [ CELRegexError signal: 'The pattern is too large' ].
 	end := self mark: 2 before: (self add: CELRegexEndInstruction new).
 	^ self mark: 1 before: (aNode instructionBefore: end in: self)
 ]

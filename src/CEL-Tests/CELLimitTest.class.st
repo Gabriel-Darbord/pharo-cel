@@ -75,6 +75,12 @@ CELLimitTest >> expensiveRules [
 		  ('a time zone that does not exist' -> ('lists.range(300000).all(a, timestamp(0).getHours("' , ('/' join: (Array new: 32 withAll: 'a')) , '") >= 0 || true)')).
 		  ('a time zone with a long name' -> (doubled value: '"::::::::"' value: 'v + v' value: 13 value: 'lists.range(300000).all(a, timestamp(0).getHours(v) >= 0 || true)')).
 		  ('a pattern that is found at each character' -> (doubled value: '"aaaaaaaa"' value: 'v + v' value: 11 value: 'lists.range(1000).all(a, regex.extractAll(v, r"\ba|a").size() > 0)')).
+		  ('different patterns with thousands of empty parts' -> (doubled value: '"(?:)(?:)"' value: 'v + v' value: 11 value: 'lists.range(1000).all(a, "".matches("(?:(?:a" + v + "){90}){90}" + string(a)) || true)')).
+		  ('different patterns with a star after each letter' -> ('lists.range(100000).all(a, "a".matches("(?i)' , ('' join: (Array new: 300 withAll: 'a*')) , 'z" + string(a)) || true)')).
+		  ('a pattern with thousands of groups' -> ('lists.range(100000).all(a, regex.replace("aaaaaaaaaa", "' , ('' join: (Array new: 4900 withAll: '()')) , '", "") == "" || true)')).
+		  ('a large set that is asked for each letter again and again' -> ('lists.range(100000).all(a, "' , ((16r3041 to: 16r3090) collect: [ :code | Character value: code ] as: String) , '".matches("(?i)[^' , ((16r4E00 to: 16r51FF) collect: [ :code | Character value: code ] as: String) , ']{0,900}z") || true)')).
+		  ('places between words, thousands of times' -> (doubled value: '"aaaaaaaa"' value: 'v + v' value: 5 value: 'lists.range(100000).all(a, regex.replace(v, r"(?:\B){900}z", "") == "" || true)')).
+		  ('different patterns that are too large' -> 'lists.range(100000).all(a, "".matches("((a{100}){100}){10}" + string(a)) || true)').
 		  ('brackets in each other' -> (nest value: 10000 value: '(' value: '1' value: ')')).
 		  ('lists in each other' -> (nest value: 10000 value: '[' value: '1' value: ']')).
 		  ('signs in front of each other' -> (nest value: 10000 value: '!' value: 'true' value: '')).
@@ -108,6 +114,8 @@ CELLimitTest >> largeRules [
 		  ('calls' -> ('[' , (repeat value: '[]+[]' value: 16000) , ']')).
 		  ('operands' -> ('&&' join: (Array new: 33000 withAll: 'd'))).
 		  ('large patterns' -> ('[' , (repeat value: '"".matches("((a?){99}){33}")' value: 3300) , ']')).
+		  ('patterns with groups in each other' -> ('[' , (repeat value: '"".matches("' , (String new: 249 withAll: $() , 'a' , (String new: 249 withAll: $)) , '")' value: 190) , ']')).
+		  ('a pattern with thousands of empty parts' -> ('"".matches("(?:(?:a' , ('' join: (Array new: 24000 withAll: '(?:)')) , '){90}){90}")')).
 		  ('a long pattern used many times' -> ('cel.bind(p, "' , (String new: 40000 withAll: $a) , '", [' , (repeat value: '"".matches(p)' value: 3900) , '])')).
 		  ('sets of letters' -> ('"".matches(r"(?i)' , ('' join: (Array new: 30000 withAll: '\pL')) , '")')).
 		  ('entries' -> ('{' , (',' join: ((1 to: 8000) collect: [ :index | index printString , ':1' ])) , '}')) }

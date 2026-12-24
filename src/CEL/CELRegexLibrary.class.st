@@ -100,12 +100,13 @@ CELRegexLibrary >> in: aString replace: aPattern with: aReplacement times: anInt
 
 { #category : 'private' }
 CELRegexLibrary >> matchesOf: aRegex in: aString during: aRun [
-	"The cost of the call pays for reading each character twice: as a part of a match, and to see that a match has ended. A few patterns, such as `a(.*b)?`, read the rest of the text again after each match, and that is counted here."
+	"The cost of the call pays for reading each character twice: as a part of a match, and to see that a match has ended. A few patterns, such as `a(.*b)?`, read the rest of the text again after each match, and that is counted here. A replacement can name the groups 0 to 9 only."
 
 	| search count each |
 	count := 0.
 	each := (self costOfReading: 0 with: aRegex size) ceiling - aRegex size max: 1.
 	search := CELRegexSearch for: aRegex in: aString.
+	search groupCount: (aRegex groupCount min: 9).
 	search meter: [
 			count := count + 1.
 			count > (aString size + 1 * 2) ifTrue: [ aRun spend: each ] ].

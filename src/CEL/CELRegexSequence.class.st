@@ -22,6 +22,12 @@ CELRegexSequence >> canBeEmpty [
 	^ parts allSatisfy: [ :part | part canBeEmpty ]
 ]
 
+{ #category : 'testing' }
+CELRegexSequence >> hasInstructions [
+
+	^ parts isNotEmpty
+]
+
 { #category : 'building' }
 CELRegexSequence >> instructionBefore: anInstruction in: aBuilder [
 
@@ -33,8 +39,9 @@ CELRegexSequence >> instructionBefore: anInstruction in: aBuilder [
 
 { #category : 'building' }
 CELRegexSequence >> instructionCount [
+	"Not #sum:, which asks the first part twice. In groups in each other the time would double with each group."
 
-	^ parts sum: [ :part | part instructionCount ]
+	^ parts inject: 0 into: [ :count :part | count + part instructionCount ]
 ]
 
 { #category : 'testing' }
@@ -53,4 +60,12 @@ CELRegexSequence >> parts [
 CELRegexSequence >> parts: anObject [
 
 	parts := anObject
+]
+
+{ #category : 'accessing' }
+CELRegexSequence >> simplest [
+
+	^ parts size = 1
+		  ifTrue: [ parts first ]
+		  ifFalse: [ self ]
 ]

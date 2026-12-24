@@ -39,6 +39,12 @@ CELRegexRepetition >> canBeEmpty [
 	^ minimum = 0 or: [ part canBeEmpty ]
 ]
 
+{ #category : 'testing' }
+CELRegexRepetition >> hasInstructions [
+
+	^ maximum ~= 0 and: [ part hasInstructions ]
+]
+
 { #category : 'building' }
 CELRegexRepetition >> instructionBefore: anInstruction in: aBuilder [
 	"A part such as `a{2,4}` is built as `aa(a(a)?)?`."
@@ -154,14 +160,17 @@ CELRegexRepetition >> part: anObject [
 
 { #category : 'building' }
 CELRegexRepetition >> repeat: anInteger before: anInstruction in: aBuilder [
-	"A part that needs no instruction would never reach the maximum of the builder, so it is not repeated."
 
 	| next |
 	next := anInstruction.
-	anInteger timesRepeat: [
-			| begin |
-			begin := part instructionBefore: next in: aBuilder.
-			begin == next ifTrue: [ ^ next ].
-			next := begin ].
+	anInteger timesRepeat: [ next := part instructionBefore: next in: aBuilder ].
 	^ next
+]
+
+{ #category : 'accessing' }
+CELRegexRepetition >> simplest [
+
+	^ (minimum = 1 and: [ maximum = 1 ])
+		  ifTrue: [ part simplest ]
+		  ifFalse: [ self ]
 ]

@@ -32,8 +32,9 @@ CELRegexAlternative >> instructionBefore: anInstruction in: aBuilder [
 
 { #category : 'building' }
 CELRegexAlternative >> instructionCount [
+	"Not #sum:, for the same reason as in a CELRegexSequence."
 
-	^ (parts sum: [ :part | part instructionCount ]) + parts size - 1
+	^ parts inject: parts size - 1 into: [ :count :part | count + part instructionCount ]
 ]
 
 { #category : 'testing' }

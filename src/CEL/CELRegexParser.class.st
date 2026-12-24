@@ -25,7 +25,7 @@ CELRegexParser >> add: aNode to: parts [
 
 	| repeated |
 	repeated := self parseRepetitionOf: aNode.
-	parts add: repeated.
+	repeated hasInstructions ifTrue: [ parts add: repeated simplest ].
 	(repeated ~~ aNode and: [ self peekRepetition ]) ifTrue: [ self signal: 'A repetition cannot be repeated without a group' ]
 ]
 

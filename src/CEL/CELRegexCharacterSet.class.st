@@ -11,7 +11,8 @@ Class {
 	#instVars : [
 		'tests',
 		'isNegated',
-		'ascii'
+		'ascii',
+		'latest'
 	],
 	#classInstVars : [
 		'namedSets'
@@ -146,21 +147,21 @@ CELRegexCharacterSet >> addTest: aBlock [
 	"The block gets a code point."
 
 	tests add: aBlock.
-	ascii := nil
+	self forgetAnswers
 ]
 
 { #category : 'private' }
 CELRegexCharacterSet >> ascii [
-	"What I answer for the characters that are used most."
+	"What I answered for the characters that are used most, or nil where nobody asked. Most sets are asked for a few characters only."
 
-	^ ascii ifNil: [ ascii := (0 to: 127) asArray collect: [ :each | self computeIncludes: each ] ]
+	^ ascii ifNil: [ ascii := Array new: 128 ]
 ]
 
 { #category : 'adding' }
 CELRegexCharacterSet >> beNegated [
 
 	isNegated := isNegated not.
-	ascii := nil
+	self forgetAnswers
 ]
 
 { #category : 'private' }
@@ -169,12 +170,30 @@ CELRegexCharacterSet >> computeIncludes: aCodePoint [
 	^ (tests anySatisfy: [ :test | test value: aCodePoint ]) ~= isNegated
 ]
 
+{ #category : 'private' }
+CELRegexCharacterSet >> forgetAnswers [
+
+	ascii := nil.
+	latest := nil
+]
+
 { #category : 'testing' }
 CELRegexCharacterSet >> includes: aCodePoint [
 
-	^ aCodePoint < 128
-		  ifTrue: [ self ascii at: aCodePoint + 1 ]
-		  ifFalse: [ self computeIncludes: aCodePoint ]
+	| known |
+	aCodePoint < 128 ifFalse: [ ^ self includesLetter: aCodePoint ].
+	known := self ascii.
+	^ (known at: aCodePoint + 1) ifNil: [ known at: aCodePoint + 1 put: (self computeIncludes: aCodePoint) ]
+]
+
+{ #category : 'private' }
+CELRegexCharacterSet >> includesLetter: aCodePoint [
+	"In a pattern such as `[a-z]{900}`, hundreds of instructions ask me for the same character, one after the other. So I remember the last answer. It is one object, because another process can ask me at the same time."
+
+	| answer |
+	answer := latest.
+	(answer isNil or: [ answer key ~= aCodePoint ]) ifTrue: [ latest := answer := aCodePoint -> (self computeIncludes: aCodePoint) ].
+	^ answer value
 ]
 
 { #category : 'initialization' }

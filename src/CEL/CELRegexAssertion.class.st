@@ -45,8 +45,11 @@ CELRegexAssertion class >> endOfText [
 
 { #category : 'testing' }
 CELRegexAssertion class >> isWord: aCodePoint [
+	"The same characters as `\w`. A pattern can ask thousands of times for each character, so I do not look for the set."
 
-	^ aCodePoint isNotNil and: [ (CELRegexCharacterSet named: 'word') includes: aCodePoint ]
+	aCodePoint ifNil: [ ^ false ].
+	^ (aCodePoint between: 97 and: 122) or: [
+		  (aCodePoint between: 65 and: 90) or: [ (aCodePoint between: 48 and: 57) or: [ aCodePoint = 95 ] ] ]
 ]
 
 { #category : 'instance creation' }

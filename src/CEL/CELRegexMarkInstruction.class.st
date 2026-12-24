@@ -19,12 +19,14 @@ Class {
 
 { #category : 'running' }
 CELRegexMarkInstruction >> addTo: threads marks: anArray [
-	"Without an array nobody asks for the groups."
+	"Without an array nobody asks for the groups. In a short one there is no place for the groups that nobody asks for."
 
-	threads add: next marks: (anArray ifNotNil: [
-				 anArray copy
-					 at: markIndex put: threads position;
-					 yourself ])
+	threads add: next marks: ((anArray isNil or: [ markIndex > anArray size ])
+			 ifTrue: [ anArray ]
+			 ifFalse: [
+					 anArray copy
+						 at: markIndex put: threads position;
+						 yourself ])
 ]
 
 { #category : 'accessing' }

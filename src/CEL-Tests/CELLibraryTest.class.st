@@ -131,6 +131,7 @@ CELLibraryTest >> testRegularExpressions [
 
 	self assert: 'regex.replace("2024-02", "([0-9]+)-([0-9]+)", "\\2/\\1")' gives: '02/2024'.
 	self assert: 'regex.replace("aaa", "a", "b", 2)' gives: 'bba'.
+	self assert: 'regex.replace("abcdefghijk", "(a)(b)(c)(d)(e)(f)(g)(h)(i)(j)(k)", "\\9\\1\\0")' gives: 'iaabcdefghijk'.
 	self assert: 'regex.extractAll("a1b22", "[0-9]+")' gives: #( '1' '22' ).
 	self assert: 'regex.extract("abc", "x").hasValue()' gives: false.
 	self assert: 'regex.replace("a", "a", "\\9")' failsWith: #invalidArgument.
