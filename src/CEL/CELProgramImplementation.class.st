@@ -60,7 +60,7 @@ CELProgramImplementation >> valueWithArguments: values in: aRun [
 	| arguments result |
 	arguments := values collect: [ :each | each asPharoValueIn: aRun ].
 	result := [ self resultWithArguments: arguments ]
-		          on: Error - CELInterruption
+		          on: CELInterruption errorsOfTheProgram
 		          do: [ :error | ^ CELFailure kind: #functionError message: 'The function failed' cause: error ].
 	^ resultType valueOf: result named: 'The result of the function' in: aRun
 ]

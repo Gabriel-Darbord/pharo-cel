@@ -64,7 +64,7 @@ CELField >> rawValueOf: anObject [
 	"Answer what the object answers, or a failure. What went wrong is told to the program only."
 
 	^ [ reader value: anObject ]
-		  on: Error - CELInterruption
+		  on: CELInterruption errorsOfTheProgram
 		  do: [ :error | CELFailure kind: #functionError message: ('The field "{1}" could not be read' format: { name }) cause: error ]
 ]
 

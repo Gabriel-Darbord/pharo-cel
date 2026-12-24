@@ -18,7 +18,8 @@ Class {
 		'name',
 		'parameters',
 		'size',
-		'hasTypeParameters'
+		'hasTypeParameters',
+		'hasNumbersToConvert'
 	],
 	#classVars : [
 		'Any',
@@ -349,7 +350,9 @@ CELType >> hasField: aName of: anObject in: aRun [
 CELType >> hasNumbersToConvert [
 	"Pharo has one kind of whole numbers, so a list of unsigned numbers is a list of integers in the program."
 
-	^ parameters anySatisfy: [ :type | type == Uint or: [ type == Double or: [ type hasNumbersToConvert ] ] ]
+	^ hasNumbersToConvert ifNil: [
+			  hasNumbersToConvert := parameters anySatisfy: [ :type |
+				                         type == Uint or: [ type == Double or: [ type hasNumbersToConvert ] ] ] ]
 ]
 
 { #category : 'testing' }
@@ -523,6 +526,15 @@ CELType >> shapeWith: aHints [
 CELType >> size [
 
 	^ size
+]
+
+{ #category : 'evaluating' }
+CELType >> stepForField: aName [
+	"Answer the step that reads the field of a value that the type checker found to be one of me."
+
+	^ CELFieldStep new
+		  field: aName;
+		  yourself
 ]
 
 { #category : 'converting' }

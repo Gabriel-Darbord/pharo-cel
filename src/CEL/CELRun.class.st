@@ -133,5 +133,7 @@ CELRun >> valueOf: aVariable [
 		         ^ CELFailure kind: #unboundVariable message: ('The variable "{1}" has no value' format: { aVariable name }) ].
 	paid := spent.
 	spent := Float negativeInfinity.
-	^ [ aVariable type valueOf: value named: aVariable name in: self ] ensure: [ spent := paid ]
+	value := aVariable type valueOf: value named: aVariable name in: self.
+	spent := paid.
+	^ value
 ]

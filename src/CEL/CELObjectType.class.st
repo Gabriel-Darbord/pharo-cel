@@ -283,6 +283,15 @@ CELObjectType >> shapeWith: aHints [
 	^ CELObjectShape type: self hints: aHints
 ]
 
+{ #category : 'evaluating' }
+CELObjectType >> stepForField: aName [
+
+	^ CELObjectFieldStep new
+		  field: aName;
+		  type: self;
+		  yourself
+]
+
 { #category : 'accessing' }
 CELObjectType >> superType [
 	"The type of the nearest superclass that is declared too, or nil."
@@ -300,6 +309,15 @@ CELObjectType >> superType: anObjectType [
 CELObjectType >> typeOfField: aName [
 
 	^ (self fieldNamed: aName) ifNotNil: [ :field | field type ]
+]
+
+{ #category : 'evaluating' }
+CELObjectType >> valueOf: anObject named: aName in: aRun [
+	"Nearly all objects are of the class itself, so that needs no search."
+
+	^ anObject class == describedClass
+		  ifTrue: [ CELObject on: anObject type: self ]
+		  ifFalse: [ super valueOf: anObject named: aName in: aRun ]
 ]
 
 { #category : 'objects' }

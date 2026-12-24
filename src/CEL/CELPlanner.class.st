@@ -379,7 +379,11 @@ CELPlanner >> visitSelect: aNode [
 				  at: aNode ].
 	aNode reference ifNotNil: [ :declaration | ^ self place: (declaration stepIn: self) at: aNode ].
 	aNode type ifNil: [ (self stepForName: aNode) ifNotNil: [ :step | ^ step ] ].
-	^ self field: aNode field of: (self visit: aNode operand) at: aNode
+	^ self
+		  place: (((aNode operand type ifNil: [ CELType dyn ]) stepForField: aNode field)
+				   operand: (self visit: aNode operand);
+				   yourself)
+		  at: aNode
 ]
 
 { #category : 'visiting' }
