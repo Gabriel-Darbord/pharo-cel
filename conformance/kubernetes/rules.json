@@ -1,0 +1,7425 @@
+[
+ {
+  "source": "validatingadmissionpolicy/basic-example-policy.yaml",
+  "expression": "object.spec.replicas <= 5",
+  "cases": [
+   {
+    "objects": {
+     "object": "admin/dns/dns-horizontal-autoscaler.yaml#4"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "admin/resource/quota-pod-deployment.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/sched/my-scheduler.yaml#6"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/snowflake-deployment.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/canary/app-v1-deployment.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/canary/app-v2-deployment.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment-patch.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment-retainkeys.yaml"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "application/deployment-scale.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment-sidecar.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment-update.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/guestbook/frontend-deployment.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/guestbook/redis-follower-deployment.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/guestbook/redis-leader-deployment.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/mongodb/mongo-deployment.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/mysql/mysql-deployment.yaml#2"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "application/nginx-app.yaml#2"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/nginx-with-request.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/nginx/nginx-deployment.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/php-apache.yaml"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "application/simple_deployment.yaml"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "application/ssa/nginx-deployment-no-replicas.yaml"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "application/ssa/nginx-deployment.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/update_deployment.yaml"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "application/wordpress/mysql-deployment.yaml#3"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "application/wordpress/wordpress-deployment.yaml#3"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "controllers/deployment-gang-scheduling.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "controllers/nginx-deployment.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "debug/event-exporter.yaml#3"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-capacity-reservation.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-configmap-and-sidecar-container.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-configmap-as-envvar.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-configmap-as-volume.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-configmap-two-containers.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-immutable-configmap-as-volume.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "service/access/backend-deployment.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "service/access/frontend-deployment.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "service/access/hello-application.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "service/load-balancer-example.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "service/networking/curlpod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "service/networking/nginx-secure-app.yaml#2"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "service/networking/run-my-nginx.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "service/pod-with-graceful-termination.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "windows/deploy-hyperv.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "windows/deploy-resource.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   }
+  ]
+ },
+ {
+  "source": "validatingadmissionpolicy/policy-with-param.yaml",
+  "expression": "object.spec.replicas <= params.maxReplicas",
+  "cases": [
+   {
+    "objects": {
+     "object": "admin/dns/dns-horizontal-autoscaler.yaml#4",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "admin/resource/quota-pod-deployment.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/sched/my-scheduler.yaml#6",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/snowflake-deployment.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/canary/app-v1-deployment.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/canary/app-v2-deployment.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment-patch.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment-retainkeys.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "application/deployment-scale.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment-sidecar.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment-update.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/guestbook/frontend-deployment.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/guestbook/redis-follower-deployment.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/guestbook/redis-leader-deployment.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/mongodb/mongo-deployment.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/mysql/mysql-deployment.yaml#2",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "application/nginx-app.yaml#2",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/nginx-with-request.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/nginx/nginx-deployment.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/php-apache.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "application/simple_deployment.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "application/ssa/nginx-deployment-no-replicas.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "application/ssa/nginx-deployment.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/update_deployment.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "application/wordpress/mysql-deployment.yaml#3",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "application/wordpress/wordpress-deployment.yaml#3",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "controllers/deployment-gang-scheduling.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "controllers/nginx-deployment.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "debug/event-exporter.yaml#3",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-capacity-reservation.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-configmap-and-sidecar-container.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-configmap-as-envvar.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-configmap-as-volume.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-configmap-two-containers.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-immutable-configmap-as-volume.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "service/access/backend-deployment.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "service/access/frontend-deployment.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "service/access/hello-application.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "service/load-balancer-example.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "service/networking/curlpod.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "service/networking/nginx-secure-app.yaml#2",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "service/networking/run-my-nginx.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "service/pod-with-graceful-termination.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "windows/deploy-hyperv.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "windows/deploy-resource.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/dns/dns-horizontal-autoscaler.yaml#4",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "admin/resource/quota-pod-deployment.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/sched/my-scheduler.yaml#6",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/snowflake-deployment.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/canary/app-v1-deployment.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/canary/app-v2-deployment.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment-patch.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment-retainkeys.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "application/deployment-scale.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment-sidecar.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment-update.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/guestbook/frontend-deployment.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/guestbook/redis-follower-deployment.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/guestbook/redis-leader-deployment.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/mongodb/mongo-deployment.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/mysql/mysql-deployment.yaml#2",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "application/nginx-app.yaml#2",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/nginx-with-request.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/nginx/nginx-deployment.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/php-apache.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "application/simple_deployment.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "application/ssa/nginx-deployment-no-replicas.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "application/ssa/nginx-deployment.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/update_deployment.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "application/wordpress/mysql-deployment.yaml#3",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "application/wordpress/wordpress-deployment.yaml#3",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "controllers/deployment-gang-scheduling.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "controllers/nginx-deployment.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "debug/event-exporter.yaml#3",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-capacity-reservation.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-configmap-and-sidecar-container.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-configmap-as-envvar.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-configmap-as-volume.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-configmap-two-containers.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-immutable-configmap-as-volume.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "service/access/backend-deployment.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "service/access/frontend-deployment.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "service/access/hello-application.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "service/load-balancer-example.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "service/networking/curlpod.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "service/networking/nginx-secure-app.yaml#2",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "service/networking/run-my-nginx.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "service/pod-with-graceful-termination.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "windows/deploy-hyperv.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "windows/deploy-resource.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   }
+  ]
+ },
+ {
+  "source": "access/deployment-replicas-policy.yaml",
+  "expression": "'object.spec.replicas must be no greater than ' + string(params.maxReplicas)",
+  "cases": [
+   {
+    "objects": {
+     "object": "application/deployment.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param.yaml"
+    },
+    "value": {
+     "string_value": "object.spec.replicas must be no greater than 3"
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment.yaml",
+     "params": "validatingadmissionpolicy/replicalimit-param-prod.yaml"
+    },
+    "value": {
+     "string_value": "object.spec.replicas must be no greater than 100"
+    }
+   }
+  ]
+ },
+ {
+  "source": "access/image-matches-namespace-environment.policy.yaml",
+  "expression": "variables.exempt || variables.containersToCheck.all(c, c.image.startsWith(variables.environment + '.'))",
+  "variables": [
+   {
+    "name": "environment",
+    "expression": "'environment' in namespaceObject.metadata.labels ? namespaceObject.metadata.labels['environment'] : 'prod'"
+   },
+   {
+    "name": "exempt",
+    "expression": "'exempt' in object.metadata.labels && object.metadata.labels['exempt'] == 'true'"
+   },
+   {
+    "name": "containers",
+    "expression": "object.spec.template.spec.containers"
+   },
+   {
+    "name": "containersToCheck",
+    "expression": "variables.containers.filter(c, c.image.contains('example.com/'))"
+   }
+  ],
+  "cases": [
+   {
+    "objects": {
+     "namespaceObject": "admin/namespace-dev.yaml",
+     "object": "application/deployment.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "namespaceObject": "a staging namespace",
+     "object": "application/deployment.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "namespaceObject": "admin/namespace-dev.yaml",
+     "object": "a staging image"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "namespaceObject": "a staging namespace",
+     "object": "a staging image"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "namespaceObject": "admin/namespace-dev.yaml",
+     "object": "a test image"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "namespaceObject": "a staging namespace",
+     "object": "a test image"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "namespaceObject": "admin/namespace-dev.yaml",
+     "object": "an exempt test image"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "namespaceObject": "a staging namespace",
+     "object": "an exempt test image"
+    },
+    "value": {
+     "bool_value": true
+    }
+   }
+  ]
+ },
+ {
+  "source": "access/image-matches-namespace-environment.policy.yaml",
+  "expression": "'only ' + variables.environment + ' images are allowed in namespace ' + namespaceObject.metadata.name",
+  "variables": [
+   {
+    "name": "environment",
+    "expression": "'environment' in namespaceObject.metadata.labels ? namespaceObject.metadata.labels['environment'] : 'prod'"
+   },
+   {
+    "name": "exempt",
+    "expression": "'exempt' in object.metadata.labels && object.metadata.labels['exempt'] == 'true'"
+   },
+   {
+    "name": "containers",
+    "expression": "object.spec.template.spec.containers"
+   },
+   {
+    "name": "containersToCheck",
+    "expression": "variables.containers.filter(c, c.image.contains('example.com/'))"
+   }
+  ],
+  "cases": [
+   {
+    "objects": {
+     "namespaceObject": "admin/namespace-dev.yaml",
+     "object": "application/deployment.yaml"
+    },
+    "value": {
+     "string_value": "only prod images are allowed in namespace development"
+    }
+   },
+   {
+    "objects": {
+     "namespaceObject": "a staging namespace",
+     "object": "application/deployment.yaml"
+    },
+    "value": {
+     "string_value": "only staging images are allowed in namespace next"
+    }
+   },
+   {
+    "objects": {
+     "namespaceObject": "admin/namespace-dev.yaml",
+     "object": "a staging image"
+    },
+    "value": {
+     "string_value": "only prod images are allowed in namespace development"
+    }
+   },
+   {
+    "objects": {
+     "namespaceObject": "a staging namespace",
+     "object": "a staging image"
+    },
+    "value": {
+     "string_value": "only staging images are allowed in namespace next"
+    }
+   },
+   {
+    "objects": {
+     "namespaceObject": "admin/namespace-dev.yaml",
+     "object": "a test image"
+    },
+    "value": {
+     "string_value": "only prod images are allowed in namespace development"
+    }
+   },
+   {
+    "objects": {
+     "namespaceObject": "a staging namespace",
+     "object": "a test image"
+    },
+    "value": {
+     "string_value": "only staging images are allowed in namespace next"
+    }
+   },
+   {
+    "objects": {
+     "namespaceObject": "admin/namespace-dev.yaml",
+     "object": "an exempt test image"
+    },
+    "value": {
+     "string_value": "only prod images are allowed in namespace development"
+    }
+   },
+   {
+    "objects": {
+     "namespaceObject": "a staging namespace",
+     "object": "an exempt test image"
+    },
+    "value": {
+     "string_value": "only staging images are allowed in namespace next"
+    }
+   }
+  ]
+ },
+ {
+  "source": "access/validating-admission-policy-audit-annotation.yaml",
+  "expression": "object.spec.replicas > 50",
+  "cases": [
+   {
+    "objects": {
+     "object": "admin/dns/dns-horizontal-autoscaler.yaml#4"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "admin/resource/quota-pod-deployment.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/sched/my-scheduler.yaml#6"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/snowflake-deployment.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/canary/app-v1-deployment.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/canary/app-v2-deployment.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment-patch.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment-retainkeys.yaml"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "application/deployment-scale.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment-sidecar.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment-update.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/guestbook/frontend-deployment.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/guestbook/redis-follower-deployment.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/guestbook/redis-leader-deployment.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/mongodb/mongo-deployment.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/mysql/mysql-deployment.yaml#2"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "application/nginx-app.yaml#2"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/nginx-with-request.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/nginx/nginx-deployment.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/php-apache.yaml"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "application/simple_deployment.yaml"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "application/ssa/nginx-deployment-no-replicas.yaml"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "application/ssa/nginx-deployment.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/update_deployment.yaml"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "application/wordpress/mysql-deployment.yaml#3"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "application/wordpress/wordpress-deployment.yaml#3"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "controllers/deployment-gang-scheduling.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "controllers/nginx-deployment.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "debug/event-exporter.yaml#3"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-capacity-reservation.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-configmap-and-sidecar-container.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-configmap-as-envvar.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-configmap-as-volume.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-configmap-two-containers.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-immutable-configmap-as-volume.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "service/access/backend-deployment.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "service/access/frontend-deployment.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "service/access/hello-application.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "service/load-balancer-example.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "service/networking/curlpod.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "service/networking/nginx-secure-app.yaml#2"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "service/networking/run-my-nginx.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "service/pod-with-graceful-termination.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "windows/deploy-hyperv.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "windows/deploy-resource.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   }
+  ]
+ },
+ {
+  "source": "access/validating-admission-policy-audit-annotation.yaml",
+  "expression": "'Deployment spec.replicas set to ' + string(object.spec.replicas)",
+  "cases": [
+   {
+    "objects": {
+     "object": "admin/dns/dns-horizontal-autoscaler.yaml#4"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "admin/resource/quota-pod-deployment.yaml"
+    },
+    "value": {
+     "string_value": "Deployment spec.replicas set to 3"
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/sched/my-scheduler.yaml#6"
+    },
+    "value": {
+     "string_value": "Deployment spec.replicas set to 1"
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/snowflake-deployment.yaml"
+    },
+    "value": {
+     "string_value": "Deployment spec.replicas set to 2"
+    }
+   },
+   {
+    "objects": {
+     "object": "application/canary/app-v1-deployment.yaml"
+    },
+    "value": {
+     "string_value": "Deployment spec.replicas set to 3"
+    }
+   },
+   {
+    "objects": {
+     "object": "application/canary/app-v2-deployment.yaml"
+    },
+    "value": {
+     "string_value": "Deployment spec.replicas set to 1"
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment-patch.yaml"
+    },
+    "value": {
+     "string_value": "Deployment spec.replicas set to 2"
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment-retainkeys.yaml"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "application/deployment-scale.yaml"
+    },
+    "value": {
+     "string_value": "Deployment spec.replicas set to 4"
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment-sidecar.yaml"
+    },
+    "value": {
+     "string_value": "Deployment spec.replicas set to 1"
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment-update.yaml"
+    },
+    "value": {
+     "string_value": "Deployment spec.replicas set to 2"
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment.yaml"
+    },
+    "value": {
+     "string_value": "Deployment spec.replicas set to 2"
+    }
+   },
+   {
+    "objects": {
+     "object": "application/guestbook/frontend-deployment.yaml"
+    },
+    "value": {
+     "string_value": "Deployment spec.replicas set to 3"
+    }
+   },
+   {
+    "objects": {
+     "object": "application/guestbook/redis-follower-deployment.yaml"
+    },
+    "value": {
+     "string_value": "Deployment spec.replicas set to 2"
+    }
+   },
+   {
+    "objects": {
+     "object": "application/guestbook/redis-leader-deployment.yaml"
+    },
+    "value": {
+     "string_value": "Deployment spec.replicas set to 1"
+    }
+   },
+   {
+    "objects": {
+     "object": "application/mongodb/mongo-deployment.yaml"
+    },
+    "value": {
+     "string_value": "Deployment spec.replicas set to 1"
+    }
+   },
+   {
+    "objects": {
+     "object": "application/mysql/mysql-deployment.yaml#2"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "application/nginx-app.yaml#2"
+    },
+    "value": {
+     "string_value": "Deployment spec.replicas set to 3"
+    }
+   },
+   {
+    "objects": {
+     "object": "application/nginx-with-request.yaml"
+    },
+    "value": {
+     "string_value": "Deployment spec.replicas set to 2"
+    }
+   },
+   {
+    "objects": {
+     "object": "application/nginx/nginx-deployment.yaml"
+    },
+    "value": {
+     "string_value": "Deployment spec.replicas set to 3"
+    }
+   },
+   {
+    "objects": {
+     "object": "application/php-apache.yaml"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "application/simple_deployment.yaml"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "application/ssa/nginx-deployment-no-replicas.yaml"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "application/ssa/nginx-deployment.yaml"
+    },
+    "value": {
+     "string_value": "Deployment spec.replicas set to 3"
+    }
+   },
+   {
+    "objects": {
+     "object": "application/update_deployment.yaml"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "application/wordpress/mysql-deployment.yaml#3"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "application/wordpress/wordpress-deployment.yaml#3"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "controllers/deployment-gang-scheduling.yaml"
+    },
+    "value": {
+     "string_value": "Deployment spec.replicas set to 3"
+    }
+   },
+   {
+    "objects": {
+     "object": "controllers/nginx-deployment.yaml"
+    },
+    "value": {
+     "string_value": "Deployment spec.replicas set to 3"
+    }
+   },
+   {
+    "objects": {
+     "object": "debug/event-exporter.yaml#3"
+    },
+    "value": {
+     "string_value": "Deployment spec.replicas set to 1"
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-capacity-reservation.yaml"
+    },
+    "value": {
+     "string_value": "Deployment spec.replicas set to 1"
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-configmap-and-sidecar-container.yaml"
+    },
+    "value": {
+     "string_value": "Deployment spec.replicas set to 3"
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-configmap-as-envvar.yaml"
+    },
+    "value": {
+     "string_value": "Deployment spec.replicas set to 3"
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-configmap-as-volume.yaml"
+    },
+    "value": {
+     "string_value": "Deployment spec.replicas set to 3"
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-configmap-two-containers.yaml"
+    },
+    "value": {
+     "string_value": "Deployment spec.replicas set to 3"
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-immutable-configmap-as-volume.yaml"
+    },
+    "value": {
+     "string_value": "Deployment spec.replicas set to 3"
+    }
+   },
+   {
+    "objects": {
+     "object": "service/access/backend-deployment.yaml"
+    },
+    "value": {
+     "string_value": "Deployment spec.replicas set to 3"
+    }
+   },
+   {
+    "objects": {
+     "object": "service/access/frontend-deployment.yaml"
+    },
+    "value": {
+     "string_value": "Deployment spec.replicas set to 1"
+    }
+   },
+   {
+    "objects": {
+     "object": "service/access/hello-application.yaml"
+    },
+    "value": {
+     "string_value": "Deployment spec.replicas set to 2"
+    }
+   },
+   {
+    "objects": {
+     "object": "service/load-balancer-example.yaml"
+    },
+    "value": {
+     "string_value": "Deployment spec.replicas set to 5"
+    }
+   },
+   {
+    "objects": {
+     "object": "service/networking/curlpod.yaml"
+    },
+    "value": {
+     "string_value": "Deployment spec.replicas set to 1"
+    }
+   },
+   {
+    "objects": {
+     "object": "service/networking/nginx-secure-app.yaml#2"
+    },
+    "value": {
+     "string_value": "Deployment spec.replicas set to 1"
+    }
+   },
+   {
+    "objects": {
+     "object": "service/networking/run-my-nginx.yaml"
+    },
+    "value": {
+     "string_value": "Deployment spec.replicas set to 2"
+    }
+   },
+   {
+    "objects": {
+     "object": "service/pod-with-graceful-termination.yaml"
+    },
+    "value": {
+     "string_value": "Deployment spec.replicas set to 1"
+    }
+   },
+   {
+    "objects": {
+     "object": "windows/deploy-hyperv.yaml"
+    },
+    "value": {
+     "string_value": "Deployment spec.replicas set to 3"
+    }
+   },
+   {
+    "objects": {
+     "object": "windows/deploy-resource.yaml"
+    },
+    "value": {
+     "string_value": "Deployment spec.replicas set to 3"
+    }
+   }
+  ]
+ },
+ {
+  "source": "access/validating-admission-policy-match-conditions.yaml",
+  "expression": "!(request.resource.group == \"coordination.k8s.io\" && request.resource.resource == \"leases\")",
+  "cases": [
+   {
+    "objects": {
+     "object": "application/deployment.yaml",
+     "request": "a request for a lease"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/namespace-dev.yaml",
+     "request": "a request for a lease"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "a demo outside of its namespace",
+     "request": "a request for a lease"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment.yaml",
+     "request": "a request of a node"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/namespace-dev.yaml",
+     "request": "a request of a node"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "a demo outside of its namespace",
+     "request": "a request of a node"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment.yaml",
+     "request": "a request for a role"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/namespace-dev.yaml",
+     "request": "a request for a role"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "a demo outside of its namespace",
+     "request": "a request for a role"
+    },
+    "value": {
+     "bool_value": true
+    }
+   }
+  ]
+ },
+ {
+  "source": "access/validating-admission-policy-match-conditions.yaml",
+  "expression": "!(\"system:nodes\" in request.userInfo.groups)",
+  "cases": [
+   {
+    "objects": {
+     "object": "application/deployment.yaml",
+     "request": "a request for a lease"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/namespace-dev.yaml",
+     "request": "a request for a lease"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "a demo outside of its namespace",
+     "request": "a request for a lease"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment.yaml",
+     "request": "a request of a node"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/namespace-dev.yaml",
+     "request": "a request of a node"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "a demo outside of its namespace",
+     "request": "a request of a node"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment.yaml",
+     "request": "a request for a role"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/namespace-dev.yaml",
+     "request": "a request for a role"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "a demo outside of its namespace",
+     "request": "a request for a role"
+    },
+    "value": {
+     "bool_value": true
+    }
+   }
+  ]
+ },
+ {
+  "source": "access/validating-admission-policy-match-conditions.yaml",
+  "expression": "request.resource.group != \"rbac.authorization.k8s.io\"",
+  "cases": [
+   {
+    "objects": {
+     "object": "application/deployment.yaml",
+     "request": "a request for a lease"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/namespace-dev.yaml",
+     "request": "a request for a lease"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "a demo outside of its namespace",
+     "request": "a request for a lease"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment.yaml",
+     "request": "a request of a node"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/namespace-dev.yaml",
+     "request": "a request of a node"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "a demo outside of its namespace",
+     "request": "a request of a node"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment.yaml",
+     "request": "a request for a role"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/namespace-dev.yaml",
+     "request": "a request for a role"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "a demo outside of its namespace",
+     "request": "a request for a role"
+    },
+    "value": {
+     "bool_value": false
+    }
+   }
+  ]
+ },
+ {
+  "source": "access/validating-admission-policy-match-conditions.yaml",
+  "expression": "!object.metadata.name.contains('demo') || object.metadata.namespace == 'demo'",
+  "cases": [
+   {
+    "objects": {
+     "object": "application/deployment.yaml",
+     "request": "a request for a lease"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/namespace-dev.yaml",
+     "request": "a request for a lease"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "a demo outside of its namespace",
+     "request": "a request for a lease"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment.yaml",
+     "request": "a request of a node"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/namespace-dev.yaml",
+     "request": "a request of a node"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "a demo outside of its namespace",
+     "request": "a request of a node"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment.yaml",
+     "request": "a request for a role"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/namespace-dev.yaml",
+     "request": "a request for a role"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "a demo outside of its namespace",
+     "request": "a request for a role"
+    },
+    "value": {
+     "bool_value": false
+    }
+   }
+  ]
+ },
+ {
+  "source": "access/manifest-admission-control/deny-privileged-policy.yaml",
+  "expression": "!variables.allContainers.exists(c, has(c.securityContext) && has(c.securityContext.privileged) && c.securityContext.privileged == true)",
+  "variables": [
+   {
+    "name": "allContainers",
+    "expression": "object.spec.containers + (has(object.spec.initContainers) ? object.spec.initContainers : []) + (has(object.spec.ephemeralContainers) ? object.spec.ephemeralContainers : [])"
+   }
+  ],
+  "cases": [
+   {
+    "objects": {
+     "object": "admin/cloud/ccm-example.yaml#3 pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/dns/busybox.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/dns/dns-horizontal-autoscaler.yaml#4 pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/dns/dnsutils.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/konnectivity/konnectivity-agent.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/konnectivity/konnectivity-server.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/logging/two-files-counter-pod-agent-sidecar.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/logging/two-files-counter-pod-streaming-sidecar.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/logging/two-files-counter-pod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/resource/cpu-constraints-pod-2.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/resource/cpu-constraints-pod-3.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/resource/cpu-constraints-pod-4.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/resource/cpu-constraints-pod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/resource/cpu-defaults-pod-2.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/resource/cpu-defaults-pod-3.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/resource/cpu-defaults-pod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/resource/limit-range-pod-1.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/resource/limit-range-pod-2.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/resource/limit-range-pod-3.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/resource/memory-constraints-pod-2.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/resource/memory-constraints-pod-3.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/resource/memory-constraints-pod-4.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/resource/memory-constraints-pod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/resource/memory-defaults-pod-2.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/resource/memory-defaults-pod-3.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/resource/memory-defaults-pod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/resource/quota-mem-cpu-pod-2.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/resource/quota-mem-cpu-pod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/resource/quota-pod-deployment.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/sched/my-scheduler.yaml#6 pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/sched/pod1.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/sched/pod2.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/sched/pod3.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/snowflake-deployment.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/basic-daemonset.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/canary/app-v1-deployment.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/canary/app-v2-deployment.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/cassandra/cassandra-statefulset.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment-patch.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment-retainkeys.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment-scale.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment-sidecar.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment-update.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/guestbook/frontend-deployment.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/guestbook/redis-follower-deployment.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/guestbook/redis-leader-deployment.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/job/indexed-job-vol.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/job/indexed-job.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/job/job-sidecar.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/job/job-tmpl.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/job/rabbitmq/job.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/job/rabbitmq/rabbitmq-statefulset.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/job/redis/job.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/job/redis/redis-pod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/mongodb/mongo-deployment.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/mysql/mysql-deployment.yaml#2 pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/mysql/mysql-statefulset.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/nginx-app.yaml#2 pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/nginx-with-request.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/nginx/nginx-deployment.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/php-apache.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/shell-demo.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/simple_deployment.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/ssa/nginx-deployment-no-replicas.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/ssa/nginx-deployment.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/update_deployment.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/web/web-parallel.yaml#2 pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/web/web.yaml#2 pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/wordpress/mysql-deployment.yaml#3 pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/wordpress/wordpress-deployment.yaml#3 pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/zookeeper/zookeeper.yaml#4 pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "concepts/policy/limit-range/example-conflict-with-limitrange-cpu.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "concepts/policy/limit-range/example-no-conflict-with-limitrange-cpu.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "configmap/configure-pod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "configmap/env-configmap.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "controllers/daemonset-label-selector.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "controllers/daemonset.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "controllers/deployment-gang-scheduling.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "controllers/fluentd-daemonset-update.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "controllers/fluentd-daemonset.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "controllers/frontend.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "controllers/job-backoff-limit-per-index-example.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "controllers/job-backoff-limit-per-index-failindex.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "controllers/job-pod-failure-policy-config-issue.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "controllers/job-pod-failure-policy-example.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "controllers/job-pod-failure-policy-failjob.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "controllers/job-pod-failure-policy-ignore.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "controllers/job-success-policy.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "controllers/job.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "controllers/nginx-deployment.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "controllers/replicaset.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "controllers/replication-nginx-1.14.2.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "controllers/replication-nginx-1.16.1.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "controllers/replication.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "controllers/statefulset.yaml#2 pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "debug/counter-pod-err.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "debug/counter-pod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "debug/event-exporter.yaml#3 pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "debug/fluentd-gcp-ds.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "debug/node-problem-detector-configmap.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "debug/node-problem-detector.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "debug/termination.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-capacity-reservation.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-configmap-and-sidecar-container.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-configmap-as-envvar.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-configmap-as-volume.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-configmap-two-containers.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-immutable-configmap-as-volume.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "dra/dra-device-metadata-pod.yaml#2"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "dra/dra-device-metadata-template-pod.yaml#2"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "dra/dra-example-job.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "dra/driver-install/daemonset.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "dra/driver-install/example/pod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/bind-mount-options.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/commands.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/config/redis-pod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/dynamic-containers.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/emptydir-volume-mode.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/image-volumes-subpath.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/image-volumes.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/init-containers.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/inject/dapi-envars-container.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/inject/dapi-envars-pod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/inject/dapi-volume-resources.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/inject/dapi-volume.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/inject/dependent-envars.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/inject/envars-file-container.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/inject/envars.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/inject/pod-multiple-secret-env-variable.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/inject/pod-secret-envFrom.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/inject/pod-single-secret-env-variable.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/inject/secret-envars-pod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/inject/secret-pod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/lifecycle-events.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/pod-configmap-env-var-valueFrom.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/pod-configmap-envFrom.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/pod-configmap-volume-specific-key.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/pod-configmap-volume.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/pod-multiple-configmap-env-variable.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/pod-nginx-preferred-affinity.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/pod-nginx-required-affinity.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/pod-nginx-specific-node.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/pod-nginx.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/pod-projected-svc-token.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/pod-rs.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/pod-rs.yaml#2"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/pod-single-configmap-env-variable.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/pod-with-affinity-preferred-weight.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/pod-with-node-affinity.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/pod-with-numeric-toleration.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/pod-with-pod-affinity.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/pod-with-scheduling-gates.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/pod-with-toleration.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/pod-without-scheduling-gates.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/private-reg-pod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/probe/exec-liveness.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/probe/grpc-liveness.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/probe/grpc-tls-liveness.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/probe/h2c-liveness.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/probe/http-liveness.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/probe/pod-with-http-healthcheck.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/probe/pod-with-tcp-socket-healthcheck.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/probe/tcp-liveness-readiness.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/qos/qos-pod-2.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/qos/qos-pod-3.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/qos/qos-pod-4.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/qos/qos-pod-5.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/qos/qos-pod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/resource/cpu-request-limit-2.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/resource/cpu-request-limit.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/resource/extended-resource-pod-2.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/resource/extended-resource-pod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/resource/memory-request-limit-2.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/resource/memory-request-limit-3.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/resource/memory-request-limit.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/resource/pod-level-cpu-request-limit.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/resource/pod-level-memory-request-limit.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/resource/pod-level-pid-limit.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/resource/pod-level-resize.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/resource/pod-level-resource-managers-container-scope-mixed.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/resource/pod-level-resource-managers-empty-shared-pool.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/resource/pod-level-resource-managers-pod-scope-mixed.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/resource/pod-level-resources.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/resource/pod-resize-exclusive-cpus.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/resource/pod-resize.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/restart-policy/restart-all-containers.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/security/hello-apparmor.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/security/seccomp/alpha/audit-pod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/security/seccomp/alpha/default-pod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/security/seccomp/alpha/fine-pod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/security/seccomp/alpha/violation-pod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/security/seccomp/fields.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/security/seccomp/ga/audit-pod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/security/seccomp/ga/default-pod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/security/seccomp/ga/fine-pod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/security/seccomp/ga/violation-pod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/security/security-context-2.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/security/security-context-3.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/security/security-context-4.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/security/security-context-5.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/security/security-context-6.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/security/security-context-7.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/security/security-context.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/share-process-namespace.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/simple-pod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/storage/projected-clustertrustbundle.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/storage/projected-podcertificate.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/storage/projected-secret-downwardapi-configmap.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/storage/projected-secrets-nondefault-permission-mode.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/storage/projected-service-account-token.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/storage/projected.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/storage/pv-duplicate.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/storage/pv-pod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/storage/redis.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/topology-spread-constraints/one-constraint-with-nodeaffinity.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/topology-spread-constraints/one-constraint.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/topology-spread-constraints/two-constraints.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/two-container-pod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/user-namespaces-stateless.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "policy/high-priority-pod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "secret/dotfile-secret.yaml#2"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "secret/optional-secret.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "security/example-baseline-pod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "service/access/backend-deployment.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "service/access/frontend-deployment.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "service/access/hello-application.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "service/load-balancer-example.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "service/networking/curlpod.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "service/networking/custom-dns.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "service/networking/hostaliases-pod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "service/networking/nginx-secure-app.yaml#2 pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "service/networking/run-my-nginx.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "service/pod-with-graceful-termination.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "storage/rro.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "storage/storageclass/pod-volume-binding.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "windows/configmap-pod.yaml#2"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "windows/daemonset.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "windows/deploy-hyperv.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "windows/deploy-resource.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "windows/emptydir-pod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "windows/hostpath-volume-pod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "windows/run-as-username-container.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "windows/run-as-username-pod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "windows/secret-pod.yaml#2"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "windows/simple-pod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   }
+  ]
+ },
+ {
+  "source": "access/manifest-admission-control/list-format-policy.yaml",
+  "expression": "has(object.metadata.labels) && 'app.kubernetes.io/name' in object.metadata.labels",
+  "cases": [
+   {
+    "objects": {
+     "object": "admin/cloud/ccm-example.yaml#3 pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/dns/busybox.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/dns/dns-horizontal-autoscaler.yaml#4 pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/dns/dnsutils.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/konnectivity/konnectivity-agent.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/konnectivity/konnectivity-server.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/logging/two-files-counter-pod-agent-sidecar.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/logging/two-files-counter-pod-streaming-sidecar.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/logging/two-files-counter-pod.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/resource/cpu-constraints-pod-2.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/resource/cpu-constraints-pod-3.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/resource/cpu-constraints-pod-4.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/resource/cpu-constraints-pod.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/resource/cpu-defaults-pod-2.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/resource/cpu-defaults-pod-3.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/resource/cpu-defaults-pod.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/resource/limit-range-pod-1.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/resource/limit-range-pod-2.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/resource/limit-range-pod-3.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/resource/memory-constraints-pod-2.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/resource/memory-constraints-pod-3.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/resource/memory-constraints-pod-4.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/resource/memory-constraints-pod.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/resource/memory-defaults-pod-2.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/resource/memory-defaults-pod-3.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/resource/memory-defaults-pod.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/resource/quota-mem-cpu-pod-2.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/resource/quota-mem-cpu-pod.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/resource/quota-pod-deployment.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/sched/my-scheduler.yaml#6 pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/sched/pod1.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/sched/pod2.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/sched/pod3.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/snowflake-deployment.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/basic-daemonset.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/canary/app-v1-deployment.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/canary/app-v2-deployment.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/cassandra/cassandra-statefulset.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment-patch.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment-retainkeys.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment-scale.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment-sidecar.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment-update.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/guestbook/frontend-deployment.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/guestbook/redis-follower-deployment.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/guestbook/redis-leader-deployment.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/job/indexed-job-vol.yaml pod"
+    },
+    "error": "no such key: metadata"
+   },
+   {
+    "objects": {
+     "object": "application/job/indexed-job.yaml pod"
+    },
+    "error": "no such key: metadata"
+   },
+   {
+    "objects": {
+     "object": "application/job/job-sidecar.yaml pod"
+    },
+    "error": "no such key: metadata"
+   },
+   {
+    "objects": {
+     "object": "application/job/job-tmpl.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/job/rabbitmq/job.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/job/rabbitmq/rabbitmq-statefulset.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/job/redis/job.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/job/redis/redis-pod.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/mongodb/mongo-deployment.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/mysql/mysql-deployment.yaml#2 pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/mysql/mysql-statefulset.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/nginx-app.yaml#2 pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/nginx-with-request.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/nginx/nginx-deployment.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/php-apache.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/shell-demo.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/simple_deployment.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/ssa/nginx-deployment-no-replicas.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/ssa/nginx-deployment.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/update_deployment.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/web/web-parallel.yaml#2 pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/web/web.yaml#2 pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/wordpress/mysql-deployment.yaml#3 pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/wordpress/wordpress-deployment.yaml#3 pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/zookeeper/zookeeper.yaml#4 pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "concepts/policy/limit-range/example-conflict-with-limitrange-cpu.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "concepts/policy/limit-range/example-no-conflict-with-limitrange-cpu.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "configmap/configure-pod.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "configmap/env-configmap.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "controllers/daemonset-label-selector.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "controllers/daemonset.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "controllers/deployment-gang-scheduling.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "controllers/fluentd-daemonset-update.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "controllers/fluentd-daemonset.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "controllers/frontend.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "controllers/job-backoff-limit-per-index-example.yaml pod"
+    },
+    "error": "no such key: metadata"
+   },
+   {
+    "objects": {
+     "object": "controllers/job-backoff-limit-per-index-failindex.yaml pod"
+    },
+    "error": "no such key: metadata"
+   },
+   {
+    "objects": {
+     "object": "controllers/job-pod-failure-policy-config-issue.yaml pod"
+    },
+    "error": "no such key: metadata"
+   },
+   {
+    "objects": {
+     "object": "controllers/job-pod-failure-policy-example.yaml pod"
+    },
+    "error": "no such key: metadata"
+   },
+   {
+    "objects": {
+     "object": "controllers/job-pod-failure-policy-failjob.yaml pod"
+    },
+    "error": "no such key: metadata"
+   },
+   {
+    "objects": {
+     "object": "controllers/job-pod-failure-policy-ignore.yaml pod"
+    },
+    "error": "no such key: metadata"
+   },
+   {
+    "objects": {
+     "object": "controllers/job-success-policy.yaml pod"
+    },
+    "error": "no such key: metadata"
+   },
+   {
+    "objects": {
+     "object": "controllers/job.yaml pod"
+    },
+    "error": "no such key: metadata"
+   },
+   {
+    "objects": {
+     "object": "controllers/nginx-deployment.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "controllers/replicaset.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "controllers/replication-nginx-1.14.2.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "controllers/replication-nginx-1.16.1.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "controllers/replication.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "controllers/statefulset.yaml#2 pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "debug/counter-pod-err.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "debug/counter-pod.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "debug/event-exporter.yaml#3 pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "debug/fluentd-gcp-ds.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "debug/node-problem-detector-configmap.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "debug/node-problem-detector.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "debug/termination.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-capacity-reservation.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-configmap-and-sidecar-container.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-configmap-as-envvar.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-configmap-as-volume.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-configmap-two-containers.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-immutable-configmap-as-volume.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "dra/dra-device-metadata-pod.yaml#2"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "dra/dra-device-metadata-template-pod.yaml#2"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "dra/dra-example-job.yaml pod"
+    },
+    "error": "no such key: metadata"
+   },
+   {
+    "objects": {
+     "object": "dra/driver-install/daemonset.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "dra/driver-install/example/pod.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/bind-mount-options.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/commands.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/config/redis-pod.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/dynamic-containers.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/emptydir-volume-mode.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/image-volumes-subpath.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/image-volumes.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/init-containers.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/inject/dapi-envars-container.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/inject/dapi-envars-pod.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/inject/dapi-volume-resources.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/inject/dapi-volume.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/inject/dependent-envars.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/inject/envars-file-container.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/inject/envars.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/inject/pod-multiple-secret-env-variable.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/inject/pod-secret-envFrom.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/inject/pod-single-secret-env-variable.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/inject/secret-envars-pod.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/inject/secret-pod.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/lifecycle-events.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/pod-configmap-env-var-valueFrom.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/pod-configmap-envFrom.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/pod-configmap-volume-specific-key.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/pod-configmap-volume.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/pod-multiple-configmap-env-variable.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/pod-nginx-preferred-affinity.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/pod-nginx-required-affinity.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/pod-nginx-specific-node.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/pod-nginx.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/pod-projected-svc-token.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/pod-rs.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/pod-rs.yaml#2"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/pod-single-configmap-env-variable.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/pod-with-affinity-preferred-weight.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/pod-with-node-affinity.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/pod-with-numeric-toleration.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/pod-with-pod-affinity.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/pod-with-scheduling-gates.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/pod-with-toleration.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/pod-without-scheduling-gates.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/private-reg-pod.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/probe/exec-liveness.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/probe/grpc-liveness.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/probe/grpc-tls-liveness.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/probe/h2c-liveness.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/probe/http-liveness.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/probe/pod-with-http-healthcheck.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/probe/pod-with-tcp-socket-healthcheck.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/probe/tcp-liveness-readiness.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/qos/qos-pod-2.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/qos/qos-pod-3.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/qos/qos-pod-4.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/qos/qos-pod-5.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/qos/qos-pod.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/resource/cpu-request-limit-2.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/resource/cpu-request-limit.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/resource/extended-resource-pod-2.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/resource/extended-resource-pod.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/resource/memory-request-limit-2.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/resource/memory-request-limit-3.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/resource/memory-request-limit.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/resource/pod-level-cpu-request-limit.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/resource/pod-level-memory-request-limit.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/resource/pod-level-pid-limit.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/resource/pod-level-resize.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/resource/pod-level-resource-managers-container-scope-mixed.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/resource/pod-level-resource-managers-empty-shared-pool.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/resource/pod-level-resource-managers-pod-scope-mixed.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/resource/pod-level-resources.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/resource/pod-resize-exclusive-cpus.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/resource/pod-resize.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/restart-policy/restart-all-containers.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/security/hello-apparmor.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/security/seccomp/alpha/audit-pod.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/security/seccomp/alpha/default-pod.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/security/seccomp/alpha/fine-pod.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/security/seccomp/alpha/violation-pod.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/security/seccomp/fields.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/security/seccomp/ga/audit-pod.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/security/seccomp/ga/default-pod.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/security/seccomp/ga/fine-pod.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/security/seccomp/ga/violation-pod.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/security/security-context-2.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/security/security-context-3.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/security/security-context-4.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/security/security-context-5.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/security/security-context-6.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/security/security-context-7.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/security/security-context.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/share-process-namespace.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/simple-pod.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/storage/projected-clustertrustbundle.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/storage/projected-podcertificate.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/storage/projected-secret-downwardapi-configmap.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/storage/projected-secrets-nondefault-permission-mode.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/storage/projected-service-account-token.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/storage/projected.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/storage/pv-duplicate.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/storage/pv-pod.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/storage/redis.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/topology-spread-constraints/one-constraint-with-nodeaffinity.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/topology-spread-constraints/one-constraint.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/topology-spread-constraints/two-constraints.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/two-container-pod.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "pods/user-namespaces-stateless.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "policy/high-priority-pod.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "secret/dotfile-secret.yaml#2"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "secret/optional-secret.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "security/example-baseline-pod.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "service/access/backend-deployment.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "service/access/frontend-deployment.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "service/access/hello-application.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "service/load-balancer-example.yaml pod"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "service/networking/curlpod.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "service/networking/custom-dns.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "service/networking/hostaliases-pod.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "service/networking/nginx-secure-app.yaml#2 pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "service/networking/run-my-nginx.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "service/pod-with-graceful-termination.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "storage/rro.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "storage/storageclass/pod-volume-binding.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "windows/configmap-pod.yaml#2"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "windows/daemonset.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "windows/deploy-hyperv.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "windows/deploy-resource.yaml pod"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "windows/emptydir-pod.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "windows/hostpath-volume-pod.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "windows/run-as-username-container.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "windows/run-as-username-pod.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "windows/secret-pod.yaml#2"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "windows/simple-pod.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   }
+  ]
+ },
+ {
+  "source": "access/manifest-admission-control/vap-min-replicas.yaml",
+  "expression": "object.spec.replicas >= 2",
+  "cases": [
+   {
+    "objects": {
+     "object": "admin/dns/dns-horizontal-autoscaler.yaml#4"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "admin/resource/quota-pod-deployment.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/sched/my-scheduler.yaml#6"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/snowflake-deployment.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/canary/app-v1-deployment.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/canary/app-v2-deployment.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment-patch.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment-retainkeys.yaml"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "application/deployment-scale.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment-sidecar.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment-update.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/deployment.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/guestbook/frontend-deployment.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/guestbook/redis-follower-deployment.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/guestbook/redis-leader-deployment.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/mongodb/mongo-deployment.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "application/mysql/mysql-deployment.yaml#2"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "application/nginx-app.yaml#2"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/nginx-with-request.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/nginx/nginx-deployment.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/php-apache.yaml"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "application/simple_deployment.yaml"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "application/ssa/nginx-deployment-no-replicas.yaml"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "application/ssa/nginx-deployment.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "application/update_deployment.yaml"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "application/wordpress/mysql-deployment.yaml#3"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "application/wordpress/wordpress-deployment.yaml#3"
+    },
+    "error": "no such key: replicas"
+   },
+   {
+    "objects": {
+     "object": "controllers/deployment-gang-scheduling.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "controllers/nginx-deployment.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "debug/event-exporter.yaml#3"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-capacity-reservation.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-configmap-and-sidecar-container.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-configmap-as-envvar.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-configmap-as-volume.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-configmap-two-containers.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "deployments/deployment-with-immutable-configmap-as-volume.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "service/access/backend-deployment.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "service/access/frontend-deployment.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "service/access/hello-application.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "service/load-balancer-example.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "service/networking/curlpod.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "service/networking/nginx-secure-app.yaml#2"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "service/networking/run-my-nginx.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "service/pod-with-graceful-termination.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "windows/deploy-hyperv.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "windows/deploy-resource.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   }
+  ]
+ },
+ {
+  "source": "access/manifest-admission-control/protect-admission-resources.yaml",
+  "expression": "!has(oldObject.metadata.labels) || !('platform.example.com/protected' in oldObject.metadata.labels) || oldObject.metadata.labels['platform.example.com/protected'] != 'true'",
+  "cases": [
+   {
+    "objects": {
+     "oldObject": "validatingadmissionpolicy/basic-example-policy.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "oldObject": "a protected policy"
+    },
+    "value": {
+     "bool_value": false
+    }
+   }
+  ]
+ },
+ {
+  "source": "access/manifest-admission-control/default-pod-security-baseline.yaml",
+  "expression": "!object.metadata.name.startsWith('kube-')",
+  "cases": [
+   {
+    "objects": {
+     "object": "a staging namespace"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "a system namespace"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/namespace-dev.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/namespace-prod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "security/podsecurity-baseline.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "security/podsecurity-privileged.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "security/podsecurity-restricted.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "a system namespace"
+    },
+    "value": {
+     "bool_value": false
+    }
+   }
+  ]
+ },
+ {
+  "source": "access/manifest-admission-control/default-pod-security-baseline.yaml",
+  "expression": "!('pod-security.kubernetes.io/enforce' in object.metadata.labels)",
+  "cases": [
+   {
+    "objects": {
+     "object": "a staging namespace"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "a system namespace"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/namespace-dev.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "admin/namespace-prod.yaml"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "security/podsecurity-baseline.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "security/podsecurity-privileged.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "security/podsecurity-restricted.yaml"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "a system namespace"
+    },
+    "value": {
+     "bool_value": false
+    }
+   }
+  ]
+ },
+ {
+  "source": "service/networking/vap-servicecidr-default.yaml",
+  "expression": "object.metadata.name != 'kubernetes'",
+  "cases": [
+   {
+    "objects": {
+     "object": "a small range of addresses"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "a range that is not allowed"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "the default range"
+    },
+    "value": {
+     "bool_value": false
+    }
+   }
+  ]
+ },
+ {
+  "source": "service/networking/vap-servicecidr-default.yaml",
+  "expression": "object.spec.cidrs.all(newCIDR, variables.allowed.exists(allowedCIDR, cidr(allowedCIDR).containsCIDR(newCIDR)))",
+  "variables": [
+   {
+    "name": "allowed",
+    "expression": "['10.96.0.0/16','2001:db8::/64']"
+   }
+  ],
+  "cases": [
+   {
+    "objects": {
+     "object": "a small range of addresses"
+    },
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "object": "a range that is not allowed"
+    },
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "object": "the default range"
+    },
+    "value": {
+     "bool_value": true
+    }
+   }
+  ]
+ },
+ {
+  "source": "validatingadmissionpolicy/typechecking.yaml",
+  "expression": "object.replicas > 1",
+  "cases": [
+   {
+    "objects": {
+     "object": "application/deployment.yaml"
+    },
+    "error": "no such key: replicas"
+   }
+  ]
+ },
+ {
+  "source": "docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions.md",
+  "expression": "self.minReplicas <= self.replicas",
+  "cases": [
+   {
+    "objects": {
+     "self": "the spec of my-new-cron-object"
+    },
+    "documented": true,
+    "value": {
+     "bool_value": true
+    }
+   }
+  ]
+ },
+ {
+  "source": "docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions.md",
+  "expression": "self.replicas <= self.maxReplicas",
+  "cases": [
+   {
+    "objects": {
+     "self": "the spec of my-new-cron-object"
+    },
+    "documented": true,
+    "value": {
+     "bool_value": false
+    }
+   }
+  ]
+ },
+ {
+  "source": "docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions.md",
+  "expression": "!(self == 'high' && oldSelf == 'low') && !(self == 'low' && oldSelf == 'high')",
+  "cases": [
+   {
+    "objects": {
+     "oldSelf": "low",
+     "self": "high"
+    },
+    "documented": true,
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "oldSelf": "low",
+     "self": "medium"
+    },
+    "documented": true,
+    "value": {
+     "bool_value": true
+    }
+   }
+  ]
+ },
+ {
+  "source": "docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions.md",
+  "expression": "self.minReplicas <= self.replicas && self.replicas <= self.maxReplicas",
+  "cases": [
+   {
+    "objects": {
+     "self": "the spec of my-new-cron-object"
+    },
+    "documented": true,
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "self": "replicas in order"
+    },
+    "documented": true,
+    "value": {
+     "bool_value": true
+    }
+   }
+  ]
+ },
+ {
+  "source": "docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions.md",
+  "expression": "'Available' in self.stateCounts",
+  "cases": [
+   {
+    "objects": {
+     "self": "counts"
+    },
+    "documented": true,
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "self": "lists"
+    },
+    "value": {
+     "bool_value": false
+    }
+   }
+  ]
+ },
+ {
+  "source": "docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions.md",
+  "expression": "(size(self.list1) == 0) != (size(self.list2) == 0)",
+  "cases": [
+   {
+    "objects": {
+     "self": "lists"
+    },
+    "documented": true,
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "self": "two lists"
+    },
+    "documented": true,
+    "value": {
+     "bool_value": false
+    }
+   }
+  ]
+ },
+ {
+  "source": "docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions.md",
+  "expression": "self.envars.filter(e, e.name == 'MY_ENV').all(e, e.value.matches('^[a-zA-Z]*$'))",
+  "cases": [
+   {
+    "objects": {
+     "self": "variables of letters"
+    },
+    "documented": true,
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "self": "variables of digits"
+    },
+    "documented": true,
+    "value": {
+     "bool_value": false
+    }
+   }
+  ]
+ },
+ {
+  "source": "docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions.md",
+  "expression": "has(self.expired) && self.created + self.ttl < self.expired",
+  "cases": [
+   {
+    "objects": {
+     "self": "created"
+    },
+    "value": {
+     "bool_value": true
+    }
+   }
+  ]
+ },
+ {
+  "source": "docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions.md",
+  "expression": "self.health.startsWith('ok')",
+  "cases": [
+   {
+    "objects": {
+     "self": "healthy"
+    },
+    "documented": true,
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "self": "ill"
+    },
+    "documented": true,
+    "value": {
+     "bool_value": false
+    }
+   },
+   {
+    "objects": {
+     "self": "lists"
+    },
+    "error": "no such overload"
+   }
+  ]
+ },
+ {
+  "source": "docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions.md",
+  "expression": "self.widgets.exists(w, w.key == 'x' && w.foo < 10)",
+  "cases": [
+   {
+    "objects": {
+     "self": "widgets"
+    },
+    "documented": true,
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "self": "large widgets"
+    },
+    "documented": true,
+    "value": {
+     "bool_value": false
+    }
+   }
+  ]
+ },
+ {
+  "source": "docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions.md",
+  "expression": "type(self) == string ? self == '100%' : self == 1000",
+  "cases": [
+   {
+    "objects": {
+     "self": "100%"
+    },
+    "documented": true,
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "self": "1000"
+    },
+    "documented": true,
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "self": "high"
+    },
+    "documented": true,
+    "value": {
+     "bool_value": false
+    }
+   }
+  ]
+ },
+ {
+  "source": "docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions.md",
+  "expression": "self.metadata.name.startsWith(self.prefix)",
+  "cases": [
+   {
+    "objects": {
+     "self": "prefixed"
+    },
+    "documented": true,
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "self": "created"
+    },
+    "error": "no such key: prefix"
+   }
+  ]
+ },
+ {
+  "source": "docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions.md",
+  "expression": "self.set1.all(e, !(e in self.set2))",
+  "cases": [
+   {
+    "objects": {
+     "self": "disjoint sets"
+    },
+    "documented": true,
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "self": "sets with a common element"
+    },
+    "documented": true,
+    "value": {
+     "bool_value": false
+    }
+   }
+  ]
+ },
+ {
+  "source": "docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions.md",
+  "expression": "size(self.names) == size(self.details) && self.names.all(n, n in self.details)",
+  "cases": [
+   {
+    "objects": {
+     "self": "details for all names"
+    },
+    "documented": true,
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "self": "details for another name"
+    },
+    "documented": true,
+    "value": {
+     "bool_value": false
+    }
+   }
+  ]
+ },
+ {
+  "source": "docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions.md",
+  "expression": "size(self.clusters.filter(c, c.name == self.primary)) == 1",
+  "cases": [
+   {
+    "objects": {
+     "self": "one primary cluster"
+    },
+    "documented": true,
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "self": "no primary cluster"
+    },
+    "documented": true,
+    "value": {
+     "bool_value": false
+    }
+   }
+  ]
+ },
+ {
+  "source": "docs/reference/access-authn-authz/authentication.md",
+  "expression": "claims.hd == \"example.com\"",
+  "cases": [
+   {
+    "objects": {
+     "claims": "a token without hd"
+    },
+    "documented": true,
+    "error": "no such key: hd"
+   },
+   {
+    "objects": {
+     "claims": "a token with hd"
+    },
+    "documented": true,
+    "value": {
+     "bool_value": true
+    }
+   }
+  ]
+ },
+ {
+  "source": "docs/reference/access-authn-authz/authentication.md",
+  "expression": "claims.exp - claims.nbf <= 86400",
+  "cases": [
+   {
+    "objects": {
+     "claims": "a token without hd"
+    },
+    "value": {
+     "bool_value": false
+    }
+   }
+  ]
+ },
+ {
+  "source": "docs/reference/access-authn-authz/authentication.md",
+  "expression": "claims.username + \":external-user\"",
+  "cases": [
+   {
+    "objects": {
+     "claims": "a token with hd"
+    },
+    "documented": true,
+    "value": {
+     "string_value": "foo:external-user"
+    }
+   }
+  ]
+ },
+ {
+  "source": "docs/reference/access-authn-authz/authentication.md",
+  "expression": "claims.roles.split(\",\")",
+  "cases": [
+   {
+    "objects": {
+     "claims": "a token with hd"
+    },
+    "documented": true,
+    "value": {
+     "list_value": {
+      "values": [
+       {
+        "string_value": "user"
+       },
+       {
+        "string_value": "admin"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "source": "docs/reference/access-authn-authz/authentication.md",
+  "expression": "!user.username.startsWith('system:')",
+  "cases": [
+   {
+    "objects": {
+     "user": "an external user"
+    },
+    "documented": true,
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "user": "a system user"
+    },
+    "documented": true,
+    "value": {
+     "bool_value": false
+    }
+   }
+  ]
+ },
+ {
+  "source": "docs/reference/access-authn-authz/authentication.md",
+  "expression": "user.groups.all(group, !group.startsWith('system:'))",
+  "cases": [
+   {
+    "objects": {
+     "user": "an external user"
+    },
+    "documented": true,
+    "value": {
+     "bool_value": true
+    }
+   },
+   {
+    "objects": {
+     "user": "a system user"
+    },
+    "value": {
+     "bool_value": false
+    }
+   }
+  ]
+ }
+]

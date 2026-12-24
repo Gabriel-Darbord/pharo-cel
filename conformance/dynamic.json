@@ -1,0 +1,2876 @@
+{
+ "name": "dynamic",
+ "description": "Tests for 'dynamic' proto behavior, including JSON, wrapper, and Any messages.",
+ "section": [
+  {
+   "name": "int32",
+   "description": "Tests for int32 conversion.",
+   "test": [
+    {
+     "name": "literal",
+     "expr": "google.protobuf.Int32Value{value: -123}",
+     "value": {
+      "int64_value": "-123"
+     }
+    },
+    {
+     "name": "literal_no_field_access",
+     "expr": "google.protobuf.Int32Value{value: -123}.value",
+     "disable_check": true,
+     "eval_error": {
+      "errors": [
+       {
+        "message": "no_matching_overload"
+       }
+      ]
+     }
+    },
+    {
+     "name": "literal_zero",
+     "expr": "google.protobuf.Int32Value{}",
+     "value": {
+      "int64_value": "0"
+     }
+    },
+    {
+     "name": "var",
+     "expr": "x",
+     "type_env": [
+      {
+       "name": "x",
+       "ident": {
+        "type": {
+         "message_type": "google.protobuf.Int32Value"
+        }
+       }
+      }
+     ],
+     "bindings": {
+      "x": {
+       "value": {
+        "object_value": {
+         "@type": "type.googleapis.com/google.protobuf.Int32Value",
+         "value": 2000000
+        }
+       }
+      }
+     },
+     "value": {
+      "int64_value": "2000000"
+     }
+    },
+    {
+     "name": "field_assign_proto2",
+     "expr": "TestAllTypes{single_int32_wrapper: 432}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "single_int32_wrapper": 432
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto2_zero",
+     "expr": "TestAllTypes{single_int32_wrapper: 0}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "single_int32_wrapper": 0
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto2_max",
+     "expr": "TestAllTypes{single_int32_wrapper: 2147483647}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "single_int32_wrapper": 2147483647
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto2_min",
+     "expr": "TestAllTypes{single_int32_wrapper: -2147483648}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "single_int32_wrapper": -2147483648
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto2_range",
+     "expr": "TestAllTypes{single_int32_wrapper: 12345678900}",
+     "container": "cel.expr.conformance.proto2",
+     "eval_error": {
+      "errors": [
+       {
+        "message": "range error"
+       }
+      ]
+     }
+    },
+    {
+     "name": "field_read_proto2",
+     "expr": "TestAllTypes{single_int32_wrapper: 642}.single_int32_wrapper",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "int64_value": "642"
+     }
+    },
+    {
+     "name": "field_read_proto2_zero",
+     "expr": "TestAllTypes{single_int32_wrapper: 0}.single_int32_wrapper",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "int64_value": "0"
+     }
+    },
+    {
+     "name": "field_read_proto2_unset",
+     "expr": "TestAllTypes{}.single_int32_wrapper",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "null_value": null
+     }
+    },
+    {
+     "name": "field_assign_proto3",
+     "expr": "TestAllTypes{single_int32_wrapper: -975}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "single_int32_wrapper": -975
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto3_zero",
+     "expr": "TestAllTypes{single_int32_wrapper: 0}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "single_int32_wrapper": 0
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto3_max",
+     "expr": "TestAllTypes{single_int32_wrapper: 2147483647}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "single_int32_wrapper": 2147483647
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto3_min",
+     "expr": "TestAllTypes{single_int32_wrapper: -2147483648}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "single_int32_wrapper": -2147483648
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto3_range",
+     "expr": "TestAllTypes{single_int32_wrapper: -998877665544332211}",
+     "container": "cel.expr.conformance.proto3",
+     "eval_error": {
+      "errors": [
+       {
+        "message": "range error"
+       }
+      ]
+     }
+    },
+    {
+     "name": "field_read_proto3",
+     "expr": "TestAllTypes{single_int32_wrapper: 642}.single_int32_wrapper",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "int64_value": "642"
+     }
+    },
+    {
+     "name": "field_read_proto3_zero",
+     "expr": "TestAllTypes{single_int32_wrapper: 0}.single_int32_wrapper",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "int64_value": "0"
+     }
+    },
+    {
+     "name": "field_read_proto3_unset",
+     "expr": "TestAllTypes{}.single_int32_wrapper",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "null_value": null
+     }
+    }
+   ]
+  },
+  {
+   "name": "int64",
+   "description": "Tests for int64 conversion.",
+   "test": [
+    {
+     "name": "literal",
+     "expr": "google.protobuf.Int64Value{value: -123}",
+     "value": {
+      "int64_value": "-123"
+     }
+    },
+    {
+     "name": "literal_no_field_access",
+     "expr": "google.protobuf.Int64Value{value: -123}.value",
+     "disable_check": true,
+     "eval_error": {
+      "errors": [
+       {
+        "message": "no_matching_overload"
+       }
+      ]
+     }
+    },
+    {
+     "name": "literal_zero",
+     "expr": "google.protobuf.Int64Value{}",
+     "value": {
+      "int64_value": "0"
+     }
+    },
+    {
+     "name": "var",
+     "expr": "x",
+     "type_env": [
+      {
+       "name": "x",
+       "ident": {
+        "type": {
+         "message_type": "google.protobuf.Int64Value"
+        }
+       }
+      }
+     ],
+     "bindings": {
+      "x": {
+       "value": {
+        "object_value": {
+         "@type": "type.googleapis.com/google.protobuf.Int64Value",
+         "value": "2000000"
+        }
+       }
+      }
+     },
+     "value": {
+      "int64_value": "2000000"
+     }
+    },
+    {
+     "name": "field_assign_proto2",
+     "expr": "TestAllTypes{single_int64_wrapper: 432}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "single_int64_wrapper": "432"
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto2_zero",
+     "expr": "TestAllTypes{single_int64_wrapper: 0}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "single_int64_wrapper": "0"
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto3",
+     "expr": "TestAllTypes{single_int64_wrapper: -975}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "single_int64_wrapper": "-975"
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto3_zero",
+     "expr": "TestAllTypes{single_int64_wrapper: 0}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "single_int64_wrapper": "0"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "uint32",
+   "description": "Tests for uint32 conversion.",
+   "test": [
+    {
+     "name": "literal",
+     "expr": "google.protobuf.UInt32Value{value: 123u}",
+     "value": {
+      "uint64_value": "123"
+     }
+    },
+    {
+     "name": "literal_no_field_access",
+     "expr": "google.protobuf.UInt32Value{value: 123u}.value",
+     "disable_check": true,
+     "eval_error": {
+      "errors": [
+       {
+        "message": "no_matching_overload"
+       }
+      ]
+     }
+    },
+    {
+     "name": "literal_zero",
+     "expr": "google.protobuf.UInt32Value{}",
+     "value": {
+      "uint64_value": "0"
+     }
+    },
+    {
+     "name": "var",
+     "expr": "x",
+     "type_env": [
+      {
+       "name": "x",
+       "ident": {
+        "type": {
+         "message_type": "google.protobuf.UInt32Value"
+        }
+       }
+      }
+     ],
+     "bindings": {
+      "x": {
+       "value": {
+        "object_value": {
+         "@type": "type.googleapis.com/google.protobuf.UInt32Value",
+         "value": 2000000
+        }
+       }
+      }
+     },
+     "value": {
+      "uint64_value": "2000000"
+     }
+    },
+    {
+     "name": "field_assign_proto2",
+     "expr": "TestAllTypes{single_uint32_wrapper: 432u}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "single_uint32_wrapper": 432
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto2_zero",
+     "expr": "TestAllTypes{single_uint32_wrapper: 0u}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "single_uint32_wrapper": 0
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto2_max",
+     "expr": "TestAllTypes{single_uint32_wrapper: 4294967295u}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "single_uint32_wrapper": 4294967295
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto2_range",
+     "expr": "TestAllTypes{single_uint32_wrapper: 6111222333u}",
+     "container": "cel.expr.conformance.proto2",
+     "eval_error": {
+      "errors": [
+       {
+        "message": "range error"
+       }
+      ]
+     }
+    },
+    {
+     "name": "field_assign_proto3",
+     "expr": "TestAllTypes{single_uint32_wrapper: 975u}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "single_uint32_wrapper": 975
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto3_zero",
+     "expr": "TestAllTypes{single_uint32_wrapper: 0u}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "single_uint32_wrapper": 0
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto3_max",
+     "expr": "TestAllTypes{single_uint32_wrapper: 4294967295u}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "single_uint32_wrapper": 4294967295
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto3_range",
+     "expr": "TestAllTypes{single_uint32_wrapper: 6111222333u}",
+     "container": "cel.expr.conformance.proto3",
+     "eval_error": {
+      "errors": [
+       {
+        "message": "range error"
+       }
+      ]
+     }
+    },
+    {
+     "name": "field_read_proto2",
+     "expr": "TestAllTypes{single_uint32_wrapper: 258u}.single_uint32_wrapper",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "uint64_value": "258"
+     }
+    },
+    {
+     "name": "field_read_proto2_zero",
+     "expr": "TestAllTypes{single_uint32_wrapper: 0u}.single_uint32_wrapper",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "uint64_value": "0"
+     }
+    },
+    {
+     "name": "field_read_proto2_unset",
+     "expr": "TestAllTypes{}.single_uint32_wrapper",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "null_value": null
+     }
+    }
+   ]
+  },
+  {
+   "name": "uint64",
+   "description": "Tests for uint64 conversion.",
+   "test": [
+    {
+     "name": "literal",
+     "expr": "google.protobuf.UInt64Value{value: 123u}",
+     "value": {
+      "uint64_value": "123"
+     }
+    },
+    {
+     "name": "literal_no_field_access",
+     "expr": "google.protobuf.UInt64Value{value: 123u}.value",
+     "disable_check": true,
+     "eval_error": {
+      "errors": [
+       {
+        "message": "no_matching_overload"
+       }
+      ]
+     }
+    },
+    {
+     "name": "literal_zero",
+     "expr": "google.protobuf.UInt64Value{}",
+     "value": {
+      "uint64_value": "0"
+     }
+    },
+    {
+     "name": "var",
+     "expr": "x",
+     "type_env": [
+      {
+       "name": "x",
+       "ident": {
+        "type": {
+         "message_type": "google.protobuf.UInt64Value"
+        }
+       }
+      }
+     ],
+     "bindings": {
+      "x": {
+       "value": {
+        "object_value": {
+         "@type": "type.googleapis.com/google.protobuf.UInt64Value",
+         "value": "2000000"
+        }
+       }
+      }
+     },
+     "value": {
+      "uint64_value": "2000000"
+     }
+    },
+    {
+     "name": "field_assign_proto2",
+     "expr": "TestAllTypes{single_uint64_wrapper: 432u}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "single_uint64_wrapper": "432"
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto2_zero",
+     "expr": "TestAllTypes{single_uint64_wrapper: 0u}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "single_uint64_wrapper": "0"
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto3",
+     "expr": "TestAllTypes{single_uint64_wrapper: 975u}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "single_uint64_wrapper": "975"
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto3_zero",
+     "expr": "TestAllTypes{single_uint64_wrapper: 0u}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "single_uint64_wrapper": "0"
+      }
+     }
+    },
+    {
+     "name": "field_read_proto2",
+     "expr": "TestAllTypes{single_uint64_wrapper: 5123123123u}.single_uint64_wrapper",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "uint64_value": "5123123123"
+     }
+    },
+    {
+     "name": "field_read_proto2_zero",
+     "expr": "TestAllTypes{single_uint64_wrapper: 0u}.single_uint64_wrapper",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "uint64_value": "0"
+     }
+    },
+    {
+     "name": "field_read_proto2_unset",
+     "expr": "TestAllTypes{}.single_uint64_wrapper",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "null_value": null
+     }
+    }
+   ]
+  },
+  {
+   "name": "float",
+   "description": "Tests for float conversion.",
+   "test": [
+    {
+     "name": "literal",
+     "expr": "google.protobuf.FloatValue{value: -1.5e3}",
+     "value": {
+      "double_value": -1500
+     }
+    },
+    {
+     "name": "literal_not_double",
+     "description": "Use a number with no exact representation to make sure we actually narrow to a float.",
+     "expr": "google.protobuf.FloatValue{value: 1.333} == 1.333",
+     "value": {
+      "bool_value": false
+     }
+    },
+    {
+     "name": "literal_no_field_access",
+     "expr": "google.protobuf.FloatValue{value: 3.1416}.value",
+     "disable_check": true,
+     "eval_error": {
+      "errors": [
+       {
+        "message": "no_matching_overload"
+       }
+      ]
+     }
+    },
+    {
+     "name": "literal_zero",
+     "expr": "google.protobuf.FloatValue{}",
+     "value": {
+      "double_value": 0
+     }
+    },
+    {
+     "name": "var",
+     "expr": "x",
+     "type_env": [
+      {
+       "name": "x",
+       "ident": {
+        "type": {
+         "message_type": "google.protobuf.FloatValue"
+        }
+       }
+      }
+     ],
+     "bindings": {
+      "x": {
+       "value": {
+        "object_value": {
+         "@type": "type.googleapis.com/google.protobuf.FloatValue",
+         "value": -1250000
+        }
+       }
+      }
+     },
+     "value": {
+      "double_value": -1250000
+     }
+    },
+    {
+     "name": "field_assign_proto2",
+     "expr": "TestAllTypes{single_float_wrapper: 86.75}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "single_float_wrapper": 86.75
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto2_zero",
+     "expr": "TestAllTypes{single_float_wrapper: 0.0}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "single_float_wrapper": 0
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto2_subnorm",
+     "description": "Subnormal single floats range from ~1e-38 to ~1e-45.",
+     "expr": "TestAllTypes{single_float_wrapper: 1e-40}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "single_float_wrapper": 1e-40
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto2_round_to_zero",
+     "description": "Subnormal single floats range from ~1e-38 to ~1e-45.",
+     "expr": "TestAllTypes{single_float_wrapper: 1e-50}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "single_float_wrapper": 0
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto2_range",
+     "description": "Single float max is about 3.4e38",
+     "expr": "TestAllTypes{single_float_wrapper: 1.4e55}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "single_float_wrapper": "Infinity"
+      }
+     }
+    },
+    {
+     "name": "field_read_proto2",
+     "expr": "TestAllTypes{single_float_wrapper: -12.375}.single_float_wrapper",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "double_value": -12.375
+     }
+    },
+    {
+     "name": "field_read_proto2_zero",
+     "expr": "TestAllTypes{single_float_wrapper: 0.0}.single_float_wrapper",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "double_value": 0
+     }
+    },
+    {
+     "name": "field_read_proto2_unset",
+     "expr": "TestAllTypes{}.single_float_wrapper",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "null_value": null
+     }
+    },
+    {
+     "name": "field_assign_proto3",
+     "expr": "TestAllTypes{single_float_wrapper: -9.75}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "single_float_wrapper": -9.75
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto3_zero",
+     "expr": "TestAllTypes{single_float_wrapper: 0.0}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "single_float_wrapper": 0
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto3_subnorm",
+     "description": "Subnormal single floats range from ~1e-38 to ~1e-45.",
+     "expr": "TestAllTypes{single_float_wrapper: 1e-40}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "single_float_wrapper": 1e-40
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto3_round_to_zero",
+     "expr": "TestAllTypes{single_float_wrapper: -9.9e-100}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "single_float_wrapper": -0
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto3_range",
+     "description": "Single float min is about -3.4e38",
+     "expr": "TestAllTypes{single_float_wrapper: -9.9e100}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "single_float_wrapper": "-Infinity"
+      }
+     }
+    },
+    {
+     "name": "field_read_proto3",
+     "expr": "TestAllTypes{single_float_wrapper: 64.25}.single_float_wrapper",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "double_value": 64.25
+     }
+    },
+    {
+     "name": "field_read_proto3_zero",
+     "expr": "TestAllTypes{single_float_wrapper: 0.0}.single_float_wrapper",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "double_value": 0
+     }
+    },
+    {
+     "name": "field_read_proto3_unset",
+     "expr": "TestAllTypes{}.single_float_wrapper",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "null_value": null
+     }
+    }
+   ]
+  },
+  {
+   "name": "double",
+   "description": "Tests for double conversion.",
+   "test": [
+    {
+     "name": "literal",
+     "expr": "google.protobuf.DoubleValue{value: -1.5e3}",
+     "value": {
+      "double_value": -1500
+     }
+    },
+    {
+     "name": "literal_no_field_access",
+     "expr": "google.protobuf.DoubleValue{value: 3.1416}.value",
+     "disable_check": true,
+     "eval_error": {
+      "errors": [
+       {
+        "message": "no_matching_overload"
+       }
+      ]
+     }
+    },
+    {
+     "name": "literal_zero",
+     "expr": "google.protobuf.DoubleValue{}",
+     "value": {
+      "double_value": 0
+     }
+    },
+    {
+     "name": "var",
+     "expr": "x",
+     "type_env": [
+      {
+       "name": "x",
+       "ident": {
+        "type": {
+         "message_type": "google.protobuf.DoubleValue"
+        }
+       }
+      }
+     ],
+     "bindings": {
+      "x": {
+       "value": {
+        "object_value": {
+         "@type": "type.googleapis.com/google.protobuf.DoubleValue",
+         "value": -1250000
+        }
+       }
+      }
+     },
+     "value": {
+      "double_value": -1250000
+     }
+    },
+    {
+     "name": "field_assign_proto2",
+     "expr": "TestAllTypes{single_double_wrapper: 86.75}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "single_double_wrapper": 86.75
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto2_zero",
+     "expr": "TestAllTypes{single_double_wrapper: 0.0}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "single_double_wrapper": 0
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto2_range",
+     "expr": "TestAllTypes{single_double_wrapper: 1.4e55}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "single_double_wrapper": 1.4e+55
+      }
+     }
+    },
+    {
+     "name": "field_read_proto2",
+     "expr": "TestAllTypes{single_double_wrapper: -12.375}.single_double_wrapper",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "double_value": -12.375
+     }
+    },
+    {
+     "name": "field_read_proto2_zero",
+     "expr": "TestAllTypes{single_int32_wrapper: 0}.single_int32_wrapper",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "int64_value": "0"
+     }
+    },
+    {
+     "name": "field_read_proto2_unset",
+     "expr": "TestAllTypes{}.single_double_wrapper",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "null_value": null
+     }
+    },
+    {
+     "name": "field_assign_proto3",
+     "expr": "TestAllTypes{single_double_wrapper: -9.75}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "single_double_wrapper": -9.75
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto3_zero",
+     "expr": "TestAllTypes{single_double_wrapper: 0.0}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "single_double_wrapper": 0
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto3_range",
+     "expr": "TestAllTypes{single_double_wrapper: -9.9e100}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "single_double_wrapper": -9.9e+100
+      }
+     }
+    },
+    {
+     "name": "field_read_proto3",
+     "expr": "TestAllTypes{single_double_wrapper: 64.25}.single_double_wrapper",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "double_value": 64.25
+     }
+    },
+    {
+     "name": "field_read_proto3_zero",
+     "expr": "TestAllTypes{single_double_wrapper: 0.0}.single_double_wrapper",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "double_value": 0
+     }
+    },
+    {
+     "name": "field_read_proto3_unset",
+     "expr": "TestAllTypes{}.single_double_wrapper",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "null_value": null
+     }
+    }
+   ]
+  },
+  {
+   "name": "bool",
+   "description": "Tests for bool conversion.",
+   "test": [
+    {
+     "name": "literal",
+     "expr": "google.protobuf.BoolValue{value: true}",
+     "value": {
+      "bool_value": true
+     }
+    },
+    {
+     "name": "literal_no_field_access",
+     "expr": "google.protobuf.BoolValue{value: true}.value",
+     "disable_check": true,
+     "eval_error": {
+      "errors": [
+       {
+        "message": "no_matching_overload"
+       }
+      ]
+     }
+    },
+    {
+     "name": "literal_empty",
+     "expr": "google.protobuf.BoolValue{}",
+     "value": {
+      "bool_value": false
+     }
+    },
+    {
+     "name": "var",
+     "expr": "x",
+     "type_env": [
+      {
+       "name": "x",
+       "ident": {
+        "type": {
+         "message_type": "google.protobuf.BoolValue"
+        }
+       }
+      }
+     ],
+     "bindings": {
+      "x": {
+       "value": {
+        "object_value": {
+         "@type": "type.googleapis.com/google.protobuf.BoolValue",
+         "value": true
+        }
+       }
+      }
+     },
+     "value": {
+      "bool_value": true
+     }
+    },
+    {
+     "name": "field_assign_proto2",
+     "expr": "TestAllTypes{single_bool_wrapper: true}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "single_bool_wrapper": true
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto2_false",
+     "expr": "TestAllTypes{single_bool_wrapper: false}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "single_bool_wrapper": false
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto3",
+     "expr": "TestAllTypes{single_bool_wrapper: true}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "single_bool_wrapper": true
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto3_false",
+     "expr": "TestAllTypes{single_bool_wrapper: false}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "single_bool_wrapper": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "string",
+   "description": "Tests for string conversion.",
+   "test": [
+    {
+     "name": "literal",
+     "expr": "google.protobuf.StringValue{value: 'foo'}",
+     "value": {
+      "string_value": "foo"
+     }
+    },
+    {
+     "name": "literal_no_field_access",
+     "expr": "google.protobuf.StringValue{value: 'foo'}.value",
+     "disable_check": true,
+     "eval_error": {
+      "errors": [
+       {
+        "message": "no_matching_overload"
+       }
+      ]
+     }
+    },
+    {
+     "name": "literal_empty",
+     "expr": "google.protobuf.StringValue{}",
+     "value": {
+      "string_value": ""
+     }
+    },
+    {
+     "name": "literal_unicode",
+     "expr": "google.protobuf.StringValue{value: 'flambé'}",
+     "value": {
+      "string_value": "flambé"
+     }
+    },
+    {
+     "name": "var",
+     "expr": "x",
+     "type_env": [
+      {
+       "name": "x",
+       "ident": {
+        "type": {
+         "message_type": "google.protobuf.StringValue"
+        }
+       }
+      }
+     ],
+     "bindings": {
+      "x": {
+       "value": {
+        "object_value": {
+         "@type": "type.googleapis.com/google.protobuf.StringValue",
+         "value": "bar"
+        }
+       }
+      }
+     },
+     "value": {
+      "string_value": "bar"
+     }
+    },
+    {
+     "name": "field_assign_proto2",
+     "expr": "TestAllTypes{single_string_wrapper: 'baz'}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "single_string_wrapper": "baz"
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto2_empty",
+     "expr": "TestAllTypes{single_string_wrapper: ''}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "single_string_wrapper": ""
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto3",
+     "expr": "TestAllTypes{single_string_wrapper: 'bletch'}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "single_string_wrapper": "bletch"
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto3_empty",
+     "expr": "TestAllTypes{single_string_wrapper: ''}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "single_string_wrapper": ""
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "bytes",
+   "description": "Tests for bytes conversion.",
+   "test": [
+    {
+     "name": "literal",
+     "expr": "google.protobuf.BytesValue{value: b'foo\\123'}",
+     "value": {
+      "bytes_value": "Zm9vUw=="
+     }
+    },
+    {
+     "name": "literal_no_field_access",
+     "expr": "google.protobuf.BytesValue{value: b'foo'}.value",
+     "disable_check": true,
+     "eval_error": {
+      "errors": [
+       {
+        "message": "no_matching_overload"
+       }
+      ]
+     }
+    },
+    {
+     "name": "literal_empty",
+     "expr": "google.protobuf.BytesValue{}",
+     "value": {
+      "bytes_value": ""
+     }
+    },
+    {
+     "name": "literal_unicode",
+     "expr": "google.protobuf.BytesValue{value: b'flambé'}",
+     "value": {
+      "bytes_value": "ZmxhbWLDqQ=="
+     }
+    },
+    {
+     "name": "var",
+     "expr": "x",
+     "type_env": [
+      {
+       "name": "x",
+       "ident": {
+        "type": {
+         "message_type": "google.protobuf.BytesValue"
+        }
+       }
+      }
+     ],
+     "bindings": {
+      "x": {
+       "value": {
+        "object_value": {
+         "@type": "type.googleapis.com/google.protobuf.BytesValue",
+         "value": "YmFy"
+        }
+       }
+      }
+     },
+     "value": {
+      "bytes_value": "YmFy"
+     }
+    },
+    {
+     "name": "field_assign_proto2",
+     "expr": "TestAllTypes{single_bytes_wrapper: b'baz'}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "single_bytes_wrapper": "YmF6"
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto2_empty",
+     "expr": "TestAllTypes{single_bytes_wrapper: b''}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "single_bytes_wrapper": ""
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto3",
+     "expr": "TestAllTypes{single_bytes_wrapper: b'bletch'}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "single_bytes_wrapper": "YmxldGNo"
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto3_empty",
+     "expr": "TestAllTypes{single_bytes_wrapper: b''}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "single_bytes_wrapper": ""
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "list",
+   "description": "Tests for list conversion.",
+   "test": [
+    {
+     "name": "literal",
+     "expr": "google.protobuf.ListValue{values: [3.0, 'foo', null]}",
+     "value": {
+      "list_value": {
+       "values": [
+        {
+         "double_value": 3
+        },
+        {
+         "string_value": "foo"
+        },
+        {
+         "null_value": null
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "literal_no_field_access",
+     "expr": "google.protobuf.ListValue{values: [3.0, 'foo', null]}.values",
+     "disable_check": true,
+     "eval_error": {
+      "errors": [
+       {
+        "message": "no_matching_overload"
+       }
+      ]
+     }
+    },
+    {
+     "name": "literal_empty",
+     "expr": "google.protobuf.ListValue{values: []}",
+     "value": {
+      "list_value": {}
+     }
+    },
+    {
+     "name": "var",
+     "expr": "x",
+     "type_env": [
+      {
+       "name": "x",
+       "ident": {
+        "type": {
+         "message_type": "google.protobuf.ListValue"
+        }
+       }
+      }
+     ],
+     "bindings": {
+      "x": {
+       "value": {
+        "object_value": {
+         "@type": "type.googleapis.com/google.protobuf.ListValue",
+         "value": [
+          "bar",
+          [
+           "a",
+           "b"
+          ]
+         ]
+        }
+       }
+      }
+     },
+     "value": {
+      "list_value": {
+       "values": [
+        {
+         "string_value": "bar"
+        },
+        {
+         "list_value": {
+          "values": [
+           {
+            "string_value": "a"
+           },
+           {
+            "string_value": "b"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto2",
+     "expr": "TestAllTypes{list_value: [1.0, 'one']}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "list_value": [
+        1,
+        "one"
+       ]
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto2_empty",
+     "expr": "TestAllTypes{list_value: []}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "list_value": []
+      }
+     }
+    },
+    {
+     "name": "field_read_proto2",
+     "expr": "TestAllTypes{list_value: [1.0, 'one']}.list_value",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "list_value": {
+       "values": [
+        {
+         "double_value": 1
+        },
+        {
+         "string_value": "one"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "field_read_proto2_empty",
+     "expr": "TestAllTypes{list_value: []}.list_value",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "list_value": {}
+     }
+    },
+    {
+     "name": "field_read_proto2_unset",
+     "description": "Not a wrapper type, so doesn't convert to null.",
+     "expr": "TestAllTypes{}.list_value",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "list_value": {}
+     }
+    },
+    {
+     "name": "field_assign_proto3",
+     "expr": "TestAllTypes{list_value: [1.0, 'one']}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "list_value": [
+        1,
+        "one"
+       ]
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto3_empty",
+     "expr": "TestAllTypes{list_value: []}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "list_value": []
+      }
+     }
+    },
+    {
+     "name": "field_read_proto3",
+     "expr": "TestAllTypes{list_value: [1.0, 'one']}.list_value",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "list_value": {
+       "values": [
+        {
+         "double_value": 1
+        },
+        {
+         "string_value": "one"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "field_read_proto3_empty",
+     "expr": "TestAllTypes{list_value: []}.list_value",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "list_value": {}
+     }
+    },
+    {
+     "name": "field_read_proto3_unset",
+     "description": "Not a wrapper type, so doesn't convert to null.",
+     "expr": "TestAllTypes{}.list_value",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "list_value": {}
+     }
+    }
+   ]
+  },
+  {
+   "name": "struct",
+   "description": "Tests for struct conversion.",
+   "test": [
+    {
+     "name": "literal",
+     "expr": "google.protobuf.Struct{fields: {'uno': 1.0, 'dos': 2.0}}",
+     "value": {
+      "map_value": {
+       "entries": [
+        {
+         "key": {
+          "string_value": "uno"
+         },
+         "value": {
+          "double_value": 1
+         }
+        },
+        {
+         "key": {
+          "string_value": "dos"
+         },
+         "value": {
+          "double_value": 2
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "literal_no_field_access",
+     "expr": "google.protobuf.Struct{fields: {'uno': 1.0, 'dos': 2.0}}.fields",
+     "disable_check": true,
+     "eval_error": {
+      "errors": [
+       {
+        "message": "no_matching_overload"
+       }
+      ]
+     }
+    },
+    {
+     "name": "literal_empty",
+     "expr": "google.protobuf.Struct{fields: {}}",
+     "value": {
+      "map_value": {}
+     }
+    },
+    {
+     "name": "var",
+     "expr": "x",
+     "type_env": [
+      {
+       "name": "x",
+       "ident": {
+        "type": {
+         "message_type": "google.protobuf.Struct"
+        }
+       }
+      }
+     ],
+     "bindings": {
+      "x": {
+       "value": {
+        "object_value": {
+         "@type": "type.googleapis.com/google.protobuf.Struct",
+         "value": {
+          "first": "Abraham",
+          "last": "Lincoln"
+         }
+        }
+       }
+      }
+     },
+     "value": {
+      "map_value": {
+       "entries": [
+        {
+         "key": {
+          "string_value": "first"
+         },
+         "value": {
+          "string_value": "Abraham"
+         }
+        },
+        {
+         "key": {
+          "string_value": "last"
+         },
+         "value": {
+          "string_value": "Lincoln"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto2",
+     "expr": "TestAllTypes{single_struct: {'un': 1.0, 'deux': 2.0}}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "single_struct": {
+        "deux": 2,
+        "un": 1
+       }
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto2_empty",
+     "expr": "TestAllTypes{single_struct: {}}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "single_struct": {}
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto2_bad",
+     "expr": "TestAllTypes{single_struct: {1: 'uno'}}",
+     "disable_check": true,
+     "container": "cel.expr.conformance.proto2",
+     "eval_error": {
+      "errors": [
+       {
+        "message": "bad key type"
+       }
+      ]
+     }
+    },
+    {
+     "name": "field_read_proto2",
+     "expr": "TestAllTypes{single_struct: {'one': 1.0}}.single_struct",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "map_value": {
+       "entries": [
+        {
+         "key": {
+          "string_value": "one"
+         },
+         "value": {
+          "double_value": 1
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "field_read_proto2_empty",
+     "expr": "TestAllTypes{single_struct: {}}.single_struct",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "map_value": {}
+     }
+    },
+    {
+     "name": "field_read_proto2_unset",
+     "description": "Not a wrapper type, so doesn't convert to null.",
+     "expr": "TestAllTypes{}.single_struct",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "map_value": {}
+     }
+    },
+    {
+     "name": "field_assign_proto3",
+     "expr": "TestAllTypes{single_struct: {'un': 1.0, 'deux': 2.0}}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "single_struct": {
+        "deux": 2,
+        "un": 1
+       }
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto3_empty",
+     "expr": "TestAllTypes{single_struct: {}}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "single_struct": {}
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto3_bad",
+     "expr": "TestAllTypes{single_struct: {1: 'uno'}}",
+     "disable_check": true,
+     "container": "cel.expr.conformance.proto3",
+     "eval_error": {
+      "errors": [
+       {
+        "message": "bad key type"
+       }
+      ]
+     }
+    },
+    {
+     "name": "field_read_proto3",
+     "expr": "TestAllTypes{single_struct: {'one': 1.0}}.single_struct",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "map_value": {
+       "entries": [
+        {
+         "key": {
+          "string_value": "one"
+         },
+         "value": {
+          "double_value": 1
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "field_read_proto3_empty",
+     "expr": "TestAllTypes{single_struct: {}}.single_struct",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "map_value": {}
+     }
+    },
+    {
+     "name": "field_read_proto3_unset",
+     "description": "Not a wrapper type, so doesn't convert to null.",
+     "expr": "TestAllTypes{}.single_struct",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "map_value": {}
+     }
+    }
+   ]
+  },
+  {
+   "name": "value_null",
+   "description": "Tests for null conversions.",
+   "test": [
+    {
+     "name": "literal",
+     "expr": "Value{null_value: NullValue.NULL_VALUE}",
+     "container": "google.protobuf",
+     "value": {
+      "null_value": null
+     }
+    },
+    {
+     "name": "literal_no_field_access",
+     "expr": "Value{null_value: NullValue.NULL_VALUE}.null_value",
+     "disable_check": true,
+     "container": "google.protobuf",
+     "eval_error": {
+      "errors": [
+       {
+        "message": "no_matching_overload"
+       }
+      ]
+     }
+    },
+    {
+     "name": "literal_unset",
+     "expr": "google.protobuf.Value{}",
+     "value": {
+      "null_value": null
+     }
+    },
+    {
+     "name": "var",
+     "expr": "x",
+     "type_env": [
+      {
+       "name": "x",
+       "ident": {
+        "type": {
+         "message_type": "google.protobuf.Value"
+        }
+       }
+      }
+     ],
+     "bindings": {
+      "x": {
+       "value": {
+        "object_value": {
+         "@type": "type.googleapis.com/google.protobuf.Value",
+         "value": null
+        }
+       }
+      }
+     },
+     "value": {
+      "null_value": null
+     }
+    },
+    {
+     "name": "field_assign_proto2",
+     "expr": "TestAllTypes{single_value: null}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "single_value": null
+      }
+     }
+    },
+    {
+     "name": "field_read_proto2",
+     "expr": "TestAllTypes{single_value: null}.single_value",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "null_value": null
+     }
+    },
+    {
+     "name": "field_read_proto2_unset",
+     "expr": "TestAllTypes{}.single_value",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "null_value": null
+     }
+    },
+    {
+     "name": "field_assign_proto3",
+     "expr": "TestAllTypes{single_value: null}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "single_value": null
+      }
+     }
+    },
+    {
+     "name": "field_read_proto3",
+     "expr": "TestAllTypes{single_value: null}.single_value",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "null_value": null
+     }
+    },
+    {
+     "name": "field_read_proto3_unset",
+     "expr": "TestAllTypes{}.single_value",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "null_value": null
+     }
+    }
+   ]
+  },
+  {
+   "name": "value_number",
+   "description": "Tests for number conversions in Value.",
+   "test": [
+    {
+     "name": "literal",
+     "expr": "google.protobuf.Value{number_value: 12.5}",
+     "value": {
+      "double_value": 12.5
+     }
+    },
+    {
+     "name": "literal_no_field_access",
+     "expr": "google.protobuf.Value{number_value: 12.5}.number_value",
+     "disable_check": true,
+     "eval_error": {
+      "errors": [
+       {
+        "message": "no_matching_overload"
+       }
+      ]
+     }
+    },
+    {
+     "name": "literal_zero",
+     "expr": "google.protobuf.Value{number_value: 0.0}",
+     "value": {
+      "double_value": 0
+     }
+    },
+    {
+     "name": "var",
+     "expr": "x",
+     "type_env": [
+      {
+       "name": "x",
+       "ident": {
+        "type": {
+         "message_type": "google.protobuf.Value"
+        }
+       }
+      }
+     ],
+     "bindings": {
+      "x": {
+       "value": {
+        "object_value": {
+         "@type": "type.googleapis.com/google.protobuf.Value",
+         "value": -26.375
+        }
+       }
+      }
+     },
+     "value": {
+      "double_value": -26.375
+     }
+    },
+    {
+     "name": "field_assign_proto2",
+     "expr": "TestAllTypes{single_value: 7e23}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "single_value": 7e+23
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto2_zero",
+     "expr": "TestAllTypes{single_value: 0.0}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "single_value": 0
+      }
+     }
+    },
+    {
+     "name": "field_read_proto2",
+     "expr": "TestAllTypes{single_value: 7e23}.single_value",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "double_value": 7e+23
+     }
+    },
+    {
+     "name": "field_read_proto2_zero",
+     "expr": "TestAllTypes{single_value: 0.0}.single_value",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "double_value": 0
+     }
+    },
+    {
+     "name": "field_assign_proto3",
+     "expr": "TestAllTypes{single_value: 7e23}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "single_value": 7e+23
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto3_zero",
+     "expr": "TestAllTypes{single_value: 0.0}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "single_value": 0
+      }
+     }
+    },
+    {
+     "name": "field_read_proto3",
+     "expr": "TestAllTypes{single_value: 7e23}.single_value",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "double_value": 7e+23
+     }
+    },
+    {
+     "name": "field_read_proto3_zero",
+     "expr": "TestAllTypes{single_value: 0.0}.single_value",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "double_value": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "value_string",
+   "description": "Tests for string conversions in Value.",
+   "test": [
+    {
+     "name": "literal",
+     "expr": "google.protobuf.Value{string_value: 'foo'}",
+     "value": {
+      "string_value": "foo"
+     }
+    },
+    {
+     "name": "literal_no_field_access",
+     "expr": "google.protobuf.Value{string_value: 'foo'}.string_value",
+     "disable_check": true,
+     "eval_error": {
+      "errors": [
+       {
+        "message": "no_matching_overload"
+       }
+      ]
+     }
+    },
+    {
+     "name": "literal_empty",
+     "expr": "google.protobuf.Value{string_value: ''}",
+     "value": {
+      "string_value": ""
+     }
+    },
+    {
+     "name": "var",
+     "expr": "x",
+     "type_env": [
+      {
+       "name": "x",
+       "ident": {
+        "type": {
+         "message_type": "google.protobuf.Value"
+        }
+       }
+      }
+     ],
+     "bindings": {
+      "x": {
+       "value": {
+        "object_value": {
+         "@type": "type.googleapis.com/google.protobuf.Value",
+         "value": "bar"
+        }
+       }
+      }
+     },
+     "value": {
+      "string_value": "bar"
+     }
+    },
+    {
+     "name": "field_assign_proto2",
+     "expr": "TestAllTypes{single_value: 'baz'}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "single_value": "baz"
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto2_empty",
+     "expr": "TestAllTypes{single_value: ''}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "single_value": ""
+      }
+     }
+    },
+    {
+     "name": "field_read_proto2",
+     "expr": "TestAllTypes{single_value: 'bletch'}.single_value",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "string_value": "bletch"
+     }
+    },
+    {
+     "name": "field_read_proto2_zero",
+     "expr": "TestAllTypes{single_value: ''}.single_value",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "string_value": ""
+     }
+    },
+    {
+     "name": "field_assign_proto3",
+     "expr": "TestAllTypes{single_value: 'baz'}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "single_value": "baz"
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto3_empty",
+     "expr": "TestAllTypes{single_value: ''}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "single_value": ""
+      }
+     }
+    },
+    {
+     "name": "field_read_proto3",
+     "expr": "TestAllTypes{single_value: 'bletch'}.single_value",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "string_value": "bletch"
+     }
+    },
+    {
+     "name": "field_read_proto3_zero",
+     "expr": "TestAllTypes{single_value: ''}.single_value",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "string_value": ""
+     }
+    }
+   ]
+  },
+  {
+   "name": "value_bool",
+   "description": "Tests for boolean conversions in Value.",
+   "test": [
+    {
+     "name": "literal",
+     "expr": "google.protobuf.Value{bool_value: true}",
+     "value": {
+      "bool_value": true
+     }
+    },
+    {
+     "name": "literal_no_field_access",
+     "expr": "google.protobuf.Value{bool_value: true}.bool_value",
+     "disable_check": true,
+     "eval_error": {
+      "errors": [
+       {
+        "message": "no_matching_overload"
+       }
+      ]
+     }
+    },
+    {
+     "name": "literal_false",
+     "expr": "google.protobuf.Value{bool_value: false}",
+     "value": {
+      "bool_value": false
+     }
+    },
+    {
+     "name": "var",
+     "expr": "x",
+     "type_env": [
+      {
+       "name": "x",
+       "ident": {
+        "type": {
+         "message_type": "google.protobuf.Value"
+        }
+       }
+      }
+     ],
+     "bindings": {
+      "x": {
+       "value": {
+        "object_value": {
+         "@type": "type.googleapis.com/google.protobuf.Value",
+         "value": true
+        }
+       }
+      }
+     },
+     "value": {
+      "bool_value": true
+     }
+    },
+    {
+     "name": "field_assign_proto2",
+     "expr": "TestAllTypes{single_value: true}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "single_value": true
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto2_false",
+     "expr": "TestAllTypes{single_value: false}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "single_value": false
+      }
+     }
+    },
+    {
+     "name": "field_read_proto2",
+     "expr": "TestAllTypes{single_value: true}.single_value",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "bool_value": true
+     }
+    },
+    {
+     "name": "field_read_proto2_false",
+     "expr": "TestAllTypes{single_value: false}.single_value",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "bool_value": false
+     }
+    },
+    {
+     "name": "field_assign_proto3",
+     "expr": "TestAllTypes{single_value: true}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "single_value": true
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto3_false",
+     "expr": "TestAllTypes{single_value: false}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "single_value": false
+      }
+     }
+    },
+    {
+     "name": "field_read_proto3",
+     "expr": "TestAllTypes{single_value: true}.single_value",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "bool_value": true
+     }
+    },
+    {
+     "name": "field_read_proto3_false",
+     "expr": "TestAllTypes{single_value: false}.single_value",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "bool_value": false
+     }
+    }
+   ]
+  },
+  {
+   "name": "value_struct",
+   "description": "Tests for struct conversions in Value.",
+   "test": [
+    {
+     "name": "literal",
+     "expr": "google.protobuf.Value{struct_value: {'a': 1.0, 'b': 'two'}}",
+     "value": {
+      "map_value": {
+       "entries": [
+        {
+         "key": {
+          "string_value": "a"
+         },
+         "value": {
+          "double_value": 1
+         }
+        },
+        {
+         "key": {
+          "string_value": "b"
+         },
+         "value": {
+          "string_value": "two"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "literal_no_field_access",
+     "expr": "google.protobuf.Value{struct_value: {'a': 1.0, 'b': 'two'}}.struct_value",
+     "disable_check": true,
+     "eval_error": {
+      "errors": [
+       {
+        "message": "no_matching_overload"
+       }
+      ]
+     }
+    },
+    {
+     "name": "literal_empty",
+     "expr": "google.protobuf.Value{struct_value: {}}",
+     "value": {
+      "map_value": {}
+     }
+    },
+    {
+     "name": "var",
+     "expr": "x",
+     "type_env": [
+      {
+       "name": "x",
+       "ident": {
+        "type": {
+         "message_type": "google.protobuf.Value"
+        }
+       }
+      }
+     ],
+     "bindings": {
+      "x": {
+       "value": {
+        "object_value": {
+         "@type": "type.googleapis.com/google.protobuf.Value",
+         "value": {
+          "x": null,
+          "y": false
+         }
+        }
+       }
+      }
+     },
+     "value": {
+      "map_value": {
+       "entries": [
+        {
+         "key": {
+          "string_value": "x"
+         },
+         "value": {
+          "null_value": null
+         }
+        },
+        {
+         "key": {
+          "string_value": "y"
+         },
+         "value": {
+          "bool_value": false
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto2",
+     "expr": "TestAllTypes{single_value: {'un': 1.0, 'deux': 2.0}}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "single_value": {
+        "deux": 2,
+        "un": 1
+       }
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto2_empty",
+     "expr": "TestAllTypes{single_value: {}}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "single_value": {}
+      }
+     }
+    },
+    {
+     "name": "field_read_proto2",
+     "expr": "TestAllTypes{single_value: {'i': true}}.single_value",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "map_value": {
+       "entries": [
+        {
+         "key": {
+          "string_value": "i"
+         },
+         "value": {
+          "bool_value": true
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "field_read_proto2_empty",
+     "expr": "TestAllTypes{single_value: {}}.single_value",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "map_value": {}
+     }
+    },
+    {
+     "name": "field_assign_proto3",
+     "expr": "TestAllTypes{single_value: {'un': 1.0, 'deux': 2.0}}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "single_value": {
+        "deux": 2,
+        "un": 1
+       }
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto3_empty",
+     "expr": "TestAllTypes{single_value: {}}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "single_value": {}
+      }
+     }
+    },
+    {
+     "name": "field_read_proto3",
+     "expr": "TestAllTypes{single_value: {'i': true}}.single_value",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "map_value": {
+       "entries": [
+        {
+         "key": {
+          "string_value": "i"
+         },
+         "value": {
+          "bool_value": true
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "field_read_proto3_empty",
+     "expr": "TestAllTypes{single_value: {}}.single_value",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "map_value": {}
+     }
+    }
+   ]
+  },
+  {
+   "name": "value_list",
+   "description": "Tests for list conversions in Value.",
+   "test": [
+    {
+     "name": "literal",
+     "expr": "google.protobuf.Value{list_value: ['a', 3.0]}",
+     "value": {
+      "list_value": {
+       "values": [
+        {
+         "string_value": "a"
+        },
+        {
+         "double_value": 3
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "literal_no_field_access",
+     "expr": "google.protobuf.Value{list_value: []}.list_value",
+     "disable_check": true,
+     "eval_error": {
+      "errors": [
+       {
+        "message": "no_matching_overload"
+       }
+      ]
+     }
+    },
+    {
+     "name": "literal_empty",
+     "expr": "google.protobuf.Value{list_value: []}",
+     "value": {
+      "list_value": {}
+     }
+    },
+    {
+     "name": "var",
+     "expr": "x",
+     "type_env": [
+      {
+       "name": "x",
+       "ident": {
+        "type": {
+         "message_type": "google.protobuf.Value"
+        }
+       }
+      }
+     ],
+     "bindings": {
+      "x": {
+       "value": {
+        "object_value": {
+         "@type": "type.googleapis.com/google.protobuf.Value",
+         "value": [
+          1,
+          true,
+          "hi"
+         ]
+        }
+       }
+      }
+     },
+     "value": {
+      "list_value": {
+       "values": [
+        {
+         "double_value": 1
+        },
+        {
+         "bool_value": true
+        },
+        {
+         "string_value": "hi"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto2",
+     "expr": "TestAllTypes{single_value: ['un', 1.0]}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "single_value": [
+        "un",
+        1
+       ]
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto2_empty",
+     "expr": "TestAllTypes{single_value: []}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "single_value": []
+      }
+     }
+    },
+    {
+     "name": "field_read_proto2",
+     "expr": "TestAllTypes{single_value: ['i', true]}.single_value",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "list_value": {
+       "values": [
+        {
+         "string_value": "i"
+        },
+        {
+         "bool_value": true
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "field_read_proto2_empty",
+     "expr": "TestAllTypes{single_value: []}.single_value",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "list_value": {}
+     }
+    },
+    {
+     "name": "field_assign_proto3",
+     "expr": "TestAllTypes{single_value: ['un', 1.0]}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "single_value": [
+        "un",
+        1
+       ]
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto3_empty",
+     "expr": "TestAllTypes{single_value: []}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "single_value": []
+      }
+     }
+    },
+    {
+     "name": "field_read_proto3",
+     "expr": "TestAllTypes{single_value: ['i', true]}.single_value",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "list_value": {
+       "values": [
+        {
+         "string_value": "i"
+        },
+        {
+         "bool_value": true
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "field_read_proto3_empty",
+     "expr": "TestAllTypes{single_value: []}.single_value",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "list_value": {}
+     }
+    }
+   ]
+  },
+  {
+   "name": "any",
+   "description": "Tests for Any conversion.",
+   "test": [
+    {
+     "name": "literal",
+     "expr": "google.protobuf.Any{type_url: 'type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes', value: b'\\x08\\x96\\x01'}",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "single_int32": 150
+      }
+     }
+    },
+    {
+     "name": "literal_no_field_access",
+     "expr": "google.protobuf.Any{type_url: 'type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes', value: b'\\x08\\x96\\x01'}.type_url",
+     "disable_check": true,
+     "eval_error": {
+      "errors": [
+       {
+        "message": "no_matching_overload"
+       }
+      ]
+     }
+    },
+    {
+     "name": "literal_empty",
+     "expr": "google.protobuf.Any{}",
+     "eval_error": {
+      "errors": [
+       {
+        "message": "conversion"
+       }
+      ]
+     }
+    },
+    {
+     "name": "var",
+     "expr": "x",
+     "type_env": [
+      {
+       "name": "x",
+       "ident": {
+        "type": {
+         "message_type": "google.protobuf.Any"
+        }
+       }
+      }
+     ],
+     "bindings": {
+      "x": {
+       "value": {
+        "object_value": {
+         "@type": "type.googleapis.com/google.protobuf.Any",
+         "value": {
+          "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+          "single_int32": 150
+         }
+        }
+       }
+      }
+     },
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "single_int32": 150
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto2",
+     "expr": "TestAllTypes{single_any: TestAllTypes{single_int32: 150}}",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "single_any": {
+        "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+        "single_int32": 150
+       }
+      }
+     }
+    },
+    {
+     "name": "field_read_proto2",
+     "expr": "TestAllTypes{single_any: TestAllTypes{single_int32: 150}}.single_any",
+     "container": "cel.expr.conformance.proto2",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+       "single_int32": 150
+      }
+     }
+    },
+    {
+     "name": "field_assign_proto3",
+     "expr": "TestAllTypes{single_any: TestAllTypes{single_int32: 150}}",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "single_any": {
+        "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+        "single_int32": 150
+       }
+      }
+     }
+    },
+    {
+     "name": "field_read_proto3",
+     "expr": "TestAllTypes{single_any: TestAllTypes{single_int32: 150}}.single_any",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "object_value": {
+       "@type": "type.googleapis.com/cel.expr.conformance.proto3.TestAllTypes",
+       "single_int32": 150
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "complex",
+   "description": "Tests combining various dynamic conversions.",
+   "test": [
+    {
+     "name": "any_list_map",
+     "expr": "TestAllTypes{single_any: [{'almost': 'done'}]}.single_any",
+     "container": "cel.expr.conformance.proto3",
+     "value": {
+      "list_value": {
+       "values": [
+        {
+         "map_value": {
+          "entries": [
+           {
+            "key": {
+             "string_value": "almost"
+            },
+            "value": {
+             "string_value": "done"
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ]
+}
