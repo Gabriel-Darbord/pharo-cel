@@ -58,7 +58,6 @@ CELOptional >> asPharoValueIn: aRun [
 { #category : 'values' }
 CELOptional >> celEquals: anObject in: aRun [
 
-	aRun spend: 1.
 	anObject celType == self celType ifFalse: [ ^ false ].
 	^ isPresent
 		  ifTrue: [ anObject ifPresent: [ :other | value celEquals: other in: aRun ] ifNone: [ false ] ]

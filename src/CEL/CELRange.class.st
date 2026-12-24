@@ -36,6 +36,13 @@ CELRange class >> from: aNumber to: anotherNumber [
 	^ self basicNew setSmallest: aNumber largest: anotherNumber
 ]
 
+{ #category : 'accessing' }
+CELRange class >> maximum [
+	"Above this number I say that there is no limit, so that a rule cannot make the estimate itself expensive with ever larger numbers."
+
+	^ 1 << 60
+]
+
 { #category : 'arithmetic' }
 CELRange >> * aRangeOrNumber [
 
@@ -123,6 +130,13 @@ CELRange >> or: aRange [
 	^ self class from: (smallest min: aRange smallest) to: (largest max: aRange largest)
 ]
 
+{ #category : 'arithmetic' }
+CELRange >> orNothing [
+	"Answer the range from zero to my largest number."
+
+	^ self class from: 0 to: largest
+]
+
 { #category : 'printing' }
 CELRange >> printOn: aStream [
 
@@ -144,8 +158,10 @@ CELRange >> product: aNumber with: anotherNumber [
 { #category : 'initialization' }
 CELRange >> setSmallest: aNumber largest: anotherNumber [
 
-	smallest := aNumber.
-	largest := anotherNumber
+	smallest := aNumber min: self class maximum.
+	largest := anotherNumber > self class maximum
+		           ifTrue: [ Float infinity ]
+		           ifFalse: [ anotherNumber ]
 ]
 
 { #category : 'accessing' }

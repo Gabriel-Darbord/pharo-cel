@@ -22,20 +22,20 @@ CELSetsLibrary class >> isExtra [
 { #category : 'functions' }
 CELSetsLibrary >> set: aCollection contains: anotherCollection in: aRun [
 
-	<cel: 'sets.contains(list<~T>, list<~T>) -> bool' cost: #pairsCost:>
+	<cel: 'sets.contains(list<~T>, list<~T>) -> bool' cost: #pairsCost: size: nil spends: #pairsOfElementsCost:>
 	^ self list: aCollection includesAll: anotherCollection in: aRun
 ]
 
 { #category : 'functions' }
 CELSetsLibrary >> set: aCollection intersects: anotherCollection in: aRun [
 
-	<cel: 'sets.intersects(list<~T>, list<~T>) -> bool' cost: #pairsCost:>
+	<cel: 'sets.intersects(list<~T>, list<~T>) -> bool' cost: #pairsCost: size: nil spends: #pairsOfElementsCost:>
 	^ self list: aCollection includesAny: anotherCollection in: aRun
 ]
 
 { #category : 'functions' }
 CELSetsLibrary >> set: aCollection isEquivalentTo: anotherCollection in: aRun [
 
-	<cel: 'sets.equivalent(list<~T>, list<~T>) -> bool' cost: #twicePairsCost:>
+	<cel: 'sets.equivalent(list<~T>, list<~T>) -> bool' cost: #twicePairsCost: size: nil spends: #twicePairsOfElementsCost:>
 	^ self list: aCollection hasSameElementsAs: anotherCollection in: aRun
 ]

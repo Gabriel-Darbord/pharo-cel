@@ -67,6 +67,29 @@ CELConformanceCase >> environment [
 	^ environment
 ]
 
+{ #category : 'running' }
+CELConformanceCase >> estimateProblem [
+	"Answer nil, or a text if I run and cost more than was estimated. The sizes of my values are promised to the environment."
+
+	| environment bindings meter rule run value |
+	environment := self environment.
+	bindings := self bindings collect: [ :each | each asPharoValueIn: (environment runWith: Dictionary new) ].
+	meter := CELSizeMeter new.
+	meter measure: bindings.
+	meter sizes keysAndValuesDo: [ :each :size | environment sizeOf: each atMost: size ].
+	rule := [ self compiledIn: environment ]
+		        on: CELCompilationError
+		        do: [ ^ nil ].
+	run := environment runWith: bindings.
+	value := [ (rule celValueIn: run) asPharoValueIn: run ]
+		         on: CELInterruption
+		         do: [ ^ nil ].
+	^ (value isCELValue and: [ run spent > rule estimatedCost largest ]) ifTrue: [
+		  'costs {1}, and the estimate was {2}' format: {
+				  run spent.
+				  rule estimatedCost } ]
+]
+
 { #category : 'private' }
 CELConformanceCase >> expectedValue [
 	"A test that says nothing wants true."

@@ -28,10 +28,13 @@ CELStep >> isConstant [
 CELStep >> mapWithKeys: keys values: values in: aRun [
 	"The specification allows booleans, whole numbers and texts as keys, each of them once."
 
+	| reading |
+	reading := 0.
 	keys do: [ :key |
 			(key celKey isNil or: [ key celType == CELType double ]) ifTrue: [
-				^ self failure: #unsupportedKey message: ('A map has no keys of the type "{1}"' format: { key celType runtimeName }) ] ].
-	aRun spend: keys size.
+				^ self failure: #unsupportedKey message: ('A map has no keys of the type "{1}"' format: { key celType runtimeName }) ].
+			reading := reading + key celReadingCost ].
+	aRun spend: keys size + (reading * (keys size highBit + 1)).
 	^ CELEntriesMap keys: keys values: values ifRepeated: [ self failure: #repeatedKey message: 'A key is in the map twice' ]
 ]
 

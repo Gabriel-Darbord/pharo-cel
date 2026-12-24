@@ -124,11 +124,14 @@ CELRun >> standInFor: anObject [
 
 { #category : 'variables' }
 CELRun >> valueOf: aVariable [
+	"The program gives the value once, so the rule does not pay for the numbers that are converted in it."
 
-	| value |
+	| value paid |
 	value := bindings
 		         at: aVariable name
 		         ifAbsent: [
 		         ^ CELFailure kind: #unboundVariable message: ('The variable "{1}" has no value' format: { aVariable name }) ].
-	^ aVariable type valueOf: value named: aVariable name in: self
+	paid := spent.
+	spent := Float negativeInfinity.
+	^ [ aVariable type valueOf: value named: aVariable name in: self ] ensure: [ spent := paid ]
 ]

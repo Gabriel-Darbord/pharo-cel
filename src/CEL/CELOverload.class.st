@@ -17,7 +17,8 @@ Class {
 		'costRule',
 		'sizeRule',
 		'isDeclared',
-		'isLazy'
+		'isLazy',
+		'spendingRule'
 	],
 	#category : 'CEL-Types',
 	#package : 'CEL',
@@ -72,6 +73,27 @@ CELOverload >> costRule [
 CELOverload >> costRule: anObject [
 
 	costRule := anObject
+]
+
+{ #category : 'estimating' }
+CELOverload >> estimatedCostFor: shapes [
+	"Answer a CELRange for what a call costs."
+
+	| cost |
+	cost := costRule
+		        ifNil: [ CELRange exactly: 1 ]
+		        ifNotNil: [ (costRule value: (shapes collect: [ :shape | shape size ])) asCELRange ceiling ].
+	^ cost + (CELRange from: 0 to: (self estimatedSpendingFor: shapes) largest)
+]
+
+{ #category : 'estimating' }
+CELOverload >> estimatedSpendingFor: shapes [
+
+	| spending |
+	spending := implementation estimatedSpendingFor: shapes.
+	^ spendingRule
+		  ifNil: [ spending ]
+		  ifNotNil: [ spending + (spendingRule value: shapes) ]
 ]
 
 { #category : 'accessing' }
@@ -164,9 +186,26 @@ CELOverload >> setName: aString parameters: types result: aType [
 	functionName := aString.
 	parameterTypes := types.
 	resultType := aType.
+	implementation := CELMissingImplementation new.
 	isMember := false.
 	isDeclared := true.
 	isLazy := false
+]
+
+{ #category : 'estimating' }
+CELOverload >> shapeOfResultFor: shapes [
+
+	| sizes |
+	sizes := sizeRule ifNotNil: [ sizeRule value: shapes ].
+	sizes ifNotNil: [ sizes isCollection ifFalse: [ sizes := { sizes } ] ].
+	^ implementation shapeOfResult: resultType sizes: (sizes ifNil: [ #(  ) ]) parameters: parameterTypes shapes: shapes
+]
+
+{ #category : 'accessing' }
+CELOverload >> size: aBlock [
+	"The block gets the sizes of the arguments, as the block for the cost does. It answers a CELRange or a number: the size of my result."
+
+	sizeRule := aBlock ifNotNil: [ [ :shapes | (aBlock value: (shapes collect: [ :shape | shape size ])) asCELRange ] ]
 ]
 
 { #category : 'accessing' }
@@ -179,6 +218,13 @@ CELOverload >> sizeRule [
 CELOverload >> sizeRule: anObject [
 
 	sizeRule := anObject
+]
+
+{ #category : 'accessing' }
+CELOverload >> spendingRule: aBlock [
+	"The block gets the shapes of the arguments. It answers the most that my implementation spends itself, beside my cost."
+
+	spendingRule := aBlock
 ]
 
 { #category : 'evaluating' }

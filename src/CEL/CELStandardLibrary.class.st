@@ -80,6 +80,13 @@ CELStandardLibrary >> compareBytes: aByteArray with: anotherByteArray [
 	^ aByteArray size - anotherByteArray size
 ]
 
+{ #category : 'spending rules' }
+CELStandardLibrary >> comparisonsCost: shapes [
+	"The cost of comparing the first value with each element of the list."
+
+	^ shapes second size * (shapes first equalityCost min: shapes second elements equalityCost)
+]
+
 { #category : 'private' }
 CELStandardLibrary >> divisionByZero [
 
@@ -117,6 +124,12 @@ CELStandardLibrary >> double: aFloat times: anotherFloat [
 
 	<cel: '_*_(double, double) -> double'>
 	^ aFloat * anotherFloat
+]
+
+{ #category : 'costs' }
+CELStandardLibrary >> firstKeyCost: shapes [
+
+	^ self costOfKey: shapes first
 ]
 
 { #category : 'arithmetic' }
@@ -159,28 +172,28 @@ CELStandardLibrary >> int: anInteger times: anotherInteger [
 { #category : 'comparing' }
 CELStandardLibrary >> is: aValue differentFrom: anotherValue in: aRun [
 
-	<cel: '_!=_(~A, ~A) -> bool'>
+	<cel: '_!=_(~A, ~A) -> bool' cost: nil size: nil spends: #smallerEqualityCost:>
 	^ (aValue celEquals: anotherValue in: aRun) not
 ]
 
 { #category : 'comparing' }
 CELStandardLibrary >> is: aValue equalTo: anotherValue in: aRun [
 
-	<cel: '_==_(~A, ~A) -> bool'>
+	<cel: '_==_(~A, ~A) -> bool' cost: nil size: nil spends: #smallerEqualityCost:>
 	^ aValue celEquals: anotherValue in: aRun
 ]
 
 { #category : 'lists' }
 CELStandardLibrary >> is: aValue inList: aCollection in: aRun [
 
-	<cel: '@in(~A, list<~A>) -> bool' cost: #secondSize:>
+	<cel: '@in(~A, list<~A>) -> bool' cost: #secondSize: size: nil spends: #comparisonsCost:>
 	^ self list: aCollection includes: aValue in: aRun
 ]
 
 { #category : 'maps' }
 CELStandardLibrary >> is: aKey inMap: aMap in: aRun [
 
-	<cel: '@in(~A, map<~A, ~B>) -> bool'>
+	<cel: '@in(~A, map<~A, ~B>) -> bool' cost: nil size: nil spends: #firstKeyCost:>
 	^ aMap includes: aKey in: aRun
 ]
 
@@ -205,14 +218,14 @@ CELStandardLibrary >> list: aCollection at: anIndex in: aRun [
 { #category : 'joining' }
 CELStandardLibrary >> list: aCollection followedBy: anotherCollection [
 
-	<cel: '_+_(list<~A>, list<~A>) -> list<~A>' cost: #sumOfSizes: size: #sumOfSizes:>
+	<cel: '_+_(list<~A>, list<~A>) -> list<~A>' cost: #sumOfSizes: size: #sumOfBothSizes:>
 	^ aCollection asArray , anotherCollection asArray
 ]
 
 { #category : 'reading' }
 CELStandardLibrary >> map: aMap at: aKey in: aRun [
 
-	<cel: '_[_](map<~A, ~B>, ~A) -> ~B'>
+	<cel: '_[_](map<~A, ~B>, ~A) -> ~B' cost: nil size: nil spends: #secondKeyCost:>
 	^ self map: aMap at: aKey in: aRun ifAbsent: [ CELFailure noSuchKey ]
 ]
 
@@ -386,8 +399,8 @@ CELStandardLibrary >> text: aString endsWith: anotherString [
 { #category : 'joining' }
 CELStandardLibrary >> text: aString followedBy: anotherString [
 
-	<cel: '_+_(string, string) -> string' cost: #bothTextsCost: size: #sumOfSizes:>
-	<cel: '_+_(bytes, bytes) -> bytes' cost: #bothTextsCost: size: #sumOfSizes:>
+	<cel: '_+_(string, string) -> string' cost: #bothTextsCost: size: #sumOfBothSizes:>
+	<cel: '_+_(bytes, bytes) -> bytes' cost: #bothTextsCost: size: #sumOfBothSizes:>
 	^ aString , anotherString
 ]
 
@@ -395,8 +408,8 @@ CELStandardLibrary >> text: aString followedBy: anotherString [
 CELStandardLibrary >> text: aString matches: aPattern in: aRun [
 	"Whether the regular expression matches a part of the text."
 
-	<cel: 'string.matches(string) -> bool' cost: #patternCost:>
-	<cel: 'matches(string, string) -> bool' cost: #patternCost:>
+	<cel: 'string.matches(string) -> bool' cost: #patternCost: size: nil spends: #patternGrowthCost:>
+	<cel: 'matches(string, string) -> bool' cost: #patternCost: size: nil spends: #patternGrowthCost:>
 	| regex |
 	regex := self regexFor: aPattern readingTimes: aString size in: aRun.
 	^ regex isCELValue

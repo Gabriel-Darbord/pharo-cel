@@ -277,6 +277,12 @@ CELObjectType >> setClass: aClass environment: anEnvironment [
 	functions := OrderedCollection new
 ]
 
+{ #category : 'estimating' }
+CELObjectType >> shapeWith: aHints [
+
+	^ CELObjectShape type: self hints: aHints
+]
+
 { #category : 'accessing' }
 CELObjectType >> superType [
 	"The type of the nearest superclass that is declared too, or nil."

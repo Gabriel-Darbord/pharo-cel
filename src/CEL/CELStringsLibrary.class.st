@@ -41,8 +41,21 @@ CELStringsLibrary >> escapes [
 { #category : 'functions' }
 CELStringsLibrary >> format: aString with: aCollection in: aRun [
 
-	<cel: 'string.format(list<dyn>) -> string' cost: #textCost:>
+	<cel: 'string.format(list<dyn>) -> string' cost: #textCost: size: #formattedSize: spends: #formattingCost:>
 	^ CELFormatter format: aString with: aCollection in: aRun
+]
+
+{ #category : 'size rules' }
+CELStringsLibrary >> formattedSize: shapes [
+	"A cost of one stands for ten characters."
+
+	^ CELRange from: 0 to: (shapes second textCost * 10 + shapes first size) largest
+]
+
+{ #category : 'spending rules' }
+CELStringsLibrary >> formattingCost: shapes [
+
+	^ shapes second textCost
 ]
 
 { #category : 'functions' }
@@ -78,14 +91,14 @@ CELStringsLibrary >> isSpace: anInteger [
 { #category : 'functions' }
 CELStringsLibrary >> join: aCollection in: aRun [
 
-	<cel: 'list<string>.join() -> string' cost: #firstPlusOneCost:>
+	<cel: 'list<string>.join() -> string' cost: #firstPlusOneCost: size: #joinedSize: spends: #joiningCost:>
 	^ self join: aCollection with: '' in: aRun
 ]
 
 { #category : 'functions' }
 CELStringsLibrary >> join: aCollection with: aSeparator in: aRun [
 
-	<cel: 'list<string>.join(string) -> string' cost: #firstPlusOneCost:>
+	<cel: 'list<string>.join(string) -> string' cost: #firstPlusOneCost: size: #joinedSize: spends: #joiningCost:>
 	^ String streamContents: [ :stream |
 			  1 to: aCollection size do: [ :index |
 					  | text |
@@ -94,6 +107,22 @@ CELStringsLibrary >> join: aCollection with: aSeparator in: aRun [
 					  aRun spend: text size + aSeparator size + 9 // 10.
 					  index > 1 ifTrue: [ stream << aSeparator ].
 					  stream << text ] ]
+]
+
+{ #category : 'size rules' }
+CELStringsLibrary >> joinedSize: shapes [
+
+	| separator |
+	separator := shapes size = 1
+		             ifTrue: [ 0 ]
+		             ifFalse: [ shapes second size ].
+	^ CELRange from: 0 to: (shapes first elements size + separator * shapes first size) largest
+]
+
+{ #category : 'spending rules' }
+CELStringsLibrary >> joiningCost: shapes [
+
+	^ (self joinedSize: shapes) * 0.1 + shapes first size
 ]
 
 { #category : 'costs' }
@@ -111,10 +140,10 @@ CELStringsLibrary >> noPosition: anInteger in: aString [
 				   aString size })
 ]
 
-{ #category : 'costs' }
-CELStringsLibrary >> one: sizes [
+{ #category : 'size rules' }
+CELStringsLibrary >> oneOrLess: shapes [
 
-	^ 1
+	^ CELRange from: 0 to: 1
 ]
 
 { #category : 'functions' }
@@ -134,16 +163,26 @@ CELStringsLibrary >> quote: aString [
 			  stream nextPut: $" ]
 ]
 
-{ #category : 'costs' }
-CELStringsLibrary >> quotedSize: sizes [
+{ #category : 'size rules' }
+CELStringsLibrary >> quotedSize: shapes [
 
-	^ CELRange from: sizes first smallest + 2 to: sizes first largest * 2 + 2
+	| size |
+	size := shapes first size.
+	^ CELRange from: size smallest + 2 to: size largest * 2 + 2
 ]
 
-{ #category : 'costs' }
-CELStringsLibrary >> replacedSize: sizes [
+{ #category : 'size rules' }
+CELStringsLibrary >> replacedSize: shapes [
 
-	^ CELRange from: 0 to: sizes first largest + 1 * (sizes third largest + 1)
+	| text |
+	text := shapes first size largest.
+	^ CELRange from: 0 to: text + 1 * (shapes third size largest + 1)
+]
+
+{ #category : 'spending rules' }
+CELStringsLibrary >> replacementCost: shapes [
+
+	^ ((self replacedSize: shapes) + shapes first size) * 0.1 + 1
 ]
 
 { #category : 'functions' }
@@ -156,7 +195,7 @@ CELStringsLibrary >> reverseText: aString [
 { #category : 'functions' }
 CELStringsLibrary >> split: aString at: aSeparator in: aRun [
 
-	<cel: 'string.split(string) -> list<string>' cost: #splitCost: size: #splitSize:>
+	<cel: 'string.split(string) -> list<string>' cost: #splitCost: size: #splitSize: spends: #splittingCost:>
 	^ self
 		  split: aString
 		  at: aSeparator
@@ -168,7 +207,7 @@ CELStringsLibrary >> split: aString at: aSeparator in: aRun [
 CELStringsLibrary >> split: aString at: aSeparator parts: anInteger in: aRun [
 	"The last part has all that is left. A negative number of parts stands for all."
 
-	<cel: 'string.split(string, int) -> list<string>' cost: #splitCost: size: #splitSize:>
+	<cel: 'string.split(string, int) -> list<string>' cost: #splitCost: size: #splitSize: spends: #splittingCost:>
 	| starts position parts |
 	anInteger = 0 ifTrue: [ ^ #(  ) ].
 	starts := self startsOf: aSeparator in: aString atMost: (anInteger negative
@@ -193,10 +232,20 @@ CELStringsLibrary >> splitCost: sizes [
 	^ (self productOfTextsCost: sizes) + (sizes first * 0.1) + 1
 ]
 
-{ #category : 'costs' }
-CELStringsLibrary >> splitSize: sizes [
+{ #category : 'size rules' }
+CELStringsLibrary >> splitSize: shapes [
 
-	^ CELRange from: 0 to: sizes first largest + 1
+	| text |
+	text := shapes first size largest.
+	^ {
+		  (CELRange from: 0 to: text + 1).
+		  (CELRange from: 0 to: text) }
+]
+
+{ #category : 'spending rules' }
+CELStringsLibrary >> splittingCost: shapes [
+
+	^ shapes first size + 1
 ]
 
 { #category : 'evaluating' }
@@ -218,7 +267,7 @@ CELStringsLibrary >> startsOf: aPart in: aString atMost: anInteger [
 CELStringsLibrary >> text: aString characterAt: anInteger [
 	"The position after the last character gives an empty text."
 
-	<cel: 'string.charAt(int) -> string' cost: nil size: #one:>
+	<cel: 'string.charAt(int) -> string' cost: nil size: #oneOrLess:>
 	anInteger = aString size ifTrue: [ ^ '' ].
 	^ (anInteger between: 0 and: aString size - 1)
 		  ifTrue: [ (aString at: anInteger + 1) asString ]
@@ -290,7 +339,7 @@ CELStringsLibrary >> text: aString lastIndexOf: anotherString from: anInteger [
 { #category : 'functions' }
 CELStringsLibrary >> text: aString replace: old with: new in: aRun [
 
-	<cel: 'string.replace(string, string) -> string' cost: #productOfTextsCost: size: #replacedSize:>
+	<cel: 'string.replace(string, string) -> string' cost: #productOfTextsCost: size: #replacedSize: spends: #replacementCost:>
 	^ self
 		  text: aString
 		  replace: old
@@ -303,7 +352,7 @@ CELStringsLibrary >> text: aString replace: old with: new in: aRun [
 CELStringsLibrary >> text: aString replace: old with: new times: anInteger in: aRun [
 	"A negative number of times stands for all. An empty text is found before each character and at the end."
 
-	<cel: 'string.replace(string, string, int) -> string' cost: #productOfTextsCost: size: #replacedSize:>
+	<cel: 'string.replace(string, string, int) -> string' cost: #productOfTextsCost: size: #replacedSize: spends: #replacementCost:>
 	| starts position |
 	starts := self startsOf: old in: aString atMost: (anInteger negative
 			           ifTrue: [ aString size + 1 ]

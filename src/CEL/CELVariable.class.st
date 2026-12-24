@@ -9,6 +9,12 @@ Class {
 	#tag : 'Evaluation'
 }
 
+{ #category : 'estimating' }
+CELVariable >> cost [
+
+	^ 1
+]
+
 { #category : 'planning' }
 CELVariable >> stepIn: aPlanner [
 

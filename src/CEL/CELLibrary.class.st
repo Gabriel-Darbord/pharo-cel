@@ -69,6 +69,27 @@ CELLibrary >> bothTextsCost: sizes [
 	^ sizes first + sizes second * 0.1
 ]
 
+{ #category : 'costs' }
+CELLibrary >> conversionCost: sizes [
+	"The cost of reading or writing a double, a time or an address as text. It takes several times as long as a step."
+
+	^ sizes first * 0.1 + 5
+]
+
+{ #category : 'costs' }
+CELLibrary >> costOfKey: aShape [
+	"The cost of looking for a key. Only numbers and texts can be one, whatever the type says."
+
+	^ (CELTextShape size: aShape size) equalityCost
+]
+
+{ #category : 'costs' }
+CELLibrary >> costOfReading: aSize with: anotherSize [
+	"The cost of reading a text of the first size with a regular expression of the second size, and of preparing the regular expression."
+
+	^ (aSize + 1 * 0.05 + 1) * anotherSize
+]
+
 { #category : 'values' }
 CELLibrary >> element: anInteger of: aCollection in: aRun [
 
@@ -81,16 +102,16 @@ CELLibrary >> firstPlusOneCost: sizes [
 	^ sizes first + 1
 ]
 
-{ #category : 'costs' }
-CELLibrary >> firstSize: sizes [
+{ #category : 'size rules' }
+CELLibrary >> firstSize: shapes [
 
-	^ sizes first
+	^ shapes first size
 ]
 
-{ #category : 'sizes' }
-CELLibrary >> firstSizeOrLess: sizes [
+{ #category : 'size rules' }
+CELLibrary >> firstSizeOrLess: shapes [
 
-	^ CELRange from: 0 to: sizes first largest
+	^ CELRange from: 0 to: shapes first size largest
 ]
 
 { #category : 'accessing' }
@@ -101,6 +122,15 @@ CELLibrary >> functions [
 			  functions := (self overloads groupedBy: [ :overload | overload functionName ]) associations
 				               collect: [ :each | CELFunction named: each key overloads: each value ]
 				               as: Array ]
+]
+
+{ #category : 'spending rules' }
+CELLibrary >> growthOfPattern: aStringOrNil [
+
+	aStringOrNil ifNil: [ ^ CELRange from: 0 to: CELRegex maximumSize ].
+	^ CELRange exactly: ([ (CELRegex on: aStringOrNil) excessSize ]
+			   on: CELRegexError
+			   do: [ 0 ])
 ]
 
 { #category : 'private' }
@@ -162,7 +192,7 @@ CELLibrary >> macros [
 CELLibrary >> overloadFrom: aPragma in: aMethod [
 
 	| overload |
-	(#( cel: cel:cost: cel:cost:size: celRuntime: celRuntime:cost: celLazy: ) includes: aPragma selector) ifFalse: [ ^ nil ].
+	(#( cel: cel:cost: cel:cost:size: cel:cost:size:spends: celRuntime: celRuntime:cost: celLazy: ) includes: aPragma selector) ifFalse: [ ^ nil ].
 	overload := CELSignatureReader
 		            readFunction: aPragma arguments first
 		            types: (Dictionary newFrom: (self types collect: [ :type | type name -> type ])).
@@ -172,6 +202,7 @@ CELLibrary >> overloadFrom: aPragma in: aMethod [
 		implementation: (self implementationFor: overload in: aMethod).
 	aPragma arguments size > 1 ifTrue: [ overload costRule: (self ruleNamed: aPragma arguments second) ].
 	aPragma arguments size > 2 ifTrue: [ overload sizeRule: (self ruleNamed: aPragma arguments third) ].
+	aPragma arguments size > 3 ifTrue: [ overload spendingRule: (self ruleNamed: aPragma arguments fourth) ].
 	^ overload
 ]
 
@@ -193,11 +224,25 @@ CELLibrary >> pairsCost: sizes [
 	^ sizes first * sizes second + 1
 ]
 
+{ #category : 'spending rules' }
+CELLibrary >> pairsOfElementsCost: shapes [
+	"The cost of looking into each element of a list to compare it with each one of another."
+
+	^ shapes first size * shapes second size * (shapes first elements equalityCost min: shapes second elements equalityCost)
+]
+
 { #category : 'costs' }
 CELLibrary >> patternCost: sizes [
-	"The cost of reading a text with a regular expression, which is the second argument."
+	"The cost of reading a text with a regular expression, which is the second argument. Even the smallest one has work to do for each character."
 
-	^ sizes first + 1 * 0.025 * sizes second + sizes second
+	^ self costOfReading: sizes first with: sizes second + 8
+]
+
+{ #category : 'spending rules' }
+CELLibrary >> patternGrowthCost: shapes [
+	"A pattern such as `a{1000}` costs more than its size says. A pattern that is not known can be as large as the library allows."
+
+	^ (self costOfReading: shapes first size with: (self growthOfPattern: shapes second constant)) ceiling
 ]
 
 { #category : 'accessing' }
@@ -226,10 +271,7 @@ CELLibrary >> regexFor: aPattern readingTimes: anInteger in: aRun [
 
 	| regex |
 	regex := aRun regexFor: aPattern.
-	(regex isCELValue and: [ regex excessSize > 0 ]) ifTrue: [
-			aRun spend: (self patternCost: {
-						 anInteger.
-						 regex excessSize }) ceiling ].
+	(regex isCELValue and: [ regex excessSize > 0 ]) ifTrue: [ aRun spend: (self costOfReading: anInteger with: regex excessSize) ceiling ].
 	^ regex
 ]
 
@@ -240,9 +282,28 @@ CELLibrary >> ruleNamed: aSelector [
 ]
 
 { #category : 'costs' }
+CELLibrary >> secondKeyCost: shapes [
+
+	^ self costOfKey: shapes second
+]
+
+{ #category : 'costs' }
 CELLibrary >> secondSize: sizes [
 
 	^ sizes second
+]
+
+{ #category : 'spending rules' }
+CELLibrary >> smallerEqualityCost: shapes [
+	"Two values are compared only as far as both have parts."
+
+	^ shapes first equalityCost min: shapes second equalityCost
+]
+
+{ #category : 'size rules' }
+CELLibrary >> sumOfBothSizes: shapes [
+
+	^ shapes first size + shapes second size
 ]
 
 { #category : 'costs' }
@@ -262,6 +323,12 @@ CELLibrary >> textCost: sizes [
 CELLibrary >> twicePairsCost: sizes [
 
 	^ sizes first * sizes second * 2 + 1
+]
+
+{ #category : 'spending rules' }
+CELLibrary >> twicePairsOfElementsCost: shapes [
+
+	^ (self pairsOfElementsCost: shapes) * 2
 ]
 
 { #category : 'accessing' }

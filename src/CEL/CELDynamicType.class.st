@@ -27,6 +27,12 @@ CELDynamicType >> isNullable [
 	^ true
 ]
 
+{ #category : 'estimating' }
+CELDynamicType >> shapeWith: aHints [
+
+	^ CELUnknownShape hints: aHints
+]
+
 { #category : 'values' }
 CELDynamicType >> valueOf: anObject named: aName in: aRun [
 

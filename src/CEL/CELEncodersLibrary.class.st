@@ -83,11 +83,13 @@ CELEncodersLibrary >> encodeUrl: aByteArray [
 							  ifFalse: [ character ] ] ]
 ]
 
-{ #category : 'costs' }
-CELEncodersLibrary >> encodedSize: sizes [
+{ #category : 'size rules' }
+CELEncodersLibrary >> encodedSize: shapes [
 	"Three bytes become four characters."
 
-	^ CELRange from: sizes first smallest to: sizes first largest * 2 + 2
+	| size |
+	size := shapes first size.
+	^ CELRange from: size smallest to: size largest * 2 + 2
 ]
 
 { #category : 'private' }

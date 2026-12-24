@@ -33,6 +33,13 @@ Class {
 }
 
 { #category : 'accessing' }
+CELRegex class >> maximumSize [
+	"How many instructions a regular expression can become."
+
+	^ 10000
+]
+
+{ #category : 'accessing' }
 CELRegex class >> maximumStateSets [
 	"When there are more, all of them are forgotten and made again as needed."
 

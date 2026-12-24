@@ -79,7 +79,7 @@ CELOptionalLibrary >> macros [
 { #category : 'functions' }
 CELOptionalLibrary >> map: aMap optionalAt: aKey in: aRun [
 
-	<cel: '_[?_](map<~K, ~V>, ~K) -> optional_type<~V>'>
+	<cel: '_[?_](map<~K, ~V>, ~K) -> optional_type<~V>' cost: nil size: nil spends: #secondKeyCost:>
 	^ self present: (CELStandardLibrary default
 			   map: aMap
 			   at: aKey
@@ -99,8 +99,8 @@ CELOptionalLibrary >> optional: anOptional at: anIndex in: aRun [
 
 	<cel: '_[_](optional_type<list<~T>>, int) -> optional_type<~T>'>
 	<cel: '_[?_](optional_type<list<~T>>, int) -> optional_type<~T>'>
-	<cel: '_[_](optional_type<map<~K, ~V>>, ~K) -> optional_type<~V>'>
-	<cel: '_[?_](optional_type<map<~K, ~V>>, ~K) -> optional_type<~V>'>
+	<cel: '_[_](optional_type<map<~K, ~V>>, ~K) -> optional_type<~V>' cost: nil size: nil spends: #secondKeyCost:>
+	<cel: '_[?_](optional_type<map<~K, ~V>>, ~K) -> optional_type<~V>' cost: nil size: nil spends: #secondKeyCost:>
 	| value |
 	value := anOptional valueIfNone: [ ^ anOptional ].
 	value celType == CELType map ifTrue: [ ^ self map: value optionalAt: anIndex in: aRun ].
@@ -113,7 +113,7 @@ CELOptionalLibrary >> optional: anOptional at: anIndex in: aRun [
 { #category : 'functions' }
 CELOptionalLibrary >> optional: anOptional hasValue: aValue in: aRun [
 
-	<cel: 'optional_type<~T>.hasValue(~T) -> bool'>
+	<cel: 'optional_type<~T>.hasValue(~T) -> bool' cost: nil size: nil spends: #smallerEqualityCost:>
 	^ anOptional ifPresent: [ :value | value celEquals: aValue in: aRun ] ifNone: [ false ]
 ]
 
@@ -171,21 +171,21 @@ CELOptionalLibrary >> unwrap: aCollection in: aRun [
 { #category : 'functions' }
 CELOptionalLibrary >> valueOf: anOptional [
 
-	<cel: 'optional_type<~T>.value() -> ~T' cost: nil size: #firstSize:>
+	<cel: 'optional_type<~T>.value() -> ~T'>
 	^ anOptional valueIfNone: [ self invalid: 'There is no value in optional.none()' ]
 ]
 
 { #category : 'functions' }
 CELOptionalLibrary >> with: aValue [
 
-	<cel: 'optional.of(~T) -> optional_type<~T>' cost: nil size: #firstSize:>
+	<cel: 'optional.of(~T) -> optional_type<~T>'>
 	^ CELOptional with: aValue
 ]
 
 { #category : 'functions' }
 CELOptionalLibrary >> withNonZero: aValue [
 
-	<cel: 'optional.ofNonZeroValue(~T) -> optional_type<~T>' cost: nil size: #firstSizeOrLess:>
+	<cel: 'optional.ofNonZeroValue(~T) -> optional_type<~T>'>
 	^ aValue celIsZero
 		  ifTrue: [ CELOptional none ]
 		  ifFalse: [ CELOptional with: aValue ]

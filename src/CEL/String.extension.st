@@ -16,8 +16,9 @@ String >> asCELTypeIn: anEnvironment [
 { #category : '*CEL' }
 String >> celEquals: aValue in: aRun [
 
-	aRun spend: self size // 10.
-	^ aValue celType == CELType string and: [ self = aValue ]
+	(aValue celType == CELType string and: [ aValue size = self size ]) ifFalse: [ ^ false ].
+	aRun spend: self celReadingCost.
+	^ self = aValue
 ]
 
 { #category : '*CEL' }
@@ -39,6 +40,12 @@ String >> celRangeIn: aRun [
 	"A text is no list."
 
 	^ CELFailure kind: #noSuchOverload message: 'A value of the type "string" has no elements'
+]
+
+{ #category : '*CEL' }
+String >> celReadingCost [
+
+	^ self size // 10
 ]
 
 { #category : '*CEL' }

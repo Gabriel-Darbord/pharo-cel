@@ -40,7 +40,7 @@ CELNetworkLibrary class >> networkType [
 { #category : 'functions' }
 CELNetworkLibrary >> address: aString [
 
-	<cel: 'ip(string) -> net.IP' cost: #textCost:>
+	<cel: 'ip(string) -> net.IP' cost: #conversionCost:>
 	^ (CELIPAddress fromString: aString) ifNil: [ self invalid: 'The text is no IP address' ]
 ]
 
@@ -61,7 +61,7 @@ CELNetworkLibrary >> familyOf: anAddress [
 { #category : 'functions' }
 CELNetworkLibrary >> isAddress: aString [
 
-	<cel: 'isIP(string) -> bool' cost: #textCost:>
+	<cel: 'isIP(string) -> bool' cost: #conversionCost:>
 	^ (CELIPAddress fromString: aString) isNotNil
 ]
 
@@ -69,7 +69,7 @@ CELNetworkLibrary >> isAddress: aString [
 CELNetworkLibrary >> isCanonical: aString [
 	"Whether the address is written as RFC 5952 wants it."
 
-	<cel: 'ip.isCanonical(string) -> bool' cost: #textCost:>
+	<cel: 'ip.isCanonical(string) -> bool' cost: #conversionCost:>
 	| address |
 	address := self address: aString.
 	^ address isCELValue
@@ -115,7 +115,7 @@ CELNetworkLibrary >> isMask: aNetwork [
 { #category : 'functions' }
 CELNetworkLibrary >> isNetwork: aString [
 
-	<cel: 'isCIDR(string) -> bool' cost: #textCost:>
+	<cel: 'isCIDR(string) -> bool' cost: #conversionCost:>
 	^ (CELIPNetwork fromString: aString) isNotNil
 ]
 
@@ -136,7 +136,7 @@ CELNetworkLibrary >> masked: aNetwork [
 { #category : 'functions' }
 CELNetworkLibrary >> network: aString [
 
-	<cel: 'cidr(string) -> net.CIDR' cost: #textCost:>
+	<cel: 'cidr(string) -> net.CIDR' cost: #conversionCost:>
 	^ (CELIPNetwork fromString: aString) ifNil: [ self invalid: 'The text is no range of IP addresses' ]
 ]
 
@@ -192,13 +192,13 @@ CELNetworkLibrary >> secondTextCost: sizes [
 { #category : 'functions' }
 CELNetworkLibrary >> textOf: aValue [
 
-	<cel: 'string(net.IP) -> string' cost: nil size: #textSize:>
-	<cel: 'string(net.CIDR) -> string' cost: nil size: #textSize:>
+	<cel: 'string(net.IP) -> string' cost: #conversionCost: size: #textSize:>
+	<cel: 'string(net.CIDR) -> string' cost: #conversionCost: size: #textSize:>
 	^ aValue asString
 ]
 
-{ #category : 'costs' }
-CELNetworkLibrary >> textSize: sizes [
+{ #category : 'size rules' }
+CELNetworkLibrary >> textSize: shapes [
 
 	^ CELRange from: 2 to: 49
 ]

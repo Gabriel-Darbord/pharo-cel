@@ -19,6 +19,13 @@ CELDeclaration class >> named: aString type: aType [
 	^ self new setName: aString type: aType
 ]
 
+{ #category : 'estimating' }
+CELDeclaration >> cost [
+	"What it costs to read me."
+
+	^ self subclassResponsibility
+]
+
 { #category : 'accessing' }
 CELDeclaration >> name [
 
@@ -39,6 +46,12 @@ CELDeclaration >> setName: aString type: aType [
 
 	name := aString.
 	type := aType
+]
+
+{ #category : 'estimating' }
+CELDeclaration >> shapeWith: aHints [
+
+	^ type shapeWith: (aHints child: name)
 ]
 
 { #category : 'planning' }

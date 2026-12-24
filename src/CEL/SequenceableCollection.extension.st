@@ -22,9 +22,7 @@ SequenceableCollection >> celElementAt: anInteger in: aRun [
 { #category : '*CEL' }
 SequenceableCollection >> celEquals: aValue in: aRun [
 
-	aRun spend: 1.
-	aValue celType == CELType list ifFalse: [ ^ false ].
-	aValue size = self size ifFalse: [ ^ false ].
+	(aValue celType == CELType list and: [ aValue size = self size ]) ifFalse: [ ^ false ].
 	1 to: self size do: [ :index |
 			aRun spend: 1.
 			((aRun require: (self celElementAt: index in: aRun)) celEquals: (aRun require: (aValue celElementAt: index in: aRun)) in: aRun)

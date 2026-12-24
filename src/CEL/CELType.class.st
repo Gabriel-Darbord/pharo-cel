@@ -503,6 +503,22 @@ CELType >> setName: aString parameters: types [
 	hasTypeParameters := parameters anySatisfy: [ :type | type hasTypeParameters ]
 ]
 
+{ #category : 'estimating' }
+CELType >> shapeWith: aHints [
+	"Answer what is known about the size of my values."
+
+	self isList ifTrue: [ ^ CELListShape size: aHints size elements: (self first shapeWith: (aHints child: '@items')) ].
+	self isMap ifTrue: [
+			^ (CELDeclaredMapShape
+				   size: aHints size
+				   keys: (self first shapeWith: (aHints child: '@keys'))
+				   elements: (self last shapeWith: (aHints child: '@values')))
+				  valueType: self last hints: aHints ].
+	self isOptional ifTrue: [ ^ CELOptionalShape value: (self first shapeWith: aHints) ].
+	(self == StringType or: [ self == Bytes ]) ifTrue: [ ^ CELTextShape size: aHints size ].
+	^ CELSingleShape new
+]
+
 { #category : 'accessing' }
 CELType >> size [
 

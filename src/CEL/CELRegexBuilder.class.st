@@ -50,7 +50,7 @@ CELRegexBuilder >> initialize [
 
 	super initialize.
 	size := 0.
-	maximumSize := 10000.
+	maximumSize := CELRegex maximumSize.
 	hasAssertions := false
 ]
 

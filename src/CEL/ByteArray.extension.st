@@ -9,8 +9,9 @@ ByteArray class >> asCELTypeIn: anEnvironment [
 { #category : '*CEL' }
 ByteArray >> celEquals: aValue in: aRun [
 
-	aRun spend: self size // 10.
-	^ aValue celType == CELType bytes and: [ self = aValue ]
+	(aValue celType == CELType bytes and: [ aValue size = self size ]) ifFalse: [ ^ false ].
+	aRun spend: self celReadingCost.
+	^ self = aValue
 ]
 
 { #category : '*CEL' }
@@ -30,6 +31,12 @@ ByteArray >> celPrintOn: aStream [
 ByteArray >> celRangeIn: aRun [
 
 	^ CELFailure kind: #noSuchOverload message: 'A value of the type "bytes" has no elements'
+]
+
+{ #category : '*CEL' }
+ByteArray >> celReadingCost [
+
+	^ self size // 10
 ]
 
 { #category : '*CEL' }

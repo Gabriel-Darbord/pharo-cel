@@ -22,16 +22,21 @@ CELRegexLibrary class >> isExtra [
 	^ true
 ]
 
-{ #category : 'costs' }
-CELRegexLibrary >> extractedSize: sizes [
+{ #category : 'size rules' }
+CELRegexLibrary >> extractedSize: shapes [
+	"Each match is a part of the text."
 
-	^ CELRange from: 0 to: sizes first largest + 1
+	| size |
+	size := shapes first size largest.
+	^ {
+		  (CELRange from: 0 to: size + 1).
+		  (CELRange from: 0 to: size) }
 ]
 
 { #category : 'functions' }
 CELRegexLibrary >> in: aString all: aPattern in: aRun [
 
-	<cel: 'regex.extractAll(string, string) -> list<string>' cost: #patternCost: size: #extractedSize:>
+	<cel: 'regex.extractAll(string, string) -> list<string>' cost: #patternCost: size: #extractedSize: spends: #patternGrowthCost:>
 	| regex matches |
 	regex := self regexWithOneGroupFor: aPattern readingTimes: aString size in: aRun.
 	regex isCELValue ifFalse: [ ^ regex ].
@@ -44,7 +49,7 @@ CELRegexLibrary >> in: aString all: aPattern in: aRun [
 CELRegexLibrary >> in: aString first: aPattern in: aRun [
 	"Answer what the only group found, or the whole match if there is no group. An empty group counts as nothing."
 
-	<cel: 'regex.extract(string, string) -> optional_type<string>' cost: #patternCost: size: #firstSizeOrLess:>
+	<cel: 'regex.extract(string, string) -> optional_type<string>' cost: #patternCost: size: #firstSizeOrLess: spends: #patternGrowthCost:>
 	| regex match |
 	regex := self regexWithOneGroupFor: aPattern readingTimes: aString size in: aRun.
 	regex isCELValue ifFalse: [ ^ regex ].
@@ -58,7 +63,7 @@ CELRegexLibrary >> in: aString first: aPattern in: aRun [
 { #category : 'functions' }
 CELRegexLibrary >> in: aString replace: aPattern with: aReplacement in: aRun [
 
-	<cel: 'regex.replace(string, string, string) -> string' cost: #patternCost: size: #replacedSize:>
+	<cel: 'regex.replace(string, string, string) -> string' cost: #patternCost: size: #replacedSize: spends: #replacementCost:>
 	^ self
 		  in: aString
 		  replace: aPattern
@@ -71,7 +76,7 @@ CELRegexLibrary >> in: aString replace: aPattern with: aReplacement in: aRun [
 CELRegexLibrary >> in: aString replace: aPattern with: aReplacement times: anInteger in: aRun [
 	"A negative number of times stands for all."
 
-	<cel: 'regex.replace(string, string, string, int) -> string' cost: #patternCost: size: #replacedSize:>
+	<cel: 'regex.replace(string, string, string, int) -> string' cost: #patternCost: size: #replacedSize: spends: #replacementCost:>
 	| regex matches parts position |
 	regex := self regexFor: aPattern readingTimes: aString size in: aRun.
 	regex isCELValue ifFalse: [ ^ regex ].
@@ -93,16 +98,17 @@ CELRegexLibrary >> in: aString replace: aPattern with: aReplacement times: anInt
 			  stream next: aString size + 1 - position putAll: aString startingAt: position ]
 ]
 
-{ #category : 'evaluating' }
+{ #category : 'private' }
 CELRegexLibrary >> matchesOf: aRegex in: aString during: aRun [
-	"The cost of the call pays for reading the text once. A few patterns, such as `a(.*b)?`, read the rest of the text again after each match, and that is counted here."
+	"The cost of the call pays for reading each character twice: as a part of a match, and to see that a match has ended. A few patterns, such as `a(.*b)?`, read the rest of the text again after each match, and that is counted here."
 
-	| search count |
+	| search count each |
 	count := 0.
+	each := (self costOfReading: 0 with: aRegex size) ceiling - aRegex size max: 1.
 	search := CELRegexSearch for: aRegex in: aString.
 	search meter: [
 			count := count + 1.
-			count > (aString size + 1) ifTrue: [ aRun spend: aRegex size + 39 // 40 ] ].
+			count > (aString size + 1 * 2) ifTrue: [ aRun spend: each ] ].
 	^ search allMatches
 ]
 
@@ -151,14 +157,21 @@ CELRegexLibrary >> regexWithOneGroupFor: aPattern readingTimes: anInteger in: aR
 		  ifFalse: [ regex ]
 ]
 
-{ #category : 'costs' }
-CELRegexLibrary >> replacedSize: sizes [
+{ #category : 'size rules' }
+CELRegexLibrary >> replacedSize: shapes [
 	"A reference such as `\0` in the replacement can stand for the whole text."
 
-	^ CELRange
-		  from: 0
-		  to:
-		  sizes first largest + (sizes first largest + 1 * (sizes third largest + (sizes first largest * (sizes third largest min: 2))))
+	| text replacement |
+	text := shapes first size largest.
+	replacement := shapes third size largest.
+	^ CELRange from: 0 to: text + (text + 1 * (replacement + (text * (replacement // 2))))
+]
+
+{ #category : 'spending rules' }
+CELRegexLibrary >> replacementCost: shapes [
+	"Each match writes the parts of the replacement."
+
+	^ (self patternGrowthCost: shapes) + (shapes first size + 1 * shapes third size) + ((self replacedSize: shapes) * 0.1)
 ]
 
 { #category : 'evaluating' }

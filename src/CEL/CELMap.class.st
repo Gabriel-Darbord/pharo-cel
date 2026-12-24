@@ -21,6 +21,7 @@ CELMap >> at: aKey in: aRun ifAbsent: aBlock [
 
 	| key |
 	key := aKey celKey ifNil: [ ^ aBlock value ].
+	aRun spend: aKey celReadingCost.
 	^ self atKey: key in: aRun ifAbsent: aBlock
 ]
 
@@ -34,9 +35,7 @@ CELMap >> atKey: aKey in: aRun ifAbsent: aBlock [
 { #category : 'values' }
 CELMap >> celEquals: aValue in: aRun [
 
-	aRun spend: 1.
-	aValue celType == self celType ifFalse: [ ^ false ].
-	aValue size = self size ifFalse: [ ^ false ].
+	(aValue celType == self celType and: [ aValue size = self size ]) ifFalse: [ ^ false ].
 	(self keysIn: aRun) do: [ :key |
 			| other |
 			aRun spend: 1.

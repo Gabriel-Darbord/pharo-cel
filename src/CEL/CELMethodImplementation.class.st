@@ -19,6 +19,13 @@ CELMethodImplementation class >> library: aLibrary selector: aSelector [
 	^ self new setLibrary: aLibrary selector: aSelector
 ]
 
+{ #category : 'estimating' }
+CELMethodImplementation >> estimatedSpendingFor: shapes [
+	"The library says it in a rule of its own."
+
+	^ CELRange exactly: 0
+]
+
 { #category : 'printing' }
 CELMethodImplementation >> printOn: aStream [
 
@@ -36,6 +43,17 @@ CELMethodImplementation >> setLibrary: aLibrary selector: aSelector [
 
 	library := aLibrary.
 	selector := aSelector
+]
+
+{ #category : 'estimating' }
+CELMethodImplementation >> shapeOfResult: aType sizes: sizes parameters: types shapes: shapes [
+	"A function of a library only moves the values of which it does not know the type: it answers one of its arguments, or puts them into a list or a map."
+
+	| parameters |
+	aType isDyn ifTrue: [ ^ shapes allButFirst inject: shapes first into: [ :all :shape | all or: shape ] ].
+	parameters := CELParameterShapes new.
+	types with: shapes do: [ :type :shape | parameters bind: type to: shape ].
+	^ parameters shapeOf: aType sizes: sizes
 ]
 
 { #category : 'evaluating' }

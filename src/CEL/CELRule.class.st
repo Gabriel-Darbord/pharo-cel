@@ -23,7 +23,8 @@ Class {
 		'step',
 		'globalCount',
 		'localCount',
-		'regexes'
+		'regexes',
+		'estimator'
 	],
 	#category : 'CEL-Evaluation',
 	#package : 'CEL',
@@ -48,6 +49,26 @@ CELRule >> celValueIn: aRun [
 CELRule >> environment [
 
 	^ environment
+]
+
+{ #category : 'estimating' }
+CELRule >> estimatedCost [
+	"Answer a CELRange for what one evaluation costs, before it runs. Nothing is known about a rule whose types were not checked.
+
+	The smallest number holds if no part of the rule fails. The largest number holds for values that are not larger than the environment says: see CELEnvironment>>#sizeOf:atMost:. There are two exceptions. A search for all matches of a pattern such as `a(.*b)?`, which reads the rest of the text again after each match, can cost more. And so can a set that the program gives where the type is `dyn`, because it becomes a list each time."
+
+	^ node type ifNil: [ CELRange any ] ifNotNil: [ self estimator cost ]
+]
+
+{ #category : 'estimating' }
+CELRule >> estimator [
+	"Answer a CELCostEstimator that knows the cost of each of my nodes."
+
+	^ estimator ifNil: [
+			  | new |
+			  new := CELCostEstimator sizes: environment sizes.
+			  new estimate: node.
+			  estimator := new ]
 ]
 
 { #category : 'accessing' }

@@ -14,3 +14,9 @@ CELErrorType >> isError [
 
 	^ true
 ]
+
+{ #category : 'estimating' }
+CELErrorType >> shapeWith: aHints [
+
+	^ CELUnknownShape hints: aHints
+]

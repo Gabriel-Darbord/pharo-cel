@@ -13,6 +13,13 @@ Class {
 	#tag : 'Evaluation'
 }
 
+{ #category : 'evaluating' }
+CELFieldStep >> cost [
+	"A name is short as a rule, but nothing says that it must be."
+
+	^ 1 + field celReadingCost
+]
+
 { #category : 'accessing' }
 CELFieldStep >> field [
 
@@ -49,7 +56,7 @@ CELFieldStep >> valueIn: aRun [
 	| value |
 	value := operand valueIn: aRun.
 	value isCELValue ifFalse: [ ^ value ].
-	aRun spend: 1.
+	aRun spend: self cost.
 	value := self read: value in: aRun.
 	^ value isCELValue
 		  ifTrue: [ value ]

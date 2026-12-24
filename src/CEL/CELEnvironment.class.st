@@ -26,7 +26,9 @@ Class {
 		'limit',
 		'allowsOptionals',
 		'objectTypes',
-		'nearestTypes'
+		'nearestTypes',
+		'sizes',
+		'estimateLimit'
 	],
 	#classInstVars : [
 		'typeConstants'
@@ -147,13 +149,22 @@ CELEnvironment >> candidatesFor: aName [
 ]
 
 { #category : 'compiling' }
-CELEnvironment >> compile: aString [
-	"Answer a rule, after a check of its types. Signal a CELCompilationError if the text cannot become one."
+CELEnvironment >> checkCostOf: aRule [
 
-	| node |
+	estimateLimit ifNil: [ ^ self ].
+	aRule estimatedCost largest > estimateLimit ifTrue: [ CELCostError signalIn: aRule source cost: aRule estimatedCost limit: estimateLimit ]
+]
+
+{ #category : 'compiling' }
+CELEnvironment >> compile: aString [
+	"Answer a rule, after a check of its types and, with #estimateLimit:, of its cost. Signal a CELCompilationError if the text cannot become one."
+
+	| node rule |
 	node := self parse: aString.
 	(CELChecker for: self source: aString) check: node.
-	^ CELRule source: aString node: node environment: self
+	rule := CELRule source: aString node: node environment: self.
+	self checkCostOf: rule.
+	^ rule
 ]
 
 { #category : 'compiling' }
@@ -220,15 +231,30 @@ CELEnvironment >> declare: aClass with: aBlock [
 	aBlock value: (self objectTypeFor: aClass)
 ]
 
+{ #category : 'limits' }
+CELEnvironment >> estimateLimit: anInteger [
+	"Refuse to compile a rule whose estimated cost can be more than this."
+
+	estimateLimit := anInteger
+]
+
 { #category : 'declaring' }
 CELEnvironment >> function: aSignature cost: aCost do: aBlock [
 	"The cost is a number, or a block that gets the sizes of the arguments. In the block use only `+`, `*`, `min:` and `max:`: the sizes are ranges when the cost is estimated."
+
+	self function: aSignature cost: aCost size: nil do: aBlock
+]
+
+{ #category : 'declaring' }
+CELEnvironment >> function: aSignature cost: aCost size: aSize do: aBlock [
+	"As #function:cost:do:, with a second block that gets the sizes of the arguments too. It answers the largest size of the result, for the estimate of the cost of a rule."
 
 	| overload |
 	overload := CELSignatureReader readFunction: aSignature types: self typeNames.
 	overload
 		implementation: (CELBlockImplementation block: aBlock result: overload resultType);
-		cost: aCost.
+		cost: aCost;
+		size: aSize.
 	self addOverload: overload
 ]
 
@@ -259,6 +285,7 @@ CELEnvironment >> initialize [
 	functions := Dictionary new.
 	macros := OrderedCollection withAll: CELMacro standard.
 	limit := self class defaultLimit.
+	sizes := Dictionary new.
 	allowsOptionals := false.
 	self
 		library: CELStandardLibrary;
@@ -353,6 +380,19 @@ CELEnvironment >> removeMacros [
 CELEnvironment >> runWith: aDictionary [
 
 	^ CELRun of: self bindings: aDictionary limit: limit
+]
+
+{ #category : 'limits' }
+CELEnvironment >> sizeOf: aPath atMost: anInteger [
+	"Promise the size of a variable, or of what is inside of it, for the estimate of the cost: `user.roles` for a field, `user.roles.@items` for each element of the list, `@keys` and `@values` for a map."
+
+	sizes at: aPath put: anInteger
+]
+
+{ #category : 'limits' }
+CELEnvironment >> sizes [
+
+	^ sizes
 ]
 
 { #category : 'looking up' }

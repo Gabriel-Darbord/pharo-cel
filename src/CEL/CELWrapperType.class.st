@@ -55,6 +55,12 @@ CELWrapperType >> setWrapped: aType [
 	wrapped := aType
 ]
 
+{ #category : 'estimating' }
+CELWrapperType >> shapeWith: aHints [
+
+	^ wrapped shapeWith: aHints
+]
+
 { #category : 'converting' }
 CELWrapperType >> unwrapped [
 

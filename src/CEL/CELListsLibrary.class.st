@@ -53,10 +53,16 @@ CELListsLibrary >> comparisonCostOf: pairs type: aType [
 	^ (self sortCost: { pairs size }) * (largest // 10)
 ]
 
+{ #category : 'spending rules' }
+CELListsLibrary >> deepFlatteningCost: shapes [
+
+	^ shapes first weight
+]
+
 { #category : 'functions' }
 CELListsLibrary >> distinct: aCollection in: aRun [
 
-	<cel: 'list<~T>.distinct() -> list<~T>' cost: #firstPlusOneCost: size: #firstSizeOrLess:>
+	<cel: 'list<~T>.distinct() -> list<~T>' cost: #firstPlusOneCost: size: #firstSizeOrLess: spends: #distinctionCost:>
 	| distinct |
 	distinct := OrderedCollection new.
 	1 to: aCollection size do: [ :index |
@@ -67,10 +73,18 @@ CELListsLibrary >> distinct: aCollection in: aRun [
 	^ distinct asArray
 ]
 
+{ #category : 'spending rules' }
+CELListsLibrary >> distinctionCost: shapes [
+
+	| size |
+	size := shapes first size.
+	^ size * size * (shapes first elements equalityCost + 1)
+]
+
 { #category : 'functions' }
 CELListsLibrary >> flatten: aCollection depth: anInteger in: aRun [
 
-	<cel: 'list<dyn>.flatten(int) -> list<dyn>'>
+	<cel: 'list<dyn>.flatten(int) -> list<dyn>' cost: nil size: nil spends: #deepFlatteningCost:>
 	anInteger < 0 ifTrue: [ ^ self invalid: 'A list cannot be flattened to a negative depth' ].
 	^ Array streamContents: [ :stream |
 			  self
@@ -83,8 +97,27 @@ CELListsLibrary >> flatten: aCollection depth: anInteger in: aRun [
 { #category : 'functions' }
 CELListsLibrary >> flatten: aCollection in: aRun [
 
-	<cel: 'list<list<~T>>.flatten() -> list<~T>'>
+	<cel: 'list<list<~T>>.flatten() -> list<~T>' cost: nil size: #flattenedSize: spends: #flatteningCost:>
 	^ self flatten: aCollection depth: 1 in: aRun
+]
+
+{ #category : 'size rules' }
+CELListsLibrary >> flattenedSize: shapes [
+
+	^ CELRange from: 0 to: (shapes first size * (shapes first elements size max: 1)) largest
+]
+
+{ #category : 'spending rules' }
+CELListsLibrary >> flatteningCost: shapes [
+
+	^ shapes first size * (shapes first elements size + 1)
+]
+
+{ #category : 'spending rules' }
+CELListsLibrary >> keysComparisonCost: shapes [
+	"Only texts and bytes take longer to compare when they are longer."
+
+	^ (self sortCost: { shapes last size }) * shapes last elements equalityCost
 ]
 
 { #category : 'functions' }
@@ -102,28 +135,28 @@ CELListsLibrary >> list: aCollection from: start to: end [
 { #category : 'functions' }
 CELListsLibrary >> list: aCollection hasAll: anotherCollection in: aRun [
 
-	<cel: 'list<~T>.hasAll(list<~T>) -> bool' cost: #pairsCost:>
+	<cel: 'list<~T>.hasAll(list<~T>) -> bool' cost: #pairsCost: size: nil spends: #pairsOfElementsCost:>
 	^ self list: aCollection includesAll: anotherCollection in: aRun
 ]
 
 { #category : 'functions' }
 CELListsLibrary >> list: aCollection hasAny: anotherCollection in: aRun [
 
-	<cel: 'list<~T>.hasAny(list<~T>) -> bool' cost: #pairsCost:>
+	<cel: 'list<~T>.hasAny(list<~T>) -> bool' cost: #pairsCost: size: nil spends: #pairsOfElementsCost:>
 	^ self list: aCollection includesAny: anotherCollection in: aRun
 ]
 
 { #category : 'functions' }
 CELListsLibrary >> list: aCollection hasExactly: anotherCollection in: aRun [
 
-	<cel: 'list<~T>.hasExactly(list<~T>) -> bool' cost: #twicePairsCost:>
+	<cel: 'list<~T>.hasExactly(list<~T>) -> bool' cost: #twicePairsCost: size: nil spends: #twicePairsOfElementsCost:>
 	^ self list: aCollection hasSameElementsAs: anotherCollection in: aRun
 ]
 
 { #category : 'functions' }
 CELListsLibrary >> list: aCollection hasOnly: anotherCollection in: aRun [
 
-	<cel: 'list<~T>.hasOnly(list<~T>) -> bool' cost: #pairsCost:>
+	<cel: 'list<~T>.hasOnly(list<~T>) -> bool' cost: #pairsCost: size: nil spends: #pairsOfElementsCost:>
 	^ self list: anotherCollection includesAll: aCollection in: aRun
 ]
 
@@ -153,10 +186,27 @@ CELListsLibrary >> orderOf: aType [
 		   CELType duration } includes: aType) ifTrue: [ [ :value :other | value < other ] ]
 ]
 
+{ #category : 'spending rules' }
+CELListsLibrary >> rangeCost: shapes [
+	"The value counts, and not the size, which is that of a number."
+
+	| maximum |
+	maximum := self class maximumRange.
+	^ shapes first constant
+		  ifNil: [ CELRange from: 0 to: maximum ]
+		  ifNotNil: [ :number | CELRange exactly: ((number max: 0) min: maximum) ]
+]
+
+{ #category : 'size rules' }
+CELListsLibrary >> rangeSize: shapes [
+
+	^ self rangeCost: shapes
+]
+
 { #category : 'functions' }
 CELListsLibrary >> rangeTo: anInteger in: aRun [
 
-	<cel: 'lists.range(int) -> list<int>'>
+	<cel: 'lists.range(int) -> list<int>' cost: nil size: #rangeSize: spends: #rangeCost:>
 	(anInteger between: 0 and: self class maximumRange) ifFalse: [
 		^ self invalid: ('The size of a range must be from 0 to {1}' format: { self class maximumRange }) ].
 	aRun spend: anInteger.
@@ -174,14 +224,14 @@ CELListsLibrary >> reverseList: aCollection [
 CELListsLibrary >> sort: aCollection by: keys in: aRun [
 	"The macro `sortBy` calls me with the keys of the elements."
 
-	<cel: 'list<~T>.@sortByAssociatedKeys(list<int>) -> list<~T>' cost: #sortCost: size: #firstSize:>
-	<cel: 'list<~T>.@sortByAssociatedKeys(list<uint>) -> list<~T>' cost: #sortCost: size: #firstSize:>
-	<cel: 'list<~T>.@sortByAssociatedKeys(list<double>) -> list<~T>' cost: #sortCost: size: #firstSize:>
-	<cel: 'list<~T>.@sortByAssociatedKeys(list<bool>) -> list<~T>' cost: #sortCost: size: #firstSize:>
-	<cel: 'list<~T>.@sortByAssociatedKeys(list<duration>) -> list<~T>' cost: #sortCost: size: #firstSize:>
-	<cel: 'list<~T>.@sortByAssociatedKeys(list<timestamp>) -> list<~T>' cost: #sortCost: size: #firstSize:>
-	<cel: 'list<~T>.@sortByAssociatedKeys(list<string>) -> list<~T>' cost: #sortCost: size: #firstSize:>
-	<cel: 'list<~T>.@sortByAssociatedKeys(list<bytes>) -> list<~T>' cost: #sortCost: size: #firstSize:>
+	<cel: 'list<~T>.@sortByAssociatedKeys(list<int>) -> list<~T>' cost: #sortCost: size: #firstSize: spends: #keysComparisonCost:>
+	<cel: 'list<~T>.@sortByAssociatedKeys(list<uint>) -> list<~T>' cost: #sortCost: size: #firstSize: spends: #keysComparisonCost:>
+	<cel: 'list<~T>.@sortByAssociatedKeys(list<double>) -> list<~T>' cost: #sortCost: size: #firstSize: spends: #keysComparisonCost:>
+	<cel: 'list<~T>.@sortByAssociatedKeys(list<bool>) -> list<~T>' cost: #sortCost: size: #firstSize: spends: #keysComparisonCost:>
+	<cel: 'list<~T>.@sortByAssociatedKeys(list<duration>) -> list<~T>' cost: #sortCost: size: #firstSize: spends: #keysComparisonCost:>
+	<cel: 'list<~T>.@sortByAssociatedKeys(list<timestamp>) -> list<~T>' cost: #sortCost: size: #firstSize: spends: #keysComparisonCost:>
+	<cel: 'list<~T>.@sortByAssociatedKeys(list<string>) -> list<~T>' cost: #sortCost: size: #firstSize: spends: #keysComparisonCost:>
+	<cel: 'list<~T>.@sortByAssociatedKeys(list<bytes>) -> list<~T>' cost: #sortCost: size: #firstSize: spends: #keysComparisonCost:>
 	| pairs type isSmaller |
 	aCollection size = keys size ifFalse: [ ^ self invalid: 'A list needs as many keys as elements to be sorted' ].
 	keys ifEmpty: [ ^ #(  ) ].
@@ -198,14 +248,14 @@ CELListsLibrary >> sort: aCollection by: keys in: aRun [
 { #category : 'functions' }
 CELListsLibrary >> sort: aCollection in: aRun [
 
-	<cel: 'list<int>.sort() -> list<int>' cost: #sortCost: size: #firstSize:>
-	<cel: 'list<uint>.sort() -> list<uint>' cost: #sortCost: size: #firstSize:>
-	<cel: 'list<double>.sort() -> list<double>' cost: #sortCost: size: #firstSize:>
-	<cel: 'list<bool>.sort() -> list<bool>' cost: #sortCost: size: #firstSize:>
-	<cel: 'list<duration>.sort() -> list<duration>' cost: #sortCost: size: #firstSize:>
-	<cel: 'list<timestamp>.sort() -> list<timestamp>' cost: #sortCost: size: #firstSize:>
-	<cel: 'list<string>.sort() -> list<string>' cost: #sortCost: size: #firstSize:>
-	<cel: 'list<bytes>.sort() -> list<bytes>' cost: #sortCost: size: #firstSize:>
+	<cel: 'list<int>.sort() -> list<int>' cost: #sortCost: size: #firstSize: spends: #keysComparisonCost:>
+	<cel: 'list<uint>.sort() -> list<uint>' cost: #sortCost: size: #firstSize: spends: #keysComparisonCost:>
+	<cel: 'list<double>.sort() -> list<double>' cost: #sortCost: size: #firstSize: spends: #keysComparisonCost:>
+	<cel: 'list<bool>.sort() -> list<bool>' cost: #sortCost: size: #firstSize: spends: #keysComparisonCost:>
+	<cel: 'list<duration>.sort() -> list<duration>' cost: #sortCost: size: #firstSize: spends: #keysComparisonCost:>
+	<cel: 'list<timestamp>.sort() -> list<timestamp>' cost: #sortCost: size: #firstSize: spends: #keysComparisonCost:>
+	<cel: 'list<string>.sort() -> list<string>' cost: #sortCost: size: #firstSize: spends: #keysComparisonCost:>
+	<cel: 'list<bytes>.sort() -> list<bytes>' cost: #sortCost: size: #firstSize: spends: #keysComparisonCost:>
 	^ self sort: aCollection by: aCollection in: aRun
 ]
 

@@ -18,6 +18,15 @@ CELProgramImplementation >> doesSameAs: anImplementation [
 	^ self == anImplementation
 ]
 
+{ #category : 'estimating' }
+CELProgramImplementation >> estimatedSpendingFor: shapes [
+	"The arguments become objects of Pharo, and the result a value of the rule."
+
+	| result |
+	result := self shapeOfResult: resultType sizes: #(  ) parameters: #(  ) shapes: #(  ).
+	^ shapes inject: result readingCost into: [ :sum :shape | sum + shape weight ]
+]
+
 { #category : 'initialization' }
 CELProgramImplementation >> resultType: aType [
 
@@ -35,6 +44,13 @@ CELProgramImplementation >> selector [
 	"The message that I send, or nil."
 
 	^ nil
+]
+
+{ #category : 'estimating' }
+CELProgramImplementation >> shapeOfResult: aType sizes: sizes parameters: types shapes: shapes [
+	"Nobody can say what the program answers, but its type is checked."
+
+	^ CELParameterShapes new shapeOf: aType sizes: sizes
 ]
 
 { #category : 'evaluating' }

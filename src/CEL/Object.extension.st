@@ -74,6 +74,13 @@ Object >> celRangeIn: aRun [
 ]
 
 { #category : '*CEL' }
+Object >> celReadingCost [
+	"What it costs to read all of me once, as a key or to compare me. Only texts and bytes are long."
+
+	^ 0
+]
+
+{ #category : '*CEL' }
 Object >> celSize [
 	"The number of parts of me that an operation can have to look at."
 

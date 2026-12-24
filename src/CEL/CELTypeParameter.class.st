@@ -35,6 +35,12 @@ CELTypeParameter >> printOn: aStream [
 		<< name
 ]
 
+{ #category : 'estimating' }
+CELTypeParameter >> shapeWith: aHints [
+
+	^ CELUnknownShape hints: aHints
+]
+
 { #category : 'values' }
 CELTypeParameter >> valueOf: anObject named: aName in: aRun [
 

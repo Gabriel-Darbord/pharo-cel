@@ -54,22 +54,24 @@ CELConversionLibrary >> doubleFromNumber: aNumber [
 { #category : 'numbers' }
 CELConversionLibrary >> doubleFromString: aString [
 
-	<cel: 'double(string) -> double' cost: #textCost:>
+	<cel: 'double(string) -> double' cost: #conversionCost:>
 	^ (CELDoubleFormat read: aString) ifNil: [ self cannotConvert: aString to: CELType double ]
 ]
 
 { #category : 'time' }
 CELConversionLibrary >> durationFromString: aString [
 
-	<cel: 'duration(string) -> duration' cost: #textCost:>
+	<cel: 'duration(string) -> duration' cost: #conversionCost:>
 	^ (CELDurationFormat read: aString) ifNil: [ self cannotConvert: aString to: CELType duration ]
 ]
 
-{ #category : 'costs' }
-CELConversionLibrary >> encodedSize: sizes [
+{ #category : 'size rules' }
+CELConversionLibrary >> encodedSize: shapes [
 	"One character needs one to four bytes."
 
-	^ CELRange from: sizes first smallest to: sizes first largest * 4
+	| size |
+	size := shapes first size.
+	^ CELRange from: size smallest to: size largest * 4
 ]
 
 { #category : 'numbers' }
@@ -120,8 +122,8 @@ CELConversionLibrary >> intFromUint: anUnsigned [
 	^ anUnsigned value checkedAsCELInt
 ]
 
-{ #category : 'costs' }
-CELConversionLibrary >> numberSize: sizes [
+{ #category : 'size rules' }
+CELConversionLibrary >> numberSize: shapes [
 	"No number, boolean or time needs more characters."
 
 	^ CELRange from: 1 to: 40
@@ -140,8 +142,8 @@ CELConversionLibrary >> same: aValue [
 	<cel: 'uint(uint) -> uint'>
 	<cel: 'double(double) -> double'>
 	<cel: 'bool(bool) -> bool'>
-	<cel: 'string(string) -> string'>
-	<cel: 'bytes(bytes) -> bytes'>
+	<cel: 'string(string) -> string' cost: nil size: #firstSize:>
+	<cel: 'bytes(bytes) -> bytes' cost: nil size: #firstSize:>
 	<cel: 'timestamp(timestamp) -> timestamp'>
 	<cel: 'duration(duration) -> duration'>
 	<cel: 'dyn(~A) -> dyn'>
@@ -165,14 +167,14 @@ CELConversionLibrary >> stringFromBytes: aByteArray [
 { #category : 'texts' }
 CELConversionLibrary >> stringFromDouble: aFloat [
 
-	<cel: 'string(double) -> string' cost: #one: size: #numberSize:>
+	<cel: 'string(double) -> string' cost: #conversionCost: size: #numberSize:>
 	^ CELDoubleFormat textOf: aFloat
 ]
 
 { #category : 'texts' }
 CELConversionLibrary >> stringFromDuration: aDuration [
 
-	<cel: 'string(duration) -> string' cost: #one: size: #numberSize:>
+	<cel: 'string(duration) -> string' cost: #conversionCost: size: #numberSize:>
 	^ CELDurationFormat textOf: aDuration
 ]
 
@@ -187,7 +189,7 @@ CELConversionLibrary >> stringFromInteger: aNumber [
 { #category : 'texts' }
 CELConversionLibrary >> stringFromTimestamp: aDateAndTime [
 
-	<cel: 'string(timestamp) -> string' cost: #one: size: #numberSize:>
+	<cel: 'string(timestamp) -> string' cost: #conversionCost: size: #numberSize:>
 	^ CELTimestampFormat textOf: aDateAndTime
 ]
 
@@ -201,7 +203,7 @@ CELConversionLibrary >> timestampFromInt: anInteger [
 { #category : 'time' }
 CELConversionLibrary >> timestampFromString: aString [
 
-	<cel: 'timestamp(string) -> timestamp' cost: #textCost:>
+	<cel: 'timestamp(string) -> timestamp' cost: #conversionCost:>
 	^ (CELTimestampFormat read: aString) ifNil: [ self cannotConvert: aString to: CELType timestamp ]
 ]
 
