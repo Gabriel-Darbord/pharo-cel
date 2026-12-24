@@ -1,0 +1,64 @@
+"
+I make a list, as in `[1, 2, 3]`. An element after a question mark, as in `[?x]`, is an optional value: when it is empty, the list has no such element.
+"
+Class {
+	#name : 'CELListNode',
+	#superclass : 'CELNode',
+	#instVars : [
+		'elements',
+		'optionalIndexes'
+	],
+	#category : 'CEL-Tree',
+	#package : 'CEL',
+	#tag : 'Tree'
+}
+
+{ #category : 'visiting' }
+CELListNode >> acceptVisitor: aVisitor [
+
+	^ aVisitor visitList: self
+]
+
+{ #category : 'accessing' }
+CELListNode >> children [
+
+	^ elements
+]
+
+{ #category : 'accessing' }
+CELListNode >> elements [
+
+	^ elements
+]
+
+{ #category : 'accessing' }
+CELListNode >> elements: anObject [
+
+	elements := anObject
+]
+
+{ #category : 'initialization' }
+CELListNode >> initialize [
+
+	super initialize.
+	elements := #(  ).
+	optionalIndexes := #(  )
+]
+
+{ #category : 'testing' }
+CELListNode >> isOptionalAt: anInteger [
+
+	^ optionalIndexes includes: anInteger
+]
+
+{ #category : 'accessing' }
+CELListNode >> optionalIndexes [
+
+	^ optionalIndexes
+]
+
+{ #category : 'accessing' }
+CELListNode >> optionalIndexes: anObject [
+
+	optionalIndexes := anObject
+]
