@@ -13,6 +13,15 @@ Integer >> asCELValueIn: aRun [
 ]
 
 { #category : '*CEL' }
+Integer >> celJSONIn: aRun [
+	"A number of JSON is a double, and a larger integer would lose digits in it. So Protobuf writes that one as a text."
+
+	^ self abs < (1 bitShift: 53)
+		  ifTrue: [ self asFloat ]
+		  ifFalse: [ self printString ]
+]
+
+{ #category : '*CEL' }
 Integer >> celKey [
 
 	^ self

@@ -13,6 +13,12 @@ UndefinedObject >> celIsZero [
 ]
 
 { #category : '*CEL' }
+UndefinedObject >> celJSONIn: aRun [
+
+	^ self
+]
+
+{ #category : '*CEL' }
 UndefinedObject >> celPrintOn: aStream [
 
 	aStream << 'null'

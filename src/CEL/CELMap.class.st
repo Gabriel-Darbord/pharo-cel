@@ -80,6 +80,20 @@ CELMap >> celIsZero [
 	^ self size = 0
 ]
 
+{ #category : 'converting' }
+CELMap >> celJSONIn: aRun [
+	"In JSON only a text can be a key."
+
+	| keys values |
+	keys := self keysIn: aRun.
+	keys detect: [ :key | key celType ~~ CELType string ] ifFound: [ :key |
+			^ CELFailure kind: #typeMismatch message: ('A key of JSON is a string, and not "{1}"' format: { key celType runtimeName }) ].
+	values := (keys collect: [ :key | self at: key in: aRun ifAbsent: [ nil ] ]) celJSONIn: aRun.
+	^ values isCELValue
+		  ifTrue: [ CELEntriesMap keys: keys values: values ifRepeated: [  ] ]
+		  ifFalse: [ values ]
+]
+
 { #category : 'values' }
 CELMap >> celOptionalFieldAt: aName in: aRun [
 

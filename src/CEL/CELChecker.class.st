@@ -395,7 +395,21 @@ CELChecker >> visitSelect: aNode [
 { #category : 'visiting' }
 CELChecker >> visitStruct: aNode [
 
-	self signalUndeclared: aNode typeName at: aNode
+	| message |
+	message := environment messageNamed: aNode typeName.
+	message ifNil: [ self signalUndeclared: aNode typeName at: aNode ].
+	aNode entries do: [ :entry |
+			| type |
+			type := message typeOfField: entry key.
+			type ifNil: [
+					self
+						signal: ('The message "{1}" has no field "{2}"' format: {
+									 message name.
+									 entry key })
+						at: aNode ].
+			self check: (self visitElement: entry value isOptional: entry isOptional) is: type at: entry value ].
+	aNode reference: message.
+	^ message type
 ]
 
 { #category : 'scope' }

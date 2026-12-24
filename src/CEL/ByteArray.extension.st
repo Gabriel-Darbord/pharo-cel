@@ -21,6 +21,13 @@ ByteArray >> celEquals: aValue in: aRun [
 ]
 
 { #category : '*CEL' }
+ByteArray >> celJSONIn: aRun [
+
+	aRun spend: self celReadingCost.
+	^ self base64Encoded
+]
+
+{ #category : '*CEL' }
 ByteArray >> celPrintOn: aStream [
 
 	aStream << 'b"'.

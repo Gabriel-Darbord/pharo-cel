@@ -28,6 +28,12 @@ DateAndTime >> celIsZero [
 ]
 
 { #category : '*CEL' }
+DateAndTime >> celJSONIn: aRun [
+
+	^ CELTimestampFormat textOf: self
+]
+
+{ #category : '*CEL' }
 DateAndTime >> celType [
 
 	^ CELType timestamp

@@ -21,6 +21,12 @@ Class {
 }
 
 { #category : 'instance creation' }
+CELEntriesMap class >> empty [
+
+	^ self keys: #(  ) values: #(  ) ifRepeated: [  ]
+]
+
+{ #category : 'instance creation' }
 CELEntriesMap class >> keys: keys values: values ifRepeated: aBlock [
 	"The keys are values of CEL that can be keys. If two of them are the same key, answer the value of the block."
 

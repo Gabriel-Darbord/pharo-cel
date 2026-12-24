@@ -368,8 +368,13 @@ CELCostEstimator >> visitSelect: aNode [
 
 { #category : 'visiting' }
 CELCostEstimator >> visitStruct: aNode [
+	"A message that holds JSON reads all of the value. This costs less than to write it as a text."
 
-	^ CELUnknownShape new
+	| shapes |
+	self add: 40.
+	shapes := aNode entries collect: [ :entry | self visit: entry value isOptional: entry isOptional ].
+	shapes do: [ :shape | self add: (shape zeroTo: shape textCost) ].
+	^ aNode reference shapeWith: shapes
 ]
 
 { #category : 'private' }

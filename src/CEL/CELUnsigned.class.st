@@ -75,6 +75,12 @@ CELUnsigned >> celIsZero [
 	^ value = 0
 ]
 
+{ #category : 'converting' }
+CELUnsigned >> celJSONIn: aRun [
+
+	^ value celJSONIn: aRun
+]
+
 { #category : 'values' }
 CELUnsigned >> celKey [
 

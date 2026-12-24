@@ -14,6 +14,7 @@ import (
 	"strings"
 
 	"github.com/bufbuild/protocompile"
+	"go.yaml.in/yaml/v3"
 	"google.golang.org/protobuf/encoding/protojson"
 	"google.golang.org/protobuf/encoding/prototext"
 	"google.golang.org/protobuf/reflect/protoreflect"
@@ -22,6 +23,7 @@ import (
 const (
 	simpleProto = "cel/expr/conformance/test/simple.proto"
 	envProto    = "cel/expr/conformance/test/env/suite.proto"
+	envSuite    = "cel.expr.conformance.test.env.TestSuite"
 )
 
 func main() {
@@ -66,6 +68,11 @@ func main() {
 			if err != nil {
 				log.Fatalf("%s: %v", path, err)
 			}
+			if name == envSuite {
+				if raw, err = withReadEnvironments(raw); err != nil {
+					log.Fatalf("%s: %v", path, err)
+				}
+			}
 			// protojson varies its white space on purpose; this one does not.
 			var indented bytes.Buffer
 			if err := json.Indent(&indented, raw, "", " "); err != nil {
@@ -79,5 +86,39 @@ func main() {
 		}
 	}
 	convert("tests/simple/testdata/*.textproto", "cel.expr.conformance.test.SimpleTestFile")
-	convert("tests/env/testdata/*.textproto", "cel.expr.conformance.test.env.TestSuite")
+	convert("tests/env/testdata/*.textproto", envSuite)
+}
+
+// withReadEnvironments adds what each environment written in YAML says, as
+// JSON: "env" beside "env_yaml", and "exported_env" beside "exported_env_yaml".
+// A text that is not correct YAML gets nothing.
+func withReadEnvironments(raw []byte) ([]byte, error) {
+	var suite any
+	if err := json.Unmarshal(raw, &suite); err != nil {
+		return nil, err
+	}
+	addEnvironments(suite)
+	return json.Marshal(suite)
+}
+
+func addEnvironments(node any) {
+	switch value := node.(type) {
+	case []any:
+		for _, element := range value {
+			addEnvironments(element)
+		}
+	case map[string]any:
+		for _, name := range []string{"env", "exported_env"} {
+			text, found := value[name+"_yaml"].(string)
+			var read any
+			if found && yaml.Unmarshal([]byte(text), &read) == nil {
+				value[name] = read
+			}
+		}
+		for name, element := range value {
+			if name != "env" && name != "exported_env" {
+				addEnvironments(element)
+			}
+		}
+	}
 }

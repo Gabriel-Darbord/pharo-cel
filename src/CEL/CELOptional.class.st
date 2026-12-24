@@ -89,6 +89,13 @@ CELOptional >> celHasFieldAt: aName in: aRun [
 	^ isPresent and: [ value celHasFieldAt: aName in: aRun ]
 ]
 
+{ #category : 'converting' }
+CELOptional >> celJSONIn: aRun [
+	"An optional value that is not there is `null`."
+
+	^ self ifPresent: [ :value | value celJSONIn: aRun ] ifNone: [ nil ]
+]
+
 { #category : 'values' }
 CELOptional >> celType [
 

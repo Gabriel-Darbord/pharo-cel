@@ -13,6 +13,12 @@ Float >> asCELValueIn: aRun [
 ]
 
 { #category : '*CEL' }
+Float >> celJSONIn: aRun [
+
+	^ self
+]
+
+{ #category : '*CEL' }
 Float >> celKey [
 	"The key 1.0 is the key 1."
 

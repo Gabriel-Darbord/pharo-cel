@@ -68,11 +68,15 @@ CELEnvironment class >> forgetTypeConstants [
 
 { #category : 'accessing' }
 CELEnvironment class >> typeConstants [
-	"The names of types that every rule can use, as in `type(x) == int`."
+	"The names of types that every rule can use, as in `type(x) == int`. The last name is the only value of an enumeration of Protobuf, whose values are integers."
 
 	^ typeConstants ifNil: [
 			  typeConstants := (#( 'bool' 'int' 'uint' 'double' 'string' 'bytes' 'list' 'map' 'type' 'null_type' 'google.protobuf.Timestamp'
-			                       'google.protobuf.Duration' ) collect: [ :typeName | typeName -> (self constantForType: typeName) ]) asDictionary ]
+			                       'google.protobuf.Duration' ) collect: [ :typeName | typeName -> (self constantForType: typeName) ]) asDictionary.
+			  typeConstants
+				  at: 'google.protobuf.NullValue.NULL_VALUE'
+				  put: (CELConstant named: 'google.protobuf.NullValue.NULL_VALUE' type: CELType int value: 0).
+			  typeConstants ]
 ]
 
 { #category : 'initialization' }
@@ -342,6 +346,14 @@ CELEnvironment >> linkObjectTypes [
 CELEnvironment >> macro: aMacro [
 
 	macros addFirst: aMacro
+]
+
+{ #category : 'accessing' }
+CELEnvironment >> messageNamed: aName [
+	"Answer the CELMessageType that the name in a rule stands for, or nil."
+
+	(self candidatesFor: aName) do: [ :name | (CELMessageType named: name) ifNotNil: [ :message | ^ message ] ].
+	^ nil
 ]
 
 { #category : 'private' }

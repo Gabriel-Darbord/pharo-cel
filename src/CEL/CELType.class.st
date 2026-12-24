@@ -128,6 +128,7 @@ CELType class >> initialize [
 		standard: #( 'UInt64Value' 'UInt32Value' ) of: Uint.
 	"These remember the types that were there before."
 	CELLibrary reset.
+	CELMessageType reset.
 	CELEnvironment forgetTypeConstants
 ]
 

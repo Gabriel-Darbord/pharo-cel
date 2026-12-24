@@ -41,6 +41,14 @@ CELFailure class >> noField: aName in: aType [
 				   aName })
 ]
 
+{ #category : 'instance creation' }
+CELFailure class >> noField: aName inMessage: aMessageName [
+
+	^ self kind: #noSuchField message: ('The message "{1}" has no field "{2}"' format: {
+				   aMessageName.
+				   aName })
+]
+
 { #category : 'instance creation - kinds' }
 CELFailure class >> noFieldsIn: aType [
 

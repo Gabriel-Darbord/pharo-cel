@@ -393,7 +393,18 @@ CELPlanner >> visitSelect: aNode [
 { #category : 'visiting' }
 CELPlanner >> visitStruct: aNode [
 
-	^ self failure: (self undeclared: aNode typeName) at: aNode
+	| message entries |
+	message := environment messageNamed: aNode typeName.
+	message ifNil: [ ^ self failure: (self undeclared: aNode typeName) at: aNode ].
+	entries := aNode entries.
+	^ self
+		  place: (CELMessageStep new
+				   message: message;
+				   fields: (entries collect: [ :entry | entry key ]);
+				   values: (entries collect: [ :entry | self visit: entry value ]);
+				   optionalIndexes: ((1 to: entries size) select: [ :index | (entries at: index) isOptional ]);
+				   yourself)
+		  at: aNode
 ]
 
 { #category : 'private - scope' }

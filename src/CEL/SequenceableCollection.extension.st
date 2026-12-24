@@ -50,6 +50,19 @@ SequenceableCollection >> celIsZero [
 ]
 
 { #category : '*CEL' }
+SequenceableCollection >> celJSONIn: aRun [
+
+	aRun spend: self size.
+	^ Array new: self size streamContents: [ :stream |
+			  1 to: self size do: [ :index |
+					  | element |
+					  element := self celElementAt: index in: aRun.
+					  element isCELValue ifTrue: [ element := element celJSONIn: aRun ].
+					  element isCELValue ifFalse: [ ^ element ].
+					  stream nextPut: element ] ]
+]
+
+{ #category : '*CEL' }
 SequenceableCollection >> celPrintOn: aStream [
 
 	aStream << '['.

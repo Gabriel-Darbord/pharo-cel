@@ -28,6 +28,12 @@ String >> celEquals: aValue in: aRun [
 ]
 
 { #category : '*CEL' }
+String >> celJSONIn: aRun [
+
+	^ self
+]
+
+{ #category : '*CEL' }
 String >> celKey [
 
 	^ self

@@ -47,6 +47,13 @@ Object >> celIsZero [
 ]
 
 { #category : '*CEL' }
+Object >> celJSONIn: aRun [
+	"Answer me as a value of JSON, for the messages of Protobuf that hold JSON. Most objects have no such form."
+
+	^ CELFailure kind: #typeMismatch message: ('The type "{1}" has no form in JSON' format: { self celType runtimeName })
+]
+
+{ #category : '*CEL' }
 Object >> celKey [
 	"Answer me in the form that the keys of a map have, or nil if I cannot be a key."
 

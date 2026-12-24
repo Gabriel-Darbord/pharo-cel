@@ -19,6 +19,12 @@ Boolean >> celIsZero [
 ]
 
 { #category : '*CEL' }
+Boolean >> celJSONIn: aRun [
+
+	^ self
+]
+
+{ #category : '*CEL' }
 Boolean >> celKey [
 
 	^ self

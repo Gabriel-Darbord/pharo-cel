@@ -27,6 +27,12 @@ Duration >> celIsZero [
 ]
 
 { #category : '*CEL' }
+Duration >> celJSONIn: aRun [
+
+	^ CELDurationFormat textOf: self
+]
+
+{ #category : '*CEL' }
 Duration >> celType [
 
 	^ CELType duration

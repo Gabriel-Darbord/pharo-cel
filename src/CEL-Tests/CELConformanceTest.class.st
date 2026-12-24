@@ -35,9 +35,21 @@ CELConformanceTest >> testBlockExtension [
 ]
 
 { #category : 'tests' }
+CELConformanceTest >> testComparisons [
+
+	self assertAllPassIn: 'comparisons'
+]
+
+{ #category : 'tests' }
 CELConformanceTest >> testConversions [
 
 	self assertAllPassIn: 'conversions'
+]
+
+{ #category : 'tests' }
+CELConformanceTest >> testDynamic [
+
+	self assertAllPassIn: 'dynamic'
 ]
 
 { #category : 'tests' }
@@ -137,15 +149,33 @@ CELConformanceTest >> testPlumbing [
 ]
 
 { #category : 'tests' }
+CELConformanceTest >> testProto2 [
+
+	self assertAllPassIn: 'proto2'
+]
+
+{ #category : 'tests' }
 CELConformanceTest >> testProto2Extension [
 
 	self assertAllPassIn: 'proto2_ext'
 ]
 
 { #category : 'tests' }
+CELConformanceTest >> testProto3 [
+
+	self assertAllPassIn: 'proto3'
+]
+
+{ #category : 'tests' }
 CELConformanceTest >> testRegexExtension [
 
 	self assertAllPassIn: 'regex_ext'
+]
+
+{ #category : 'tests' }
+CELConformanceTest >> testSetsExtension [
+
+	self assertAllPassIn: 'sets_ext'
 ]
 
 { #category : 'tests' }
@@ -170,4 +200,10 @@ CELConformanceTest >> testTimestamps [
 CELConformanceTest >> testTypeDeduction [
 
 	self assertAllPassIn: 'type_deduction'
+]
+
+{ #category : 'tests' }
+CELConformanceTest >> testWrappers [
+
+	self assertAllPassIn: 'wrappers'
 ]
