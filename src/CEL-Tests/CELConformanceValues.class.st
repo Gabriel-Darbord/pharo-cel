@@ -115,6 +115,7 @@ CELConformanceValues class >> typeFrom: aDictionary [
 			kind = 'map_type' ifTrue: [
 				^ CELType mapFrom: (self typeFrom: (value at: 'key_type')) to: (self typeFrom: (value at: 'value_type')) ].
 			kind = 'type' ifTrue: [ ^ CELType typeOf: (self typeFrom: value) ].
+			kind = 'type_param' ifTrue: [ ^ CELType parameter: value ].
 			kind = 'abstract_type' ifTrue: [ ^ self abstractTypeFrom: value ] ].
 	^ CELConformanceUnsupported signal: aDictionary printString
 ]

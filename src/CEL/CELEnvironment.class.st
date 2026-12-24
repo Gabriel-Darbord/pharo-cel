@@ -120,8 +120,12 @@ CELEnvironment >> candidatesFor: aName [
 
 { #category : 'compiling' }
 CELEnvironment >> compile: aString [
+	"Answer a rule, after a check of its types. Signal a CELCompilationError if the text cannot become one."
 
-	^ self compileUnchecked: aString
+	| node |
+	node := self parse: aString.
+	(CELChecker for: self source: aString) check: node.
+	^ CELRule source: aString node: node environment: self
 ]
 
 { #category : 'compiling' }

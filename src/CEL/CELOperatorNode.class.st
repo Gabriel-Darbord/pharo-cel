@@ -42,6 +42,12 @@ CELOperatorNode >> acceptVisitor: aVisitor [
 	^ aVisitor visitOperator: self
 ]
 
+{ #category : 'accessing' }
+CELOperatorNode >> functionSign [
+
+	^ self operator
+]
+
 { #category : 'testing' }
 CELOperatorNode >> isUnary [
 

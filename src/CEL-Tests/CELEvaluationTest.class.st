@@ -131,12 +131,9 @@ CELEvaluationTest >> testLongestNameWins [
 { #category : 'tests - comparing' }
 CELEvaluationTest >> testNumbersOfDifferentTypes [
 
-	#( '1 == 1.0' '1u == 1' '1.0 == 1u' 'dyn(1) < 1.5' 'dyn(2u) > 1' '1 in [1.0]' '{1: "a"}[1u] == "a"' '{1: 2} == {1.0: 2u}'
-	   '-0.0 == 0' )
-		reject: [ :text | text includesSubstring: '{1.0' ]
-		thenDo: [ :text | self assert: (self resultOf: text with: #(  )) equals: true ].
-	#( '0.0 / 0.0 == 0.0 / 0.0' '1 == "1"' '[1] == [2]' 'null == false' ) do: [ :text |
-		self assert: (self resultOf: text with: #(  )) equals: false ]
+	#( '1 == 1.0' '1u == 1' '1.0 == 1u' 'dyn(1) < 1.5' 'dyn(2u) > 1' '1 in [1.0]' '{1: "a"}[1u] == "a"' '[1] == [1.0]' '{1: 2} == {1u: 2.0}' '-0.0 == 0' )
+		do: [ :text | self assert: text gives: true ].
+	#( '0.0 / 0.0 == 0.0 / 0.0' '1 == "1"' '[1] == [2]' 'null == false' ) do: [ :text | self assert: text gives: false ]
 ]
 
 { #category : 'tests - values' }

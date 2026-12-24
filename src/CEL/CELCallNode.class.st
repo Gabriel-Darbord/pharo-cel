@@ -58,6 +58,13 @@ CELCallNode >> function: anObject [
 ]
 
 { #category : 'accessing' }
+CELCallNode >> functionSign [
+	"The name of my function as somebody writes it."
+
+	^ function
+]
+
+{ #category : 'accessing' }
 CELCallNode >> overloads [
 
 	^ overloads

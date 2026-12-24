@@ -20,6 +20,12 @@ CELIndexNode >> acceptVisitor: aVisitor [
 ]
 
 { #category : 'accessing' }
+CELIndexNode >> functionSign [
+
+	^ '[]'
+]
+
+{ #category : 'accessing' }
 CELIndexNode >> index [
 
 	^ arguments second

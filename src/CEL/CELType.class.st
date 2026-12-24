@@ -241,7 +241,9 @@ CELType class >> type [
 
 { #category : 'instance creation' }
 CELType class >> typeOf: aType [
+	"The type of the type itself, as in `type(x)`."
 
+	aType isDyn ifTrue: [ ^ Type ].
 	^ CELType named: 'type' parameters: { aType }
 ]
 
@@ -375,6 +377,12 @@ CELType >> isMap [
 ]
 
 { #category : 'testing' }
+CELType >> isNull [
+
+	^ self == Null
+]
+
+{ #category : 'testing' }
 CELType >> isNullable [
 	"Whether a variable of this type can hold null."
 
@@ -402,6 +410,12 @@ CELType >> isType [
 
 { #category : 'testing' }
 CELType >> isTypeParameter [
+
+	^ false
+]
+
+{ #category : 'testing' }
+CELType >> isTypeVariable [
 
 	^ false
 ]
