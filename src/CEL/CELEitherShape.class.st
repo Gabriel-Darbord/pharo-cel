@@ -2,7 +2,7 @@
 I am the shape of a value that is one of several different things, such as an element of `[1, ""a""]`.
 
 ```smalltalk
-CELSingleShape new or: (CELTextShape size: (CELRange from: 1 to: 1))
+(CELSingleShape new or: (CELTextShape size: (CELRange from: 0 to: 50))) equalityCost ""0 to 5.0""
 ```
 "
 Class {

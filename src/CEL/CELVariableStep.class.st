@@ -1,5 +1,9 @@
 "
 I answer the value of a variable of the program.
+
+```smalltalk
+(CELEnvironment new variable: 'x' type: 'int'; compile: 'x') step class ""CELVariableStep""
+```
 "
 Class {
 	#name : 'CELVariableStep',

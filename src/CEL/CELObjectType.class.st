@@ -3,7 +3,7 @@ I am the type of the objects of one class of your program. I have the fields tha
 
 A class can declare them itself, with pragmas in its methods:
 
-```smalltalk
+```
 Person >> age
 	<celField: 'int'>
 	^ age
@@ -20,7 +20,7 @@ Person >> canEdit: aDocument
 The program can also declare them for a class that it does not own:
 
 ```smalltalk
-CELEnvironment new
+rule := CELEnvironment new
 	declare: Point with: [ :type |
 		type
 			field: 'x' type: 'int';
@@ -28,6 +28,7 @@ CELEnvironment new
 			method: 'plus(Point) -> Point' do: [ :point :other | point + other ] ];
 	variable: 'p' type: Point;
 	compile: 'p.plus(p).x > 4'.
+rule valueWith: { 'p' -> (3 @ 4) } ""true""
 ```
 
 The objects of a subclass have me as their type too, unless their own class was declared.
@@ -311,7 +312,7 @@ CELObjectType >> typeOfField: aName [
 	^ (self fieldNamed: aName) ifNotNil: [ :field | field type ]
 ]
 
-{ #category : 'evaluating' }
+{ #category : 'values' }
 CELObjectType >> valueOf: anObject named: aName in: aRun [
 	"Nearly all objects are of the class itself, so that needs no search."
 

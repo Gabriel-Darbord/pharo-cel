@@ -15,6 +15,13 @@ Object >> asPharoValueIn: aRun [
 ]
 
 { #category : '*CEL' }
+Object >> celDescribeWith: aDescriber [
+	"Write me for somebody who reads why a rule gave its result."
+
+	aDescriber writeLiteral: self
+]
+
+{ #category : '*CEL' }
 Object >> celEquals: aValue in: aRun [
 
 	^ self celType == aValue celType and: [ self = aValue ]

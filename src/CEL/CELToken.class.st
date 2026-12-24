@@ -6,6 +6,10 @@ I am one word of an expression, with the place where it stands in the text. My k
 - `#literal`: a number, a string or bytes. My value is what it stands for. A whole number has the kind `#integer` or `#unsigned`, and its limits are not checked yet: only the parser knows whether a minus sign comes before it.
 - `#operator`: an operator, a bracket or another sign, and also the words `in`, `true`, `false` and `null`.
 - `#end`: the end of the text.
+
+```smalltalk
+((CELScanner on: 'age') next) kind ""#identifier""
+```
 "
 Class {
 	#name : 'CELToken',

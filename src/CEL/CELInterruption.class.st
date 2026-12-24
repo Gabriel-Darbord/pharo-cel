@@ -1,5 +1,11 @@
 "
 I stop a rule at once, wherever it is. No operator of the rule can hide me, as `||` hides an error. My result is the CELFailure or the CELUnknown that the rule gives.
+
+```smalltalk
+(CELEnvironment new
+	 limit: 3;
+	 compile: '[1, 2, 3].size() > 2 || true') valueWith: {  } ""CELLimitExceeded: The rule costs more than 3""
+```
 "
 Class {
 	#name : 'CELInterruption',

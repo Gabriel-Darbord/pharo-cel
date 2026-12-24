@@ -1,5 +1,9 @@
 "
 I am a name whose value is always the same, such as the name of a type.
+
+```smalltalk
+(CELConstant named: 'limit' type: CELType int value: 3) value ""3""
+```
 "
 Class {
 	#name : 'CELConstant',

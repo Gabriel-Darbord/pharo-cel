@@ -1,5 +1,9 @@
 "
 I keep the regular expressions that a rule used last, because most rules use the same ones each time. Several processes can ask me at the same time.
+
+```smalltalk
+(CELRegexCache new regexFor: 'a+') matches: 'caat' ""true""
+```
 "
 Class {
 	#name : 'CELRegexCache',

@@ -1,5 +1,9 @@
 "
 I match one character of my set.
+
+```smalltalk
+(CELRegexParser new parse: '[a-z]') parts first class ""CELRegexCharacters""
+```
 "
 Class {
 	#name : 'CELRegexCharacters',

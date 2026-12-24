@@ -1,5 +1,9 @@
 "
 I go on only if the place in the text is right.
+
+```smalltalk
+(CELRegex on: '^') start next class ""CELRegexAssertionInstruction""
+```
 "
 Class {
 	#name : 'CELRegexAssertionInstruction',

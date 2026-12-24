@@ -14,6 +14,12 @@ SequenceableCollection >> asCELValueIn: aRun [
 ]
 
 { #category : '*CEL' }
+SequenceableCollection >> celDescribeWith: aDescriber [
+
+	aDescriber writeList: self
+]
+
+{ #category : '*CEL' }
 SequenceableCollection >> celElementAt: anInteger in: aRun [
 
 	^ (self at: anInteger) asCELValueIn: aRun

@@ -14,6 +14,12 @@ String >> asCELTypeIn: anEnvironment [
 ]
 
 { #category : '*CEL' }
+String >> celDescribeWith: aDescriber [
+
+	aDescriber writeText: self
+]
+
+{ #category : '*CEL' }
 String >> celEquals: aValue in: aRun [
 
 	(aValue celType == CELType string and: [ aValue size = self size ]) ifFalse: [ ^ false ].

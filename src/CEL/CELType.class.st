@@ -335,6 +335,13 @@ CELType >> convertPartsOf: aValue named: aName in: aRun [
 ]
 
 { #category : 'accessing' }
+CELType >> fields [
+	"What a rule can read of my values with a dot, as CELFields. Only the objects of the program have some that are known."
+
+	^ #(  )
+]
+
+{ #category : 'accessing' }
 CELType >> first [
 
 	^ parameters first

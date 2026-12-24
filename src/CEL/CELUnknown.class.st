@@ -34,6 +34,12 @@ CELUnknown class >> names: aCollection [
 	^ self new setNames: aCollection
 ]
 
+{ #category : 'writing' }
+CELUnknown >> celDescribeWith: aDescriber [
+
+	aDescriber write: 'not known, because of ' , (', ' join: names)
+]
+
 { #category : 'converting' }
 CELUnknown >> celPharoValue [
 

@@ -132,6 +132,18 @@ CELLimitTest >> testExpensiveRulesAreStopped [
 ]
 
 { #category : 'tests' }
+CELLimitTest >> testLimitErrorSaysTheLimit [
+
+	self
+		should: [ (CELEnvironment new
+				   limit: 3;
+				   compile: '[1, 2].size() > 2') valueWith: {  } ]
+		raise: CELLimitExceeded
+		whoseDescriptionIncludes: 'The rule costs more than 3'
+		description: 'The message has the limit'
+]
+
+{ #category : 'tests' }
 CELLimitTest >> testLimitHoldsForEachEvaluation [
 
 	| rule |

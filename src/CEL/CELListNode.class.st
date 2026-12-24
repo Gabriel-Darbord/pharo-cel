@@ -1,5 +1,9 @@
 "
 I make a list, as in `[1, 2, 3]`. An element after a question mark, as in `[?x]`, is an optional value: when it is empty, the list has no such element.
+
+```smalltalk
+(CELEnvironment extended parse: '[1, 2, 3]') elements size ""3""
+```
 "
 Class {
 	#name : 'CELListNode',
@@ -55,6 +59,12 @@ CELListNode >> initialize [
 	super initialize.
 	elements := #(  ).
 	optionalIndexes := #(  )
+]
+
+{ #category : 'testing' }
+CELListNode >> isMadeOfLiterals [
+
+	^ self children allSatisfy: [ :each | each isMadeOfLiterals ]
 ]
 
 { #category : 'testing' }

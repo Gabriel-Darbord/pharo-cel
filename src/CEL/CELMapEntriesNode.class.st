@@ -1,5 +1,9 @@
 "
 I make a map, for the macros `transformMap` and `transformMapEntry`. My transform gives the new value of each key, or, when I give an entry, a map that I add to the result.
+
+```smalltalk
+(CELEnvironment extended parse: '{""a"": 1}.transformMap(k, v, v + 1)') transform ""v + 1""
+```
 "
 Class {
 	#name : 'CELMapEntriesNode',

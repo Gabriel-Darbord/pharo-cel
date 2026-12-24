@@ -1,5 +1,9 @@
 "
 I run an overload by sending a message to the library that declares it. The method gets the values as CEL has them, and answers one. If it has one argument more than the function, that is the CELRun.
+
+```smalltalk
+(CELMethodImplementation library: CELStringsLibrary new selector: #trim:) valueWithArguments: #( ' a ' ) in: nil ""'a'""
+```
 "
 Class {
 	#name : 'CELMethodImplementation',

@@ -1,5 +1,9 @@
 "
 I am the macro `cel.bind(x, value, body)`: I give a name to a value, to use it several times and compute it once.
+
+```smalltalk
+(CELEnvironment extended parse: 'cel.bind(x, 1 + 1, x * x)') body ""x * x""
+```
 "
 Class {
 	#name : 'CELBindNode',

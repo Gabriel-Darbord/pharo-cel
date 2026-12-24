@@ -1,5 +1,9 @@
 "
 I am one state of a text that is being matched: the instructions that are possible now. For each ASCII character I remember which one of us comes next.
+
+```smalltalk
+(CELRegex on: '(a+)+b') matches: (String new: 1000 withAll: $a) ""false""
+```
 "
 Class {
 	#name : 'CELRegexStateSet',

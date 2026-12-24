@@ -2,6 +2,10 @@
 I evaluate something for each element of a list or each key of a map.
 
 With one variable, it is the element or the key. With two variables, they are the index and the element, or the key and its value.
+
+```smalltalk
+(CELEnvironment extended compile: '[1, 2, 3].all(x, x > 0)') step range class ""CELListStep""
+```
 "
 Class {
 	#name : 'CELComprehensionStep',

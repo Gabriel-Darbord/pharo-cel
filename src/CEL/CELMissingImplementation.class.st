@@ -4,7 +4,7 @@ I stand for the code of a function that is only declared. A rule that calls it c
 ```smalltalk
 (CELEnvironment new
 	 addFunction: (CELFunction named: 'f' overloads: { (CELOverload named: 'f' parameters: {  } result: CELType int) });
-	 compile: 'f()') resultWith: {  } ""a CELFailure""
+	 compile: 'f()') valueWith: {  } ""CELEvaluationError: The function is declared, but it has no implementation""
 ```
 "
 Class {

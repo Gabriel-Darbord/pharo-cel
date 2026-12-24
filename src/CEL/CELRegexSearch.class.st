@@ -1,5 +1,9 @@
 "
 I look for a match and for the positions of its groups. I follow all the ways at the same time, the one that the pattern prefers first.
+
+```smalltalk
+(CELRegexSearch for: (CELRegex on: 'a+') in: 'caat') allMatches size ""1""
+```
 "
 Class {
 	#name : 'CELRegexSearch',

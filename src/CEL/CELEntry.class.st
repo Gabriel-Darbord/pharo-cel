@@ -1,5 +1,9 @@
 "
 I am one entry of a map or of a message: a key and a value. In a map, my key is a node. In a message, my key is the name of the field. When I am optional, my value is an optional value, and an empty one leaves the entry out.
+
+```smalltalk
+(CELEnvironment extended parse: '{""name"": ""Ada"", ""age"": 36}') entries first """"""name"""": """"Ada""""""
+```
 "
 Class {
 	#name : 'CELEntry',

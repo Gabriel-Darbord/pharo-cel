@@ -4,8 +4,7 @@ I am signalled for a text that is not an expression. I know the line and the col
 ```smalltalk
 [ CELParser parse: 'user.age >= ' ]
 	on: CELSyntaxError
-	do: [ :error | { error line. error column. error expected } ].
-""{ 1. 13. 'an expression' }""
+	do: [ :error | { error line. error column. error expected } ] ""#(1 13 'an expression')""
 ```
 
 The first line and the first column are 1. A line ends at a line feed, a carriage return, or both together.

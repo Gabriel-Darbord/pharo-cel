@@ -1,5 +1,9 @@
 "
 I match one of my parts, and I prefer the first ones: `a|b`.
+
+```smalltalk
+(CELRegexParser new parse: 'a|b') parts size ""2""
+```
 "
 Class {
 	#name : 'CELRegexAlternative',

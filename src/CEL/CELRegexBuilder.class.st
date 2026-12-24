@@ -1,5 +1,9 @@
 "
 I count the instructions of a regular expression while they are made. A short pattern such as `(((a{100}){100}){100})` could need a million of them, so I refuse to make more than my maximum.
+
+```smalltalk
+CELRegex on: '((a{100}){100}){100}' ""CELRegexError: The pattern is too large""
+```
 "
 Class {
 	#name : 'CELRegexBuilder',

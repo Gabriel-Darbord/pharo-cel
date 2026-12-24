@@ -1,5 +1,9 @@
 "
 I evaluate the condition and only one of the two branches.
+
+```smalltalk
+(CELEnvironment extended compile: '1 > 2 ? ""a"" : ""b""') step class ""CELConditionalStep""
+```
 "
 Class {
 	#name : 'CELConditionalStep',

@@ -1,5 +1,9 @@
 "
 I answer the value of a variable of a macro.
+
+```smalltalk
+(CELEnvironment extended compile: '[1, 2].all(x, x > 0)') step condition arguments first class ""CELLocalStep""
+```
 "
 Class {
 	#name : 'CELLocalStep',

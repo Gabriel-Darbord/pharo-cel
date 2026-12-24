@@ -89,6 +89,12 @@ CELFailure >> cause [
 	^ cause
 ]
 
+{ #category : 'writing' }
+CELFailure >> celDescribeWith: aDescriber [
+
+	aDescriber write: 'error: ' , messageText
+]
+
 { #category : 'converting' }
 CELFailure >> celPharoValue [
 

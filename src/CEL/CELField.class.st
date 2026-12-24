@@ -1,5 +1,9 @@
 "
 I am a field that a rule can read from the objects of a class. My reader is the selector of a message or a block. A field that is nil is not set: `has(user.nickname)` is false then.
+
+```smalltalk
+CELField named: 'age' type: CELType int reader: #age ""age: int""
+```
 "
 Class {
 	#name : 'CELField',

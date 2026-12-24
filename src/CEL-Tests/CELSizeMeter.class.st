@@ -2,9 +2,9 @@
 I measure the values of variables, to give their sizes to an environment as if the program had promised them.
 
 ```smalltalk
-CELSizeMeter new
-	measure: { 'a' -> #( 'x' 'long' ) } asDictionary;
-	sizes ""a Dictionary('a'->2 'a.@items'->4)""
+(CELSizeMeter new
+	 measure: { 'a' -> #( 'x' 'long' ) } asDictionary;
+	 sizes) at: 'a.@items' ""4""
 ```
 "
 Class {

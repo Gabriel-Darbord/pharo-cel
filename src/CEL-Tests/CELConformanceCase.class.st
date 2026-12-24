@@ -5,7 +5,7 @@ I am one test of the official suite. I run its expression and say what differs f
 | case |
 case := (CELConformanceSuite new casesOf: 'basic') first.
 case expression. ""'0'""
-case problem ""nil, because it passes""
+case problem ""nil""
 ```
 "
 Class {

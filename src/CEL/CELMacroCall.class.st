@@ -1,5 +1,15 @@
 "
 I help a macro to read a call: I give its arguments, and the names it declares, and I signal a syntax error at the right place when an argument is not what the macro needs. See CELMacro for an example.
+
+```smalltalk
+macro := CELMacro
+	         function: 'count'
+	         arguments: 1
+	         expansion: [ :call | call expandedTo: (CELLiteralNode new value: call arguments size; yourself) ].
+(CELEnvironment new
+	 macro: macro;
+	 compile: 'count(x)') valueWith: {  } ""1""
+```
 "
 Class {
 	#name : 'CELMacroCall',

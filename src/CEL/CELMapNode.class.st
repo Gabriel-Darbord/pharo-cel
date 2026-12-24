@@ -1,5 +1,9 @@
 "
 I make a map, as in `{""name"": ""Ada"", ""age"": 36}`.
+
+```smalltalk
+(CELEnvironment extended parse: '{""name"": ""Ada"", ""age"": 36}') entries size ""2""
+```
 "
 Class {
 	#name : 'CELMapNode',
@@ -43,4 +47,10 @@ CELMapNode >> entries [
 CELMapNode >> entries: anObject [
 
 	entries := anObject
+]
+
+{ #category : 'testing' }
+CELMapNode >> isMadeOfLiterals [
+
+	^ self children allSatisfy: [ :each | each isMadeOfLiterals ]
 ]

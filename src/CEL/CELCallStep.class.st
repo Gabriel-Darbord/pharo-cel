@@ -2,6 +2,10 @@
 I call a function. The types of the arguments say which overload runs. I remember the last one, because a rule nearly always sees the same types.
 
 An error in an argument is my answer, and so is an unknown value, but an error counts more.
+
+```smalltalk
+(CELEnvironment extended compile: '1 + 1') step name ""'_+_'""
+```
 "
 Class {
 	#name : 'CELCallStep',

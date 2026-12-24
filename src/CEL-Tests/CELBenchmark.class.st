@@ -1,7 +1,7 @@
 "
 I measure how long rules take for 100,000 objects, beside blocks of Pharo that do the same. The command `tools/benchmark` does it with cel-go. The page docs/speed.md has the results.
 
-```smalltalk
+```
 CELBenchmark new report ""a text with a line for each rule""
 ```
 "

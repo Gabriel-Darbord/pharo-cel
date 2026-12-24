@@ -7,6 +7,12 @@ ByteArray class >> asCELTypeIn: anEnvironment [
 ]
 
 { #category : '*CEL' }
+ByteArray >> celDescribeWith: aDescriber [
+
+	aDescriber write: self size printString , ' bytes'
+]
+
+{ #category : '*CEL' }
 ByteArray >> celEquals: aValue in: aRun [
 
 	(aValue celType == CELType bytes and: [ aValue size = self size ]) ifFalse: [ ^ false ].

@@ -1,5 +1,9 @@
 "
 I am a macro that only stands for another expression, my expansion.
+
+```smalltalk
+(CELEnvironment extended parse: 'math.greatest(1, 2)') expansion ""math.@max(1, 2)""
+```
 "
 Class {
 	#name : 'CELExpandedNode',

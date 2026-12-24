@@ -1,5 +1,9 @@
 "
 I match what my part matches, and remember where it was. I am `(a)` in a pattern.
+
+```smalltalk
+(CELRegexParser new parse: '(a)') parts first number ""1""
+```
 "
 Class {
 	#name : 'CELRegexGroup',

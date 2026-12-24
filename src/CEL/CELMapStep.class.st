@@ -1,5 +1,9 @@
 "
 I make a map. An optional entry that has no value is left out.
+
+```smalltalk
+(CELEnvironment extended compile: '{""a"": 1 + 1}') step keys size ""1""
+```
 "
 Class {
 	#name : 'CELMapStep',

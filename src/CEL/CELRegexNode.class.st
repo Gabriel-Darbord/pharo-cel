@@ -1,5 +1,9 @@
 "
 I am a part of the tree of a regular expression. I can build the instructions that match me, when I am given the instruction that follows me.
+
+```smalltalk
+(CELRegexParser new parse: 'a*') canBeEmpty ""true""
+```
 "
 Class {
 	#name : 'CELRegexNode',

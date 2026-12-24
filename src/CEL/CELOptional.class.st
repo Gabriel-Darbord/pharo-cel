@@ -55,6 +55,17 @@ CELOptional >> asPharoValueIn: aRun [
 		  ifFalse: [ self ]
 ]
 
+{ #category : 'writing' }
+CELOptional >> celDescribeWith: aDescriber [
+
+	self
+		ifPresent: [ :present |
+				aDescriber write: 'optional.of('.
+				aDescriber describe: present.
+				aDescriber write: ')' ]
+		ifNone: [ aDescriber write: 'optional.none()' ]
+]
+
 { #category : 'values' }
 CELOptional >> celEquals: anObject in: aRun [
 

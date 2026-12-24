@@ -1,5 +1,9 @@
 "
 I make a list, for the macros `map`, `filter` and `transformList`. I leave out the elements that do not fulfil my filter, if I have one. I put what my transform gives in the list, or the element itself if I have none.
+
+```smalltalk
+(CELEnvironment extended parse: '[1, 2, 3].filter(x, x > 1)') filter ""x > 1""
+```
 "
 Class {
 	#name : 'CELCollectNode',

@@ -1,5 +1,9 @@
 "
 I am a name whose value the program gives each time it runs a rule.
+
+```smalltalk
+(CELEnvironment new variable: 'x' type: 'int'; compile: 'x + 1') valueWith: { 'x' -> 2 } ""3""
+```
 "
 Class {
 	#name : 'CELVariable',

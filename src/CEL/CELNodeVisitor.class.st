@@ -1,5 +1,9 @@
 "
 I am a visitor of syntax trees. For each kind of node I have a message, and all of them end in #visitNode:, which visits the children. A subclass redefines the messages for the nodes that matter to it. CELPrinter is an example.
+
+```smalltalk
+(CELParser parse: '1+1') printString ""'1 + 1'""
+```
 "
 Class {
 	#name : 'CELNodeVisitor',

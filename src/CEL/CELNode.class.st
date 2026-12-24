@@ -50,9 +50,24 @@ CELNode >> depth [
 	^ depth ifNil: [ depth := 1 + (self children inject: 0 into: [ :deepest :child | deepest max: child depth ]) ]
 ]
 
+{ #category : 'explaining' }
+CELNode >> explainedStep: aStep [
+	"Answer a step that does the same, and tells what came out of it. What a literal gives is what is written there."
+
+	^ self isMadeOfLiterals
+		  ifTrue: [ aStep ]
+		  ifFalse: [ CELExplainedStep for: self step: aStep ]
+]
+
 { #category : 'testing' }
 CELNode >> isFieldSelection [
 	"Whether I am written as `something.field`, and so can be tested with `has`."
+
+	^ false
+]
+
+{ #category : 'testing' }
+CELNode >> isMadeOfLiterals [
 
 	^ false
 ]

@@ -2,7 +2,7 @@
 I turn bytes into a text, and refuse bytes that no correct UTF-8 encoder writes.
 
 ```smalltalk
-CELUTF8 decode: #[ 99 97 102 195 169 ]. ""a String of 4 characters""
+(CELUTF8 decode: #[ 99 97 102 195 169 ]) size. ""4""
 CELUTF8 decode: #[ 255 ] ""nil""
 ```
 "

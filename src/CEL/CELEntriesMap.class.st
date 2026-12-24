@@ -2,6 +2,10 @@
 I am a map that a rule made. I keep the order of the entries.
 
 I do not use a hash table, because a rule from a stranger could have thousands of keys with the same hash. My first keys are compared one by one. If I have more, I sort them, and look for a key with a binary search.
+
+```smalltalk
+(CELEntriesMap keys: #( 'a' 'b' ) values: #( 1 2 ) ifRepeated: [ nil ]) size ""2""
+```
 "
 Class {
 	#name : 'CELEntriesMap',

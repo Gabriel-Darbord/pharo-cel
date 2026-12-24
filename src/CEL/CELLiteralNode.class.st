@@ -29,6 +29,12 @@ CELLiteralNode >> canBeNumber [
 ]
 
 { #category : 'testing' }
+CELLiteralNode >> isMadeOfLiterals [
+
+	^ true
+]
+
+{ #category : 'testing' }
 CELLiteralNode >> literalInteger [
 
 	^ value celType == CELType int ifTrue: [ value ]

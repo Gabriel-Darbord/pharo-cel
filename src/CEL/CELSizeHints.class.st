@@ -2,7 +2,7 @@
 I know the sizes that the program promises for one of its values, and for what is inside of it. They are given by path: `user.roles` for a field, and `user.roles.@items` for the elements of a list; `@keys` and `@values` for those of a map.
 
 ```smalltalk
-((CELSizeHints sizes: { 'user.roles' -> 10 } asDictionary) child: 'user') child: 'roles'
+(((CELSizeHints sizes: { 'user.roles' -> 10 } asDictionary) child: 'user') child: 'roles') size ""0 to 10""
 ```
 "
 Class {

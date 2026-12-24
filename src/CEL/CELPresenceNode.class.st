@@ -1,5 +1,9 @@
 "
 I am the macro `has(user.name)`: I say whether the field is there.
+
+```smalltalk
+(CELEnvironment extended parse: 'has({}.a)') selection ""{}.a""
+```
 "
 Class {
 	#name : 'CELPresenceNode',

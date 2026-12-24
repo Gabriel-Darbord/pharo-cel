@@ -1,5 +1,9 @@
 "
 I collect the instructions that are possible at one place of a text, the preferred ones first. An instruction that is already in me is not added again, and this is what makes the time linear.
+
+```smalltalk
+((CELRegex on: '(a)(b)?') firstMatchIn: 'cab') class ""CELRegexMatch""
+```
 "
 Class {
 	#name : 'CELRegexThreads',

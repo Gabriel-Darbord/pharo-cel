@@ -1,5 +1,9 @@
 "
 I am a moment of every year, such as the last Sunday of March at two o'clock, in the form of POSIX: `M3.5.0/2`.
+
+```smalltalk
+(CELYearlyInstant fromString: 'M3.5.0/2') secondsInYear: 2024 ""1711850400""
+```
 "
 Class {
 	#name : 'CELYearlyInstant',

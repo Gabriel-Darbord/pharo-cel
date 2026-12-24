@@ -60,6 +60,12 @@ CELIPNetwork >> asString [
 	^ address asString , '/' , prefixLength printString
 ]
 
+{ #category : 'writing' }
+CELIPNetwork >> celDescribeWith: aDescriber [
+
+	aDescriber write: self asString
+]
+
 { #category : 'values' }
 CELIPNetwork >> celType [
 

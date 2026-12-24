@@ -1,5 +1,9 @@
 "
 I tell whether a field is there: `has(a.b)`.
+
+```smalltalk
+(CELEnvironment extended compile: 'has({""a"": 1}.a)') step field ""'a'""
+```
 "
 Class {
 	#name : 'CELPresenceStep',

@@ -1,5 +1,9 @@
 "
 I choose one of two expressions, as in `age >= 18 ? ""adult"" : ""minor""`.
+
+```smalltalk
+(CELEnvironment extended parse: '1 > 2 ? ""a"" : ""b""') falseNode """"""b""""""
+```
 "
 Class {
 	#name : 'CELConditionalNode',

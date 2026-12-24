@@ -7,8 +7,8 @@ rule := CELEnvironment new
 	        compile: '10 / x'.
 rule type. ""int""
 rule valueWith: { 'x' -> 5 }. ""2""
-rule valueWith: { 'x' -> 0 }. ""signals a CELEvaluationError""
-rule resultWith: { 'x' -> 0 } ""a CELFailure""
+(rule resultWith: { 'x' -> 0 }) kind. ""#divisionByZero""
+rule valueWith: { 'x' -> 0 } ""CELEvaluationError: Division by zero""
 ```
 
 I keep nothing from one evaluation to the next, so several processes can use me at the same time.
@@ -71,6 +71,29 @@ CELRule >> estimator [
 			  estimator := new ]
 ]
 
+{ #category : 'evaluating' }
+CELRule >> evaluateWith: aDictionary [
+	"As #resultWith:, but answer a CELEvaluation, which also knows what the evaluation cost."
+
+	| run |
+	run := environment runWith: aDictionary asDictionary.
+	^ CELEvaluation rule: self result: (self pharoResultOf: [ self celValueIn: run ] in: run) cost: run spent
+]
+
+{ #category : 'evaluating' }
+CELRule >> explainWith: aDictionary [
+	"Answer a CELExplanation, which says why I give my value. This takes longer than #valueWith:, so use it for the few evaluations that somebody asks about."
+
+	| planner explained run result |
+	planner := CELExplainedPlanner for: environment.
+	explained := planner visitRule: node.
+	run := CELExplainedRun of: environment bindings: aDictionary asDictionary limit: environment limit.
+	run globals: planner globalCount locals: planner localCount regexes: regexes.
+	result := self pharoResultOf: [ explained valueIn: run ] in: run.
+	run part describeIn: environment.
+	^ CELExplanation rule: self result: result cost: run spent part: run part
+]
+
 { #category : 'accessing' }
 CELRule >> globalCount [
 
@@ -89,6 +112,14 @@ CELRule >> node [
 	^ node
 ]
 
+{ #category : 'private' }
+CELRule >> pharoResultOf: aBlock in: aRun [
+
+	^ [ aBlock value asPharoValueIn: aRun ]
+		  on: CELInterruption
+		  do: [ :interruption | interruption result ]
+]
+
 { #category : 'printing' }
 CELRule >> printOn: aStream [
 
@@ -105,9 +136,7 @@ CELRule >> resultWith: aDictionary [
 
 	| run |
 	run := environment runWith: aDictionary asDictionary.
-	^ [ (self celValueIn: run) asPharoValueIn: run ]
-		  on: CELInterruption
-		  do: [ :interruption | interruption result ]
+	^ self pharoResultOf: [ self celValueIn: run ] in: run
 ]
 
 { #category : 'initialization' }

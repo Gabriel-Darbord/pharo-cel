@@ -1,5 +1,9 @@
 "
 I stand for any type in the signature of a function. I am written with a tilde: `first(list<~T>) -> ~T` answers what is in the list.
+
+```smalltalk
+CELType listOf: (CELType parameter: 'T') ""list<~T>""
+```
 "
 Class {
 	#name : 'CELTypeParameter',

@@ -1,5 +1,9 @@
 "
 I am an instruction of a regular expression that is ready to run. I know what follows me, so all of us together are the program. My index is my number in it.
+
+```smalltalk
+(CELRegex on: 'a') start next class ""CELRegexCharacterInstruction""
+```
 "
 Class {
 	#name : 'CELRegexInstruction',

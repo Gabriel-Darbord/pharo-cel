@@ -1,5 +1,9 @@
 "
 I remember the place in the text, which is the begin or the end of a group.
+
+```smalltalk
+(CELRegex on: 'a') start markIndex ""1""
+```
 "
 Class {
 	#name : 'CELRegexMarkInstruction',

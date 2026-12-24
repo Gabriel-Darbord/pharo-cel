@@ -4,7 +4,7 @@ I am the superclass of all that this library signals. Handle me to handle a rule
 ```smalltalk
 [ CEL evaluate: '1 +' ]
 	on: CELException
-	do: [ :exception | exception messageText ].
+	do: [ :exception | exception messageText ] ""'Line 1, column 4: Found the end of the text, but expected an expression'""
 ```
 "
 Class {

@@ -1,5 +1,9 @@
 "
 I compute one part of a rule. I am made once, from a node of the tree, and then used for every evaluation. I answer a value of CEL, a CELFailure or a CELUnknown; I never signal an error for something that the rule did wrong.
+
+```smalltalk
+(CEL evaluate: '1 + 1') ""2""
+```
 "
 Class {
 	#name : 'CELStep',

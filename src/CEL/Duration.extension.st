@@ -15,6 +15,12 @@ Duration >> asCELValueIn: aRun [
 ]
 
 { #category : '*CEL' }
+Duration >> celDescribeWith: aDescriber [
+
+	aDescriber write: (CELDurationFormat textOf: self)
+]
+
+{ #category : '*CEL' }
 Duration >> celIsZero [
 
 	^ self isZero

@@ -1,5 +1,11 @@
 "
 I collect the characters of a string while the scanner reads it. My counterpart for bytes is CELBytesBuilder.
+
+```smalltalk
+builder := CELStringBuilder new.
+builder addCodePoint: 97.
+builder contents ""'a'""
+```
 "
 Class {
 	#name : 'CELStringBuilder',

@@ -2,7 +2,7 @@
 I have the functions and operators on points in time (timestamps, which are instances of DateAndTime) and on lengths of time (durations, instances of Duration).
 
 ```smalltalk
-CEL evaluate: 'timestamp(""2024-02-28T00:00:00Z"") + duration(""24h"") == timestamp(""2024-02-29T00:00:00Z"")' ""true""
+CEL evaluate: 'timestamp(""2024-02-28T00:00:00Z"") + duration(""24h"") == timestamp(""2024-02-29T00:00:00Z"")'. ""true""
 CEL evaluate: 'timestamp(""2024-02-28T23:00:00Z"").getDate(""+02:00"")' ""29""
 ```
 "

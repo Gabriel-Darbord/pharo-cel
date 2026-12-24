@@ -2,6 +2,10 @@
 I am a type that is not known yet, such as the type of the elements of `[]`. The checker binds me when it learns more.
 
 While the arguments of a call are looked at, the type parameters of its function are such variables too. These become more general when an argument is `dyn`. A variable that belongs to a value keeps what it knows.
+
+```smalltalk
+(CELEnvironment new compile: '[]') type ""list<dyn>""
+```
 "
 Class {
 	#name : 'CELTypeVariable',

@@ -2,6 +2,10 @@
 I am `&&` or `||`. One false operand makes `&&` false, whatever the others are: an error or an unknown value in another operand does not matter. The same goes for true and `||`.
 
 When no operand decides, an unknown value counts more than an error, because knowing it could make the error unimportant.
+
+```smalltalk
+(CELEnvironment extended compile: 'true && false') step decisive ""false""
+```
 "
 Class {
 	#name : 'CELLogicStep',

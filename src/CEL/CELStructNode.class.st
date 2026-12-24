@@ -1,5 +1,9 @@
 "
 I make a message of Protobuf, as in `google.protobuf.Int32Value{value: 1}`. The library knows only the messages that stand for a value of CEL.
+
+```smalltalk
+(CELEnvironment extended parse: 'google.protobuf.Int64Value{value: 1}') typeName ""'google.protobuf.Int64Value'""
+```
 "
 Class {
 	#name : 'CELStructNode',

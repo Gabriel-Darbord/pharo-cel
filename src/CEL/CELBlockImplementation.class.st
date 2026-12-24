@@ -1,5 +1,11 @@
 "
 I run a function that the program wrote as a block. The block gets the arguments as objects of Pharo.
+
+```smalltalk
+(CELEnvironment new
+	 function: 'twice(int) -> int' do: [ :number | number * 2 ];
+	 compile: 'twice(4)') valueWith: {  } ""8""
+```
 "
 Class {
 	#name : 'CELBlockImplementation',

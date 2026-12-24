@@ -1,5 +1,9 @@
 "
 I match no character, only a place between two of them, such as `^` or `\b`. My condition gets the code points on the two sides, or nil at an end of the text.
+
+```smalltalk
+(CELRegexParser new parse: '^') parts first class ""CELRegexAssertion""
+```
 "
 Class {
 	#name : 'CELRegexAssertion',

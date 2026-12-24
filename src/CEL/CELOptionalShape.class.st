@@ -2,7 +2,7 @@
 I am the shape of an optional value. The value can be there or not.
 
 ```smalltalk
-CELOptionalShape value: (CELTextShape size: (CELRange from: 0 to: 5))
+(CELOptionalShape value: (CELTextShape size: (CELRange from: 0 to: 5))) contents size ""0 to 5""
 ```
 "
 Class {

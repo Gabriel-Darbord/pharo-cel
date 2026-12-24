@@ -2,9 +2,9 @@
 I am the shape of an object of the program. Rules see its declared fields.
 
 ```smalltalk
-((CELEnvironment new
-	declare: CELPersonExample;
-	objectTypeFor: CELPersonExample) shapeWith: (CELSizeHints sizes: Dictionary new)) fieldNamed: 'name'
+type := CELEnvironment new objectTypeFor: Class.
+type field: 'name' type: 'string'.
+((type shapeWith: (CELSizeHints sizes: { 'name' -> 50 } asDictionary)) fieldNamed: 'name') size ""0 to 50""
 ```
 "
 Class {

@@ -1,5 +1,9 @@
 "
 I turn the tree of a rule into the steps that run it. All names are looked up here, so that nothing is looked up while a rule runs, except the values themselves.
+
+```smalltalk
+((CELPlanner for: CELEnvironment new) visit: (CELParser parse: '1 + 1')) class ""CELCallStep""
+```
 "
 Class {
 	#name : 'CELPlanner',

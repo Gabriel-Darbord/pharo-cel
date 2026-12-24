@@ -2,6 +2,10 @@
 I am the time zone of a place. I know when the difference to UTC changed, from the files of the operating system, and the rule for the time after the last change that is written there.
 
 The files have the format TZif, RFC 9636. I read them only from the folders of `CELTimeZone class >> folders`, and only when the name is made of letters, digits, `_`, `+`, `-` and `/`.
+
+```smalltalk
+(CELTimeZone named: 'Europe/Paris') offsetAt: 1719792000 ""7200""
+```
 "
 Class {
 	#name : 'CELPlaceTimeZone',

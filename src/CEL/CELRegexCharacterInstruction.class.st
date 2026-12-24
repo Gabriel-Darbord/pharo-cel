@@ -1,5 +1,9 @@
 "
 I need a character of my set.
+
+```smalltalk
+(CELRegex on: 'a') start next accepts: $a codePoint ""true""
+```
 "
 Class {
 	#name : 'CELRegexCharacterInstruction',

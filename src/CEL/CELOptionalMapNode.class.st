@@ -1,5 +1,9 @@
 "
 I am the macro `optMap` or `optFlatMap`: I compute something with the content of an optional value. When it is empty, I give an empty one too. When I am flat, my body gives an optional value itself.
+
+```smalltalk
+(CELEnvironment extended parse: 'optional.of(1).optMap(x, x + 1)') body ""x + 1""
+```
 "
 Class {
 	#name : 'CELOptionalMapNode',

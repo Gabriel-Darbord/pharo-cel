@@ -1,5 +1,11 @@
 "
 I collect bytes while the scanner reads them. A character that is not escaped gives its bytes in UTF-8. My counterpart for strings is CELStringBuilder.
+
+```smalltalk
+builder := CELBytesBuilder new.
+builder addCharacter: $a.
+builder contents ""#[97]""
+```
 "
 Class {
 	#name : 'CELBytesBuilder',

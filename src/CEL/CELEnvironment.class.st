@@ -203,6 +203,13 @@ CELEnvironment >> declarationNamed: aName [
 	^ declarations at: aName ifAbsent: [ self class typeConstants at: aName ifAbsent: [ nil ] ]
 ]
 
+{ #category : 'accessing' }
+CELEnvironment >> declarations [
+	"The variables, constants and names of types that were added to me, sorted by name."
+
+	^ declarations values sorted: #name ascending
+]
+
 { #category : 'looking up' }
 CELEnvironment >> declarationsFor: aName [
 	"Answer the variables and constants that the name can stand for."
@@ -271,6 +278,13 @@ CELEnvironment >> functionFor: aName [
 
 	(self candidatesFor: aName) do: [ :name | functions at: name ifPresent: [ :function | ^ function ] ].
 	^ nil
+]
+
+{ #category : 'accessing' }
+CELEnvironment >> functions [
+	"All functions that rules can call, sorted by name. The operators are among them."
+
+	^ functions values sorted: #name ascending
 ]
 
 { #category : 'initialization' }

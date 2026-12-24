@@ -1,5 +1,9 @@
 "
 I am `transformMap` or `transformMapEntry`: I make a map.
+
+```smalltalk
+(CELEnvironment extended compile: '{""a"": 1}.transformMap(k, v, v + 1)') step class ""CELMapEntriesStep""
+```
 "
 Class {
 	#name : 'CELMapEntriesStep',

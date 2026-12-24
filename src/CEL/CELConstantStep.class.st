@@ -1,5 +1,9 @@
 "
 I answer always the same.
+
+```smalltalk
+(CELEnvironment extended compile: '3') step value ""3""
+```
 "
 Class {
 	#name : 'CELConstantStep',

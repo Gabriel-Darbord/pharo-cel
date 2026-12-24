@@ -2,7 +2,7 @@
 I am a set of characters, such as `[a-z\d]`. I have ranges of code points, and tests for what has no short list of ranges.
 
 ```smalltalk
-(CELRegexCharacterSet new addFrom: $a to: $z; yourself) includes: $b ""true""
+(CELRegexCharacterSet new addFrom: $a to: $z; yourself) includes: $b codePoint ""true""
 ```
 "
 Class {

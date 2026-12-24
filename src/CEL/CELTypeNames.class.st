@@ -1,5 +1,9 @@
 "
 I find the type for a name in a signature that the program wrote, such as `list<Person>`. A class whose methods have the pragmas for rules is declared when its name is used. A name in a rule never comes to me.
+
+```smalltalk
+CELSignatureReader readType: 'timestamp' ""timestamp""
+```
 "
 Class {
 	#name : 'CELTypeNames',

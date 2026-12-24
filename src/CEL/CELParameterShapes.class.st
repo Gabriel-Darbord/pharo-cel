@@ -2,9 +2,10 @@
 I remember the shapes that the type parameters of a function stand for in one call. So the elements of `[1, 2].reverse()` are those of the list.
 
 ```smalltalk
-CELParameterShapes new
-	bind: (CELType listOf: (CELType parameter: 'T'))
-	to: (CELListShape size: (CELRange from: 2 to: 2) elements: CELSingleShape new)
+list := CELType listOf: (CELType parameter: 'T').
+shapes := CELParameterShapes new.
+shapes bind: list to: (CELListShape size: (CELRange from: 2 to: 2) elements: CELSingleShape new).
+(shapes shapeOf: list sizes: { (CELRange from: 2 to: 2) }) equalityCost ""0 to 2""
 ```
 "
 Class {

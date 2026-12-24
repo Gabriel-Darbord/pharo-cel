@@ -1,5 +1,9 @@
 "
 I match my part several times: `a*`, `a+?`, `a{2,5}`. My maximum is nil if there is none. I prefer many times, unless I am not greedy.
+
+```smalltalk
+(CELRegexParser new parse: 'a+') parts first minimum ""1""
+```
 "
 Class {
 	#name : 'CELRegexRepetition',

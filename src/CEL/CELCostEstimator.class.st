@@ -9,7 +9,7 @@ What I do not count: a set, or another collection that is no list, where the typ
 (CELEnvironment new
 	variable: 'roles' type: 'list<string>';
 	sizeOf: 'roles' atMost: 10;
-	compile: 'roles.exists(r, r == ""editor"")') estimatedCost
+	compile: 'roles.exists(r, r == ""editor"")') estimatedCost ""1 to 37.0""
 ```
 "
 Class {

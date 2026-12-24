@@ -1,5 +1,9 @@
 "
 I make a list. An optional element that has no value is left out.
+
+```smalltalk
+(CELEnvironment extended compile: '[1, 1 + 1]') step class ""CELListStep""
+```
 "
 Class {
 	#name : 'CELListStep',

@@ -1,5 +1,9 @@
 "
 I call a function whose last argument is only evaluated when it is needed, as in `a.orValue(b)`. A library declares such a function with the pragma `<celLazy:>`, and its method gets a block for the last argument.
+
+```smalltalk
+(CELEnvironment extended compile: 'optional.none().orValue(1)') step class ""CELLazyCallStep""
+```
 "
 Class {
 	#name : 'CELLazyCallStep',

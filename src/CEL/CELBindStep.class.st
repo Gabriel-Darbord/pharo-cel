@@ -1,5 +1,9 @@
 "
 I evaluate the body of a `cel.bind` or a `cel.block`. I only mark that its variables have no value yet.
+
+```smalltalk
+(CELEnvironment extended compile: 'cel.bind(x, 1 + 1, x * x)') step class ""CELBindStep""
+```
 "
 Class {
 	#name : 'CELBindStep',

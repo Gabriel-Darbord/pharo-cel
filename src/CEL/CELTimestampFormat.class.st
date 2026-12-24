@@ -2,7 +2,7 @@
 I read and write points in time as RFC 3339 says. I accept only what this standard allows, and years from 1 to 9999.
 
 ```smalltalk
-CELTimestampFormat read: '2024-02-29T12:00:00+02:00'. ""a DateAndTime""
+(CELTimestampFormat read: '2024-02-29T12:00:00+02:00') asUTC hour. ""10""
 CELTimestampFormat read: '2023-02-29T12:00:00Z'. ""nil""
 CELTimestampFormat textOf: (CELTimestampFormat read: '2024-02-29T12:00:00.5+02:00') ""'2024-02-29T10:00:00.5Z'""
 ```

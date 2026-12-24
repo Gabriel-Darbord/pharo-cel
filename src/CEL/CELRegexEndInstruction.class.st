@@ -1,5 +1,9 @@
 "
 I am the end of the pattern: who comes to me has found a match.
+
+```smalltalk
+(CELRegex on: 'a') start next next next isEnd ""true""
+```
 "
 Class {
 	#name : 'CELRegexEndInstruction',

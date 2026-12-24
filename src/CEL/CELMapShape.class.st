@@ -2,7 +2,7 @@
 I am the shape of a map. My elements are its values.
 
 ```smalltalk
-CELMapShape size: (CELRange from: 2 to: 2) keys: (CELTextShape size: (CELRange from: 1 to: 5)) elements: CELSingleShape new
+(CELMapShape size: (CELRange from: 2 to: 2) keys: (CELTextShape size: (CELRange from: 1 to: 5)) elements: CELSingleShape new) keys size ""1 to 5""
 ```
 "
 Class {

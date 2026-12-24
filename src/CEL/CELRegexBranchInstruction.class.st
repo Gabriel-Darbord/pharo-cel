@@ -1,5 +1,9 @@
 "
 I go on in two ways, and prefer the first one.
+
+```smalltalk
+(CELRegex on: 'a|b') start next class ""CELRegexBranchInstruction""
+```
 "
 Class {
 	#name : 'CELRegexBranchInstruction',

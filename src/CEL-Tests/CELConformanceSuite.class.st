@@ -5,7 +5,7 @@ I am the official suite of tests, from the directory `conformance` of the reposi
 | suite |
 suite := CELConformanceSuite new.
 (suite casesOf: 'lists') size.
-(suite failuresOf: 'lists') ""an empty collection""
+(suite failuresOf: 'lists') ""#()""
 ```
 
 `exceptions` is the list of the tests that do not pass, each with its reason.

@@ -1,5 +1,9 @@
 "
 I am `map` or `filter`: I make a list.
+
+```smalltalk
+(CELEnvironment extended compile: '[1, 2, 3].map(x, x * x)') step class ""CELCollectStep""
+```
 "
 Class {
 	#name : 'CELCollectStep',

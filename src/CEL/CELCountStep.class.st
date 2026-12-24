@@ -1,5 +1,9 @@
 "
 I am `exists_one`: I tell whether the condition holds exactly once. An error anywhere is my answer.
+
+```smalltalk
+(CELEnvironment extended compile: '[1, 2].exists_one(x, x > 1)') step class ""CELCountStep""
+```
 "
 Class {
 	#name : 'CELCountStep',

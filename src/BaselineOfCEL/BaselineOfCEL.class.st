@@ -20,9 +20,13 @@ BaselineOfCEL >> baseline: spec [
 
 	<baseline>
 	spec for: #common do: [
-			spec package: 'CEL'.
-			spec package: 'CEL-Tests' with: [ spec requires: #( 'CEL' ) ].
-			spec group: 'Core' with: #( 'CEL' ).
-			spec group: 'default' with: #( 'Core' ).
-			spec group: 'Tests' with: #( 'default' 'CEL-Tests' ) ]
+			spec
+				package: 'CEL';
+				package: 'CEL-Inspector' with: [ spec requires: #( 'CEL' ) ];
+				package: 'CEL-Tests' with: [ spec requires: #( 'CEL' 'CEL-Inspector' ) ].
+			spec
+				group: 'Core' with: #( 'CEL' );
+				group: 'Inspector' with: #( 'Core' 'CEL-Inspector' );
+				group: 'default' with: #( 'Inspector' );
+				group: 'Tests' with: #( 'default' 'CEL-Tests' ) ]
 ]

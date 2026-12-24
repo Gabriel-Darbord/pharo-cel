@@ -1,5 +1,11 @@
 "
 I run a function with code of the program. The code gets plain objects of Pharo, and I check that its result has the type that was declared. An error in the code becomes an error of the rule.
+
+```smalltalk
+(CELEnvironment new
+	 function: 'broken() -> int' do: [ 1 foo ];
+	 compile: 'broken()') valueWith: {  } ""CELEvaluationError: The function failed""
+```
 "
 Class {
 	#name : 'CELProgramImplementation',

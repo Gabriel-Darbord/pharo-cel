@@ -1,5 +1,11 @@
 "
 I am one evaluation of a rule. I have the values of its variables, and I count what the rule spends. When it spends more than my limit, I signal a CELLimitExceeded.
+
+```smalltalk
+run := CELRun of: CELEnvironment new bindings: Dictionary new limit: 100.
+run spend: 3.
+run spent ""3""
+```
 "
 Class {
 	#name : 'CELRun',

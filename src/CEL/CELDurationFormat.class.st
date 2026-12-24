@@ -2,7 +2,7 @@
 I read lengths of time as the language Go writes them, and I write them in seconds.
 
 ```smalltalk
-CELDurationFormat read: '1h30m'. ""a Duration of 90 minutes""
+(CELDurationFormat read: '1h30m') asSeconds. ""5400""
 CELDurationFormat read: '1 hour'. ""nil""
 CELDurationFormat textOf: (CELDurationFormat read: '1h0.5s') ""'3600.5s'""
 ```

@@ -1,5 +1,9 @@
 "
 I am the macro `cel.block([a, b], body)`, which programs that simplify expressions write. My body reads the values of the list with `cel.index(0)` and `cel.index(1)`. Each is computed at most once, when it is needed.
+
+```smalltalk
+(CELEnvironment extended parse: 'cel.block([1 + 1], cel.index(0) * cel.index(0))') slots size ""1""
+```
 "
 Class {
 	#name : 'CELBlockNode',

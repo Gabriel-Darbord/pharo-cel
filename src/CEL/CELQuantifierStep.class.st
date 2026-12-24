@@ -1,5 +1,9 @@
 "
 I am `all` or `exists`. I treat errors and unknown values as `&&` and `||` do.
+
+```smalltalk
+(CELEnvironment extended compile: '[1, 2].all(x, x > 0)') step decisive ""false""
+```
 "
 Class {
 	#name : 'CELQuantifierStep',

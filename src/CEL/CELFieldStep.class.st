@@ -1,5 +1,11 @@
 "
 I read a field.
+
+```smalltalk
+(CELEnvironment new
+	 variable: 'user' type: 'map<string, int>';
+	 compile: 'user.age') step field ""'age'""
+```
 "
 Class {
 	#name : 'CELFieldStep',

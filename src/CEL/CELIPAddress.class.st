@@ -68,6 +68,12 @@ CELIPAddress >> bitCount [
 		  ifFalse: [ 128 ]
 ]
 
+{ #category : 'writing' }
+CELIPAddress >> celDescribeWith: aDescriber [
+
+	aDescriber write: self asString
+]
+
 { #category : 'values' }
 CELIPAddress >> celType [
 

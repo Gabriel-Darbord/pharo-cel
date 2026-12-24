@@ -1,5 +1,9 @@
 "
 I match my parts one after the other. Without parts I match the empty text.
+
+```smalltalk
+(CELRegexParser new parse: 'ab') parts size ""2""
+```
 "
 Class {
 	#name : 'CELRegexSequence',

@@ -1,5 +1,9 @@
 "
 I am a map of CEL. The numbers that are equal are the same key, so `{1: ""a""}[1.0]` is `""a""`.
+
+```smalltalk
+CEL evaluate: '{1: ""a""}[1.0]' ""'a'""
+```
 "
 Class {
 	#name : 'CELMap',
@@ -30,6 +34,12 @@ CELMap >> atKey: aKey in: aRun ifAbsent: aBlock [
 	"The key is a boolean, a string, or a number that is an integer when it can be one. See #celKey."
 
 	^ self subclassResponsibility
+]
+
+{ #category : 'writing' }
+CELMap >> celDescribeWith: aDescriber [
+
+	aDescriber writeMap: self
 ]
 
 { #category : 'values' }

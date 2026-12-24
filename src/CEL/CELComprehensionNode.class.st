@@ -1,5 +1,9 @@
 "
 I go through the elements of a list or the keys of a map, with one variable or with two. With two, the variables are the index and the element, or the key and the value.
+
+```smalltalk
+(CELEnvironment extended parse: '[1, 2, 3].all(i, x, i < x)') variables ""#('i' 'x')""
+```
 "
 Class {
 	#name : 'CELComprehensionNode',

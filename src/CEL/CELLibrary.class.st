@@ -1,7 +1,7 @@
 "
 I am a set of functions that rules can call. A subclass writes each one as a method, with a pragma that gives its name and its types.
 
-```smalltalk
+```
 plus: aString with: anotherString
 	<cel: 'string.plus(string) -> string' cost: #textCost:>
 	^ aString , anotherString

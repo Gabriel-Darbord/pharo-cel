@@ -1,8 +1,8 @@
 "
-I give the difference between the time of a place and UTC. My name is `UTC`, a fixed difference such as `+02:00`, or the name of a place such as `Europe/Paris`.
+I give the difference in seconds between the time of a place and UTC. My name is `UTC`, a fixed difference such as `+02:00`, or the name of a place such as `Europe/Paris`.
 
 ```smalltalk
-(CELTimeZone named: '-08:00') offsetAt: DateAndTime now. ""a Duration of -8 hours""
+(CELTimeZone named: '-08:00') offsetAt: 1719792000. ""-28800""
 CELTimeZone named: 'Mars/Olympus' ""nil""
 ```
 "

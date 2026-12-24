@@ -1,5 +1,9 @@
 "
 I am a map that reads a dictionary of the program, without a copy. The dictionary must not change while a rule runs.
+
+```smalltalk
+(CELDictionaryMap on: { 'a' -> 1 } asDictionary) size ""1""
+```
 "
 Class {
 	#name : 'CELDictionaryMap',

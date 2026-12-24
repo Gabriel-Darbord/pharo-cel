@@ -1,5 +1,11 @@
 "
 I stand for an object of the program while a rule runs. The rule never has the object itself: it asks me, and I send only the messages that the class of the object declares. If the class declares nothing, I answer nothing.
+
+```smalltalk
+(CELEnvironment new
+	 variable: 'p' type: Class;
+	 compile: '[p]') valueWith: { 'p' -> Object } ""{Object}""
+```
 "
 Class {
 	#name : 'CELObject',
@@ -29,6 +35,12 @@ CELObject >> asCELValueIn: aRun [
 CELObject >> asPharoValueIn: aRun [
 
 	^ object
+]
+
+{ #category : 'writing' }
+CELObject >> celDescribeWith: aDescriber [
+
+	aDescriber write: 'an object of type ' , type runtimeName
 ]
 
 { #category : 'values' }

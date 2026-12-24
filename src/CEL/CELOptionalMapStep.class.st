@@ -1,5 +1,9 @@
 "
 I am `optMap` or `optFlatMap`: I evaluate the body only when the target has a value.
+
+```smalltalk
+(CELEnvironment extended compile: 'optional.of(1).optMap(x, x + 1)') step class ""CELOptionalMapStep""
+```
 "
 Class {
 	#name : 'CELOptionalMapStep',

@@ -1,5 +1,9 @@
 "
 I am a name that a rule can use, with its type.
+
+```smalltalk
+CELVariable named: 'age' type: CELType int ""age: int""
+```
 "
 Class {
 	#name : 'CELDeclaration',
