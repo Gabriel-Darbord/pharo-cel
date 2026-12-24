@@ -46,3 +46,9 @@ String >> celType [
 
 	^ CELType string
 ]
+
+{ #category : '*CEL' }
+String >> celWriteWith: aFormatter [
+
+	aFormatter write: self
+]

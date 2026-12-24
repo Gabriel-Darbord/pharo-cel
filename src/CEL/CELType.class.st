@@ -299,6 +299,12 @@ CELType >> celType [
 ]
 
 { #category : 'values' }
+CELType >> celWriteWith: aFormatter [
+
+	aFormatter write: self runtimeName
+]
+
+{ #category : 'values' }
 CELType >> convertMap: aMap named: aName in: aRun [
 
 	| keys values |

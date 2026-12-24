@@ -23,6 +23,18 @@ CELLiteralNode >> acceptVisitor: aVisitor [
 ]
 
 { #category : 'testing' }
+CELLiteralNode >> canBeNumber [
+
+	^ value celNumber isNotNil
+]
+
+{ #category : 'testing' }
+CELLiteralNode >> literalInteger [
+
+	^ value celType == CELType int ifTrue: [ value ]
+]
+
+{ #category : 'testing' }
 CELLiteralNode >> startsWithDigit [
 
 	^ value isNumber and: [ self printString first isDigit ]

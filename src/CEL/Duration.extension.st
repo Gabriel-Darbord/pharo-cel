@@ -15,7 +15,23 @@ Duration >> asCELValueIn: aRun [
 ]
 
 { #category : '*CEL' }
+Duration >> celIsZero [
+
+	^ self isZero
+]
+
+{ #category : '*CEL' }
 Duration >> celType [
 
 	^ CELType duration
+]
+
+{ #category : '*CEL' }
+Duration >> celWriteWith: aFormatter [
+
+	"As seconds, in a double."
+
+	aFormatter
+		writeDouble: (self asNanoSeconds / 1000000000) asFloat;
+		write: 's'
 ]

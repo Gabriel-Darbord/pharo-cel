@@ -18,6 +18,12 @@ CELMapNode >> acceptVisitor: aVisitor [
 	^ aVisitor visitMap: self
 ]
 
+{ #category : 'testing' }
+CELMapNode >> canBeNumber [
+
+	^ false
+]
+
 { #category : 'accessing' }
 CELMapNode >> children [
 

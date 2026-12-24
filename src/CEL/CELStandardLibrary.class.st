@@ -174,9 +174,7 @@ CELStandardLibrary >> is: aValue equalTo: anotherValue in: aRun [
 CELStandardLibrary >> is: aValue inList: aCollection in: aRun [
 
 	<cel: '@in(~A, list<~A>) -> bool' cost: #secondSize:>
-	1 to: aCollection size do: [ :index |
-	((aRun require: (aCollection celElementAt: index in: aRun)) celEquals: aValue in: aRun) ifTrue: [ ^ true ] ].
-	^ false
+	^ self list: aCollection includes: aValue in: aRun
 ]
 
 { #category : 'maps' }
@@ -215,9 +213,15 @@ CELStandardLibrary >> list: aCollection followedBy: anotherCollection [
 CELStandardLibrary >> map: aMap at: aKey in: aRun [
 
 	<cel: '_[_](map<~A, ~B>, ~A) -> ~B'>
+	^ self map: aMap at: aKey in: aRun ifAbsent: [ CELFailure noSuchKey ]
+]
+
+{ #category : 'evaluating' }
+CELStandardLibrary >> map: aMap at: aKey in: aRun ifAbsent: aBlock [
+
 	aKey celKey ifNil: [
 		^ CELFailure kind: #unsupportedKey message: ('A map has no keys of the type "{1}"' format: { aKey celType runtimeName }) ].
-	^ aMap at: aKey in: aRun ifAbsent: [ CELFailure noSuchKey ]
+	^ aMap at: aKey in: aRun ifAbsent: aBlock
 ]
 
 { #category : 'private' }

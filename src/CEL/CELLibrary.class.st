@@ -69,10 +69,28 @@ CELLibrary >> bothTextsCost: sizes [
 	^ sizes first + sizes second * 0.1
 ]
 
+{ #category : 'values' }
+CELLibrary >> element: anInteger of: aCollection in: aRun [
+
+	^ aRun require: (aCollection celElementAt: anInteger in: aRun)
+]
+
+{ #category : 'costs' }
+CELLibrary >> firstPlusOneCost: sizes [
+
+	^ sizes first + 1
+]
+
 { #category : 'costs' }
 CELLibrary >> firstSize: sizes [
 
 	^ sizes first
+]
+
+{ #category : 'sizes' }
+CELLibrary >> firstSizeOrLess: sizes [
+
+	^ CELRange from: 0 to: sizes first largest
 ]
 
 { #category : 'accessing' }
@@ -95,6 +113,44 @@ CELLibrary >> implementationFor: anOverload in: aMethod [
 	^ class library: self selector: aMethod selector
 ]
 
+{ #category : 'values' }
+CELLibrary >> invalid: aString [
+	"Answer the error of a function whose arguments have the right types, but not values that it can take."
+
+	^ CELFailure kind: #invalidArgument message: aString
+]
+
+{ #category : 'values' }
+CELLibrary >> list: aCollection hasSameElementsAs: anotherCollection in: aRun [
+
+	^ (self list: aCollection includesAll: anotherCollection in: aRun) and: [
+		  self list: anotherCollection includesAll: aCollection in: aRun ]
+]
+
+{ #category : 'values' }
+CELLibrary >> list: aCollection includes: aValue in: aRun [
+
+	1 to: aCollection size do: [ :index |
+	((self element: index of: aCollection in: aRun) celEquals: aValue in: aRun) ifTrue: [ ^ true ] ].
+	^ false
+]
+
+{ #category : 'values' }
+CELLibrary >> list: aCollection includesAll: anotherCollection in: aRun [
+
+	1 to: anotherCollection size do: [ :index |
+	(self list: aCollection includes: (self element: index of: anotherCollection in: aRun) in: aRun) ifFalse: [ ^ false ] ].
+	^ true
+]
+
+{ #category : 'values' }
+CELLibrary >> list: aCollection includesAny: anotherCollection in: aRun [
+
+	1 to: anotherCollection size do: [ :index |
+	(self list: aCollection includes: (self element: index of: anotherCollection in: aRun) in: aRun) ifTrue: [ ^ true ] ].
+	^ false
+]
+
 { #category : 'accessing' }
 CELLibrary >> macros [
 	"The macros that rules can use together with my functions."
@@ -106,12 +162,13 @@ CELLibrary >> macros [
 CELLibrary >> overloadFrom: aPragma in: aMethod [
 
 	| overload |
-	(#( cel: cel:cost: cel:cost:size: celRuntime: celRuntime:cost: ) includes: aPragma selector) ifFalse: [ ^ nil ].
+	(#( cel: cel:cost: cel:cost:size: celRuntime: celRuntime:cost: celLazy: ) includes: aPragma selector) ifFalse: [ ^ nil ].
 	overload := CELSignatureReader
 		            readFunction: aPragma arguments first
 		            types: (Dictionary newFrom: (self types collect: [ :type | type name -> type ])).
 	overload
-		isDeclared: (aPragma selector beginsWith: 'cel:');
+		isDeclared: (aPragma selector beginsWith: 'celRuntime:') not;
+		isLazy: aPragma selector = #celLazy:;
 		implementation: (self implementationFor: overload in: aMethod).
 	aPragma arguments size > 1 ifTrue: [ overload costRule: (self ruleNamed: aPragma arguments second) ].
 	aPragma arguments size > 2 ifTrue: [ overload sizeRule: (self ruleNamed: aPragma arguments third) ].
@@ -127,6 +184,13 @@ CELLibrary >> overloads [
 			class methods do: [ :method |
 				method pragmas do: [ :pragma | (self overloadFrom: pragma in: method) ifNotNil: [ :overload | overloads add: overload ] ] ] ].
 	^ overloads
+]
+
+{ #category : 'costs' }
+CELLibrary >> pairsCost: sizes [
+	"The cost of comparing each element of a list with each one of another."
+
+	^ sizes first * sizes second + 1
 ]
 
 { #category : 'costs' }
@@ -172,7 +236,7 @@ CELLibrary >> regexFor: aPattern readingTimes: anInteger in: aRun [
 { #category : 'private' }
 CELLibrary >> ruleNamed: aSelector [
 
-	^ [ :sizes | self perform: aSelector with: sizes ]
+	^ aSelector ifNotNil: [ [ :sizes | self perform: aSelector with: sizes ] ]
 ]
 
 { #category : 'costs' }
@@ -192,6 +256,12 @@ CELLibrary >> textCost: sizes [
 	"The cost of reading the first argument once, when it is a text or bytes: a tenth for each character."
 
 	^ sizes first * 0.1
+]
+
+{ #category : 'costs' }
+CELLibrary >> twicePairsCost: sizes [
+
+	^ sizes first * sizes second * 2 + 1
 ]
 
 { #category : 'accessing' }

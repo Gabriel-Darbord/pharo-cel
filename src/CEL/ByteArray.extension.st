@@ -37,3 +37,9 @@ ByteArray >> celType [
 
 	^ CELType bytes
 ]
+
+{ #category : '*CEL' }
+ByteArray >> celWriteWith: aFormatter [
+
+	aFormatter write: (CELUTF8 decodeReplacing: self)
+]

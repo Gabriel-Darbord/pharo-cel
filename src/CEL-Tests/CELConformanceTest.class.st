@@ -23,9 +23,33 @@ CELConformanceTest >> testBasic [
 ]
 
 { #category : 'tests' }
+CELConformanceTest >> testBindingsExtension [
+
+	self assertAllPassIn: 'bindings_ext'
+]
+
+{ #category : 'tests' }
+CELConformanceTest >> testBlockExtension [
+
+	self assertAllPassIn: 'block_ext'
+]
+
+{ #category : 'tests' }
 CELConformanceTest >> testConversions [
 
 	self assertAllPassIn: 'conversions'
+]
+
+{ #category : 'tests' }
+CELConformanceTest >> testEncodersExtension [
+
+	self assertAllPassIn: 'encoders_ext'
+]
+
+{ #category : 'tests' }
+CELConformanceTest >> testEnums [
+
+	self assertAllPassIn: 'enums'
 ]
 
 { #category : 'tests' }
@@ -53,6 +77,12 @@ CELConformanceTest >> testLists [
 ]
 
 { #category : 'tests' }
+CELConformanceTest >> testListsExtension [
+
+	self assertAllPassIn: 'lists_ext'
+]
+
+{ #category : 'tests' }
 CELConformanceTest >> testLogic [
 
 	self assertAllPassIn: 'logic'
@@ -65,9 +95,33 @@ CELConformanceTest >> testMacros [
 ]
 
 { #category : 'tests' }
+CELConformanceTest >> testMacros2 [
+
+	self assertAllPassIn: 'macros2'
+]
+
+{ #category : 'tests' }
+CELConformanceTest >> testMathExtension [
+
+	self assertAllPassIn: 'math_ext'
+]
+
+{ #category : 'tests' }
 CELConformanceTest >> testNamespace [
 
 	self assertAllPassIn: 'namespace'
+]
+
+{ #category : 'tests' }
+CELConformanceTest >> testNetworkExtension [
+
+	self assertAllPassIn: 'network_ext'
+]
+
+{ #category : 'tests' }
+CELConformanceTest >> testOptionals [
+
+	self assertAllPassIn: 'optionals'
 ]
 
 { #category : 'tests' }
@@ -83,13 +137,37 @@ CELConformanceTest >> testPlumbing [
 ]
 
 { #category : 'tests' }
+CELConformanceTest >> testProto2Extension [
+
+	self assertAllPassIn: 'proto2_ext'
+]
+
+{ #category : 'tests' }
+CELConformanceTest >> testRegexExtension [
+
+	self assertAllPassIn: 'regex_ext'
+]
+
+{ #category : 'tests' }
 CELConformanceTest >> testString [
 
 	self assertAllPassIn: 'string'
 ]
 
 { #category : 'tests' }
+CELConformanceTest >> testStringExtension [
+
+	self assertAllPassIn: 'string_ext'
+]
+
+{ #category : 'tests' }
 CELConformanceTest >> testTimestamps [
 
 	self assertAllPassIn: 'timestamps'
+]
+
+{ #category : 'tests' }
+CELConformanceTest >> testTypeDeduction [
+
+	self assertAllPassIn: 'type_deduction'
 ]

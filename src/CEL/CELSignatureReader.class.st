@@ -83,6 +83,7 @@ CELSignatureReader >> readFunction [
 	| head receiver name parameters result |
 	head := stream upTo: $(.
 	name := head copyAfterLast: $..
+	(head isEmpty or: [ head last = $. ]) ifTrue: [ self signalInvalid ].
 	receiver := self receiverIn: head.
 	parameters := self readTypesUntil: $).
 	result := (stream peekFor: $-)

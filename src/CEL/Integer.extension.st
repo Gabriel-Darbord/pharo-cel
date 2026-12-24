@@ -31,6 +31,12 @@ Integer >> celType [
 ]
 
 { #category : '*CEL' }
+Integer >> celWriteWith: aFormatter [
+
+	aFormatter write: self printString
+]
+
+{ #category : '*CEL' }
 Integer >> checkedAsCELInt [
 	"Answer me, or a failure if 64 bits are not enough for me."
 

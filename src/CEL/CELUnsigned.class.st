@@ -70,6 +70,12 @@ CELUnsigned >> celEquals: aValue in: aRun [
 ]
 
 { #category : 'values' }
+CELUnsigned >> celIsZero [
+
+	^ value = 0
+]
+
+{ #category : 'values' }
 CELUnsigned >> celKey [
 
 	^ value
@@ -93,6 +99,12 @@ CELUnsigned >> celPrintOn: aStream [
 CELUnsigned >> celType [
 
 	^ CELType uint
+]
+
+{ #category : 'values' }
+CELUnsigned >> celWriteWith: aFormatter [
+
+	aFormatter write: value printString
 ]
 
 { #category : 'comparing' }

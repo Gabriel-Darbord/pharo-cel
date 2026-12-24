@@ -16,7 +16,19 @@ DateAndTime >> asCELValueIn: aRun [
 ]
 
 { #category : '*CEL' }
+DateAndTime >> celIsZero [
+
+	^ self = (DateAndTime year: 1 month: 1 day: 1 hour: 0 minute: 0 second: 0 offset: Duration zero)
+]
+
+{ #category : '*CEL' }
 DateAndTime >> celType [
 
 	^ CELType timestamp
+]
+
+{ #category : '*CEL' }
+DateAndTime >> celWriteWith: aFormatter [
+
+	aFormatter write: (CELTimestampFormat textOf: self)
 ]

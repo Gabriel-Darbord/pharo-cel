@@ -24,6 +24,12 @@ Number >> celEquals: aValue in: aRun [
 ]
 
 { #category : '*CEL' }
+Number >> celIsZero [
+
+	^ self = 0
+]
+
+{ #category : '*CEL' }
 Number >> celNumber [
 
 	^ self

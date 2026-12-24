@@ -19,6 +19,18 @@ CELListNode >> acceptVisitor: aVisitor [
 	^ aVisitor visitList: self
 ]
 
+{ #category : 'testing' }
+CELListNode >> canBeNumber [
+
+	^ false
+]
+
+{ #category : 'testing' }
+CELListNode >> canBeNumbers [
+
+	^ elements isNotEmpty and: [ elements allSatisfy: [ :each | each canBeNumber ] ]
+]
+
 { #category : 'accessing' }
 CELListNode >> children [
 
@@ -49,6 +61,12 @@ CELListNode >> initialize [
 CELListNode >> isOptionalAt: anInteger [
 
 	^ optionalIndexes includes: anInteger
+]
+
+{ #category : 'accessing' }
+CELListNode >> listElements [
+
+	^ elements
 ]
 
 { #category : 'accessing' }

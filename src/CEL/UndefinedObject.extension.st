@@ -7,6 +7,12 @@ UndefinedObject >> asCELValueIn: aRun [
 ]
 
 { #category : '*CEL' }
+UndefinedObject >> celIsZero [
+
+	^ true
+]
+
+{ #category : '*CEL' }
 UndefinedObject >> celPrintOn: aStream [
 
 	aStream << 'null'
@@ -16,4 +22,10 @@ UndefinedObject >> celPrintOn: aStream [
 UndefinedObject >> celType [
 
 	^ CELType null
+]
+
+{ #category : '*CEL' }
+UndefinedObject >> celWriteWith: aFormatter [
+
+	aFormatter write: 'null'
 ]

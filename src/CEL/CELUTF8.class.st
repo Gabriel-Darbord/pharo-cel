@@ -29,6 +29,29 @@ CELUTF8 class >> decode: aByteArray [
 							   ifFalse: [ (self readCharacter: byte from: stream) ifNil: [ ^ nil ] ]) ] ]
 ]
 
+{ #category : 'decoding' }
+CELUTF8 class >> decodeReplacing: aByteArray [
+	"One replacement character stands for all bytes in a row that are not UTF-8."
+
+	| stream isAfterReplacement |
+	stream := aByteArray readStream.
+	isAfterReplacement := false.
+	^ String new: aByteArray size streamContents: [ :text |
+			  [ stream atEnd ] whileFalse: [
+					  | byte start character |
+					  byte := stream next.
+					  start := stream position.
+					  character := byte < 128
+						               ifTrue: [ Character value: byte ]
+						               ifFalse: [ self readCharacter: byte from: stream ].
+					  character
+						  ifNil: [
+								  stream position: start.
+								  isAfterReplacement ifFalse: [ text nextPut: (Character value: 16rFFFD) ] ]
+						  ifNotNil: [ text nextPut: character ].
+					  isAfterReplacement := character isNil ] ]
+]
+
 { #category : 'private' }
 CELUTF8 class >> read: anInteger bytesAfter: aStart from: aStream minimum: aMinimum [
 

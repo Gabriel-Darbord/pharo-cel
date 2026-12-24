@@ -38,3 +38,9 @@ Float >> celType [
 
 	^ CELType double
 ]
+
+{ #category : '*CEL' }
+Float >> celWriteWith: aFormatter [
+
+	aFormatter writeDouble: self
+]

@@ -88,15 +88,6 @@ CELChecker >> mapFrom: aKeyType to: aValueType [
 	^ matcher checked: (CELType mapFrom: (matcher resolve: aKeyType) to: (matcher resolve: aValueType))
 ]
 
-{ #category : 'fields' }
-CELChecker >> optionalOf: aType [
-	"There is no optional value in an optional value when a field is selected."
-
-	^ aType isOptional
-		  ifTrue: [ aType ]
-		  ifFalse: [ matcher checked: (CELType optionalOf: aType) ]
-]
-
 { #category : 'calls' }
 CELChecker >> overloadsOf: overloads accepting: types [
 
@@ -170,13 +161,15 @@ CELChecker >> typeOfAll: overloads with: types [
 
 { #category : 'fields' }
 CELChecker >> typeOfField: aNode [
-	"A field of an optional value is an optional value."
+	"A field of an optional value is an optional value, and so is one that is selected with a question mark."
 
-	| type |
+	| type isOptional |
 	type := matcher resolve: (self visit: aNode operand).
-	^ type isOptional
-		  ifTrue: [ self optionalOf: (self typeOfField: aNode in: type first) ]
-		  ifFalse: [ self typeOfField: aNode in: type ]
+	isOptional := type isOptional or: [ aNode isOptional ].
+	type := self typeOfField: aNode in: type withoutOptional.
+	^ isOptional
+		  ifTrue: [ matcher checked: (CELType optionalOf: type) ]
+		  ifFalse: [ type ]
 ]
 
 { #category : 'fields' }
@@ -392,15 +385,11 @@ CELChecker >> visitQuantifier: aNode [
 { #category : 'visiting' }
 CELChecker >> visitSelect: aNode [
 
-	| type |
 	(aNode qualifiedName isNil or: [ self startsWithLocal: aNode qualifiedName ]) ifFalse: [
 			(self declarationFor: aNode) ifNotNil: [ :declaration |
 					aNode reference: declaration.
 					^ declaration type ] ].
-	type := self typeOfField: aNode.
-	^ aNode isOptional
-		  ifTrue: [ self optionalOf: type ]
-		  ifFalse: [ type ]
+	^ self typeOfField: aNode
 ]
 
 { #category : 'visiting' }

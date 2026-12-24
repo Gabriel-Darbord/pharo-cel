@@ -20,6 +20,12 @@ CELStructNode >> acceptVisitor: aVisitor [
 	^ aVisitor visitStruct: self
 ]
 
+{ #category : 'testing' }
+CELStructNode >> canBeNumber [
+
+	^ false
+]
+
 { #category : 'accessing' }
 CELStructNode >> children [
 

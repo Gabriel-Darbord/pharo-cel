@@ -16,7 +16,8 @@ Class {
 		'implementation',
 		'costRule',
 		'sizeRule',
-		'isDeclared'
+		'isDeclared',
+		'isLazy'
 	],
 	#category : 'CEL-Types',
 	#package : 'CEL',
@@ -111,6 +112,19 @@ CELOverload >> isDeclared: anObject [
 ]
 
 { #category : 'accessing' }
+CELOverload >> isLazy [
+	"Whether my implementation gets a block for the last argument."
+
+	^ isLazy
+]
+
+{ #category : 'accessing' }
+CELOverload >> isLazy: anObject [
+
+	isLazy := anObject
+]
+
+{ #category : 'accessing' }
 CELOverload >> isMember [
 
 	^ isMember
@@ -151,7 +165,8 @@ CELOverload >> setName: aString parameters: types result: aType [
 	parameterTypes := types.
 	resultType := aType.
 	isMember := false.
-	isDeclared := true
+	isDeclared := true.
+	isLazy := false
 ]
 
 { #category : 'accessing' }

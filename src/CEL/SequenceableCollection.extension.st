@@ -40,6 +40,12 @@ SequenceableCollection >> celFirstOf: elements at: anInteger in: aRun [
 ]
 
 { #category : '*CEL' }
+SequenceableCollection >> celIsZero [
+
+	^ self isEmpty
+]
+
+{ #category : '*CEL' }
 SequenceableCollection >> celPrintOn: aStream [
 
 	aStream << '['.
@@ -69,4 +75,10 @@ SequenceableCollection >> celSize [
 SequenceableCollection >> celType [
 
 	^ CELType list
+]
+
+{ #category : '*CEL' }
+SequenceableCollection >> celWriteWith: aFormatter [
+
+	aFormatter writeList: self
 ]

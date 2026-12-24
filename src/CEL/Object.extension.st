@@ -33,6 +33,13 @@ Object >> celHasFieldAt: aName in: aRun [
 ]
 
 { #category : '*CEL' }
+Object >> celIsZero [
+	"Whether I am the value that stands for nothing, such as 0 or an empty text. See `optional.ofNonZeroValue`."
+
+	^ false
+]
+
+{ #category : '*CEL' }
 Object >> celKey [
 	"Answer me in the form that the keys of a map have, or nil if I cannot be a key."
 
@@ -77,6 +84,13 @@ Object >> celSize [
 Object >> celType [
 
 	^ CELType opaque
+]
+
+{ #category : '*CEL' }
+Object >> celWriteWith: aFormatter [
+	"Write the text that the conversion `%s` makes of me."
+
+	aFormatter conversion: $s cannotTake: self
 ]
 
 { #category : '*CEL' }

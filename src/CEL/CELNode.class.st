@@ -22,6 +22,20 @@ Class {
 	#tag : 'Tree'
 }
 
+{ #category : 'testing' }
+CELNode >> canBeNumber [
+	"Whether my value can be a number, as far as one sees without a check of the types."
+
+	^ true
+]
+
+{ #category : 'testing' }
+CELNode >> canBeNumbers [
+	"Whether I can be a list of numbers."
+
+	^ self canBeNumber
+]
+
 { #category : 'accessing' }
 CELNode >> children [
 	"The nodes under me, in the order in which they stand in the text."
@@ -41,6 +55,20 @@ CELNode >> isFieldSelection [
 	"Whether I am written as `something.field`, and so can be tested with `has`."
 
 	^ false
+]
+
+{ #category : 'accessing' }
+CELNode >> listElements [
+	"The nodes of my elements if I am written as a list, or nil."
+
+	^ nil
+]
+
+{ #category : 'testing' }
+CELNode >> literalInteger [
+	"The integer that I am if I am written as one, or nil."
+
+	^ nil
 ]
 
 { #category : 'accessing' }

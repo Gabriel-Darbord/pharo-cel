@@ -79,6 +79,15 @@ CELRange >> hash [
 	^ smallest hash bitXor: largest hash
 ]
 
+{ #category : 'arithmetic' }
+CELRange >> highBit [
+	"Whole numbers understand this too: it is how often one can halve them."
+
+	^ self class from: smallest ceiling highBit to: (self isLimited
+			   ifTrue: [ largest ceiling highBit ]
+			   ifFalse: [ largest ])
+]
+
 { #category : 'testing' }
 CELRange >> isLimited [
 

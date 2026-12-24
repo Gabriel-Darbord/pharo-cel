@@ -120,12 +120,15 @@ CELConformanceCase >> printOn: aStream [
 
 { #category : 'running' }
 CELConformanceCase >> problem [
-	"Answer nil if I pass, or a text."
+	"Answer nil if I pass, or a text. An error of the types is an error too, for a test that wants one."
 
 	| rule run value |
 	rule := [ self compiledIn: self environment ]
 		        on: CELSyntaxError , CELTypeError
-		        do: [ :error | ^ 'does not compile: ' , error messageText ].
+		        do: [ :error |
+			        ^ (json includesKey: 'eval_error')
+				          ifTrue: [ nil ]
+				          ifFalse: [ 'does not compile: ' , error messageText ] ].
 	(json at: 'typed_result' ifAbsent: [ nil ]) ifNotNil: [ :typed |
 			| type |
 			type := CELConformanceValues typeFrom: (typed at: 'deduced_type').

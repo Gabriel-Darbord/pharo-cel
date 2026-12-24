@@ -66,6 +66,12 @@ CELMap >> celHasFieldAt: aName in: aRun [
 ]
 
 { #category : 'values' }
+CELMap >> celIsZero [
+
+	^ self size = 0
+]
+
+{ #category : 'values' }
 CELMap >> celOptionalFieldAt: aName in: aRun [
 
 	| value |
@@ -100,6 +106,12 @@ CELMap >> celSize [
 CELMap >> celType [
 
 	^ CELType map
+]
+
+{ #category : 'values' }
+CELMap >> celWriteWith: aFormatter [
+
+	aFormatter writeMap: self
 ]
 
 { #category : 'testing' }

@@ -13,6 +13,12 @@ Boolean >> asCELValueIn: aRun [
 ]
 
 { #category : '*CEL' }
+Boolean >> celIsZero [
+
+	^ self not
+]
+
+{ #category : '*CEL' }
 Boolean >> celKey [
 
 	^ self
@@ -28,4 +34,10 @@ Boolean >> celPrintOn: aStream [
 Boolean >> celType [
 
 	^ CELType bool
+]
+
+{ #category : '*CEL' }
+Boolean >> celWriteWith: aFormatter [
+
+	aFormatter write: self printString
 ]

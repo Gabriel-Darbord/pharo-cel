@@ -32,6 +32,29 @@ CELMacroCall >> arguments [
 ]
 
 { #category : 'building' }
+CELMacroCall >> bind: aName to: aNode in: aBlock [
+	"The block gets a node that stands for the value, which is computed once. The name must be one that nobody can write."
+
+	^ (self newNode: CELBindNode)
+		  name: aName;
+		  value: aNode;
+		  body: (aBlock value: (self name: aName));
+		  yourself
+]
+
+{ #category : 'building' }
+CELMacroCall >> call: aName on: aNode with: nodes [
+	"The first node is nil if it is no member function."
+
+	^ CELCallNode new
+		  position: node position;
+		  function: aName;
+		  target: aNode;
+		  arguments: nodes;
+		  yourself
+]
+
+{ #category : 'building' }
 CELMacroCall >> comprehension: aClass variables: anInteger [
 	"Answer a new node that goes through my target."
 
@@ -47,6 +70,24 @@ CELMacroCall >> expandedTo: aNode [
 	aNode position ifNil: [ aNode position: node position ].
 	^ (self newNode: CELExpandedNode)
 		  expansion: aNode;
+		  yourself
+]
+
+{ #category : 'building' }
+CELMacroCall >> listOf: nodes [
+
+	^ CELListNode new
+		  position: node position;
+		  elements: nodes;
+		  yourself
+]
+
+{ #category : 'building' }
+CELMacroCall >> name: aName [
+
+	^ CELIdentifierNode new
+		  position: node position;
+		  name: aName;
 		  yourself
 ]
 
@@ -113,4 +154,14 @@ CELMacroCall >> variables: anInteger [
 	names asSet size = names size ifFalse: [
 		self signal: 'The two variables have the same name' at: (self argument: 2) expected: 'another name' ].
 	^ names
+]
+
+{ #category : 'building' }
+CELMacroCall >> wholeNumber: anInteger [
+	"The number that is written as this argument."
+
+	| argument |
+	argument := self argument: anInteger.
+	^ argument literalInteger ifNil: [
+		  self signal: 'The macro "' , node function , '" needs a number here' at: argument expected: 'an integer' ]
 ]

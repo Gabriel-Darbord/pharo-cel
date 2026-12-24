@@ -28,12 +28,13 @@ CELPlanner >> bind: namesAndValues body: aBody at: aNode [
 	locals := OrderedCollection new.
 	indexes := OrderedCollection new.
 	namesAndValues pairsDo: [ :name :value |
-			| step |
+			| step index |
 			step := self with: locals do: [ self visit: value ].
-			indexes add: self newLocal.
+			index := self newLocal.
+			indexes add: index.
 			locals add: name -> [
 					CELLazyStep new
-						index: indexes last;
+						index: index;
 						value: step;
 						yourself ] ].
 	body := self with: locals do: [ self visit: aBody ].
@@ -160,6 +161,13 @@ CELPlanner >> setEnvironment: anEnvironment [
 	localCount := 0
 ]
 
+{ #category : 'planning' }
+CELPlanner >> stepClassFor: overloads [
+	^ (overloads anySatisfy: [ :each | each isLazy ])
+		  ifTrue: [ CELLazyCallStep ]
+		  ifFalse: [ CELCallStep ]
+]
+
 { #category : 'private - names' }
 CELPlanner >> stepForName: aNode [
 	"The node is a name such as `a` or `a.b.c` that the type checker did not look up. Answer nil if it is made of something else than names, or if it begins with a local variable."
@@ -192,7 +200,7 @@ CELPlanner >> undeclared: aName [
 	^ CELFailure kind: #undeclaredReference message: ('"{1}" is not declared' format: { aName })
 ]
 
-{ #category : 'visiting - macros' }
+{ #category : 'visiting' }
 CELPlanner >> visitBind: aNode [
 
 	^ self
@@ -203,7 +211,7 @@ CELPlanner >> visitBind: aNode [
 		  at: aNode
 ]
 
-{ #category : 'visiting - macros' }
+{ #category : 'visiting' }
 CELPlanner >> visitBlock: aNode [
 	"Each slot can use those before it."
 
@@ -228,14 +236,14 @@ CELPlanner >> visitCall: aNode [
 	function ifNil: [ ^ self failure: (self undeclared: aNode function) at: aNode ].
 	overloads := function overloadsForMember: arguments size > aNode arguments size arguments: arguments size.
 	^ self
-		  place: (CELCallStep new
+		  place: ((self stepClassFor: overloads) new
 				   setName: function name
 				   arguments: (arguments collect: [ :each | self visit: each ] as: Array)
 				   overloads: overloads)
 		  at: aNode
 ]
 
-{ #category : 'visiting - macros' }
+{ #category : 'visiting' }
 CELPlanner >> visitCollect: aNode [
 
 	^ self plan: CELCollectStep new transformationOf: aNode
@@ -253,7 +261,7 @@ CELPlanner >> visitConditional: aNode [
 		  at: aNode
 ]
 
-{ #category : 'visiting - macros' }
+{ #category : 'visiting' }
 CELPlanner >> visitExpanded: aNode [
 
 	^ self visit: aNode expansion
@@ -311,7 +319,7 @@ CELPlanner >> visitMap: aNode [
 		  at: aNode
 ]
 
-{ #category : 'visiting - macros' }
+{ #category : 'visiting' }
 CELPlanner >> visitMapEntries: aNode [
 
 	| step |
@@ -321,7 +329,7 @@ CELPlanner >> visitMapEntries: aNode [
 	^ self plan: step transformationOf: aNode
 ]
 
-{ #category : 'visiting - macros' }
+{ #category : 'visiting' }
 CELPlanner >> visitOptionalMap: aNode [
 
 	| step index |
@@ -346,7 +354,7 @@ CELPlanner >> visitPresence: aNode [
 		  at: aNode
 ]
 
-{ #category : 'visiting - macros' }
+{ #category : 'visiting' }
 CELPlanner >> visitQuantifier: aNode [
 
 	| step |
