@@ -97,7 +97,7 @@ Metacello new
 
 Then run the package `CEL-Tests` in the test runner. The tests also run the examples of the class comments, and those of these pages.
 
-The programs in `tools/` make the files in `conformance/` again. They are written in Go, and only needed for this. To compare 50,000 new expressions with cel-go:
+The programs in `tools/` make the files in `conformance/` again, and the table of `CELRegexCaseFolding`. They are written in Go, and only needed for this. To compare 50,000 new expressions with cel-go:
 
 ```bash
 cd tools

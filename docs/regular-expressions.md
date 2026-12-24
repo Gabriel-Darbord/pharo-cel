@@ -18,11 +18,11 @@ Write a pattern after an `r`, as in `r"\d"`. Without it, each backslash is writt
 - `*`, `+`, `?`, `{2,5}`, and the lazy forms such as `*?`
 - `a|b`, groups `(a)`, `(?:a)` and `(?P<name>a)`
 - `^`, `$`, `\A`, `\z`
-- flags: `(?i)` for upper and lower case, `(?m)`, `(?s)`, `(?U)`
+- flags: `(?i)` for upper and lower case, `(?m)`, `(?s)`, `(?U)`. With `(?i)`, all forms of a character are the same, as in Unicode: `(?i)k` finds the sign of Kelvin too
 
 RE2 has no references to a group (`\1` in a pattern) and does not look around (`(?=a)`), because they cannot be done in linear time.
 
-Two things of RE2 are missing here: scripts such as `\p{Greek}`, and `\C`. A pattern has at most 10,000 instructions and 250 groups in each other, and repeats a part at most 1,000 times.
+Two things of RE2 are missing here: scripts such as `\p{Greek}`, and `\C`. The categories are those of the Unicode tables in Pharo, which are older than those of Go. So `\p{Lu}` does not know the letters that came later. A pattern has at most 10,000 instructions and 250 groups in each other, and repeats a part at most 1,000 times.
 
 ## Why this library has its own engine
 

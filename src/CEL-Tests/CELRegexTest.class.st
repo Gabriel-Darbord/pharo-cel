@@ -26,6 +26,29 @@ CELRegexTest >> testAllMatches [
 	self assert: (((CELRegex on: '^a') allMatchesIn: 'aaa') collect: [ :match | match start ] as: Array) equals: #( 1 )
 ]
 
+{ #category : 'tests' }
+CELRegexTest >> testCaseIsIgnored [
+	"Some characters have more than two forms: s, S and the long s (383), k, K and the sign of Kelvin (8490), the three forms of sigma (931, 962 and 963). The last ones came with newer versions of Unicode."
+
+	#( #( 115 83 383 ) #( 107 75 8490 ) #( 963 931 962 ) #( 181 924 956 ) #( 223 7838 ) #( 4304 7312 ) ) do: [ :group |
+			group do: [ :each |
+					| regex |
+					regex := CELRegex on: '(?i)^\x{' , (each printStringBase: 16) , '}$'.
+					group do: [ :other | self assert: (regex matches: (Character value: other) asString) description: regex pattern ].
+					self deny: (regex matches: 'a') ] ]
+]
+
+{ #category : 'tests' }
+CELRegexTest >> testCaseIsIgnoredInSets [
+
+	| longS |
+	longS := (Character value: 383) asString.
+	#( '(?i)^[a-z]$' '(?i)^\w$' '(?i)^[[:upper:]]$' '(?i)^\p{Lu}$' '^\p{Ll}$' ) do: [ :pattern |
+		self assert: ((CELRegex on: pattern) matches: longS) description: pattern ].
+	#( '^[a-z]$' '^\w$' '(?i)^[^s]$' '(?i)^\W$' '^\p{Lu}$' ) do: [ :pattern |
+		self deny: ((CELRegex on: pattern) matches: longS) description: pattern ]
+]
+
 { #category : 'tests - matching' }
 CELRegexTest >> testCharacters [
 

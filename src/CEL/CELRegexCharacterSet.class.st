@@ -121,10 +121,7 @@ CELRegexCharacterSet >> addCharacter: aCharacter [
 CELRegexCharacterSet >> addFolded: aBlock [
 	"Add the characters of which another case is in the block."
 
-	self addTest: [ :code |
-			| character |
-			character := Character value: code.
-			(aBlock value: character asLowercase asInteger) or: [ aBlock value: character asUppercase asInteger ] ]
+	self addTest: [ :code | (CELRegexCaseFolding othersOf: code) anySatisfy: aBlock ]
 ]
 
 { #category : 'adding' }
@@ -132,15 +129,7 @@ CELRegexCharacterSet >> addFoldedFrom: aCharacter to: anotherCharacter [
 	"Add the characters, and those that differ from them only by their case."
 
 	self addFrom: aCharacter to: anotherCharacter.
-	self addFolded: tests last.
-	anotherCharacter asInteger - aCharacter asInteger < 200 ifTrue: [
-			aCharacter asInteger to: anotherCharacter asInteger do: [ :code |
-					| character |
-					character := Character value: code.
-					character isLetter ifTrue: [
-							self
-								addCharacter: character asLowercase;
-								addCharacter: character asUppercase ] ] ]
+	self addFolded: tests last
 ]
 
 { #category : 'adding' }
