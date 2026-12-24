@@ -44,9 +44,10 @@ environment := CELEnvironment new
 		type
 			field: 'name' type: 'string';
 			field: 'classes' type: 'list<ClassInfo>' selector: #classList ];
-	variable: 'package' type: PBSmalltalkPackageMessage;
+	variable: 'info' type: PBSmalltalkPackageMessage;
 	yourself.
-rule := environment compile: '...'
+rule := environment compile: 'info.name == "Kernel" && info.classes.all(c, c.info_size < 100u)'.
+rule valueWith: { 'info' -> aMessage }
 ```
 
 [PharoProtoBuf](https://github.com/NicolasAnquetil/PharoProtoBuf) reads and writes the fields of a message, and has no classes for messages yet. Read the fields into a dictionary or an object of your own, and give this to the rule.

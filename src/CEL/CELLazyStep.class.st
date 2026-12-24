@@ -29,7 +29,7 @@ CELLazyStep >> index: anObject [
 	index := anObject
 ]
 
-{ #category : 'accessing' }
+{ #category : 'evaluating' }
 CELLazyStep >> value [
 
 	^ value

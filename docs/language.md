@@ -30,6 +30,8 @@ A string can have the escapes `\n`, `\t`, `\"`, `\\`, `\x41` and `\u00e9`. After
 
 `//` starts a comment.
 
+Some words cannot be the name of a variable, because CEL keeps them for later: `as`, `break`, `const`, `continue`, `else`, `for`, `function`, `if`, `import`, `let`, `loop`, `package`, `namespace`, `return`, `var`, `void` and `while`. They can be the name of a field.
+
 ## Operators
 
 From the ones that are applied first to the ones that are applied last:

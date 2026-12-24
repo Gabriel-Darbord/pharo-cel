@@ -53,7 +53,7 @@ CELConstant >> stepIn: aPlanner [
 		  yourself
 ]
 
-{ #category : 'accessing' }
+{ #category : 'evaluating' }
 CELConstant >> value [
 
 	^ value

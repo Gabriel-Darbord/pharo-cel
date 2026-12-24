@@ -52,7 +52,7 @@ CELEntry >> printOn: aStream [
 		print: value
 ]
 
-{ #category : 'accessing' }
+{ #category : 'evaluating' }
 CELEntry >> value [
 
 	^ value

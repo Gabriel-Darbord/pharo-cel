@@ -133,7 +133,7 @@ CELUnsigned >> setValue: anInteger [
 	value := anInteger
 ]
 
-{ #category : 'accessing' }
+{ #category : 'evaluating' }
 CELUnsigned >> value [
 
 	^ value

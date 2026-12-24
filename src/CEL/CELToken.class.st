@@ -108,7 +108,7 @@ CELToken >> text [
 	^ text
 ]
 
-{ #category : 'accessing' }
+{ #category : 'evaluating' }
 CELToken >> value [
 
 	^ value

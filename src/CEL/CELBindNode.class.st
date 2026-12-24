@@ -56,7 +56,7 @@ CELBindNode >> name: anObject [
 	name := anObject
 ]
 
-{ #category : 'accessing' }
+{ #category : 'evaluating' }
 CELBindNode >> value [
 
 	^ value

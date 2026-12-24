@@ -28,7 +28,7 @@ CELConstantStep >> isConstant [
 	^ true
 ]
 
-{ #category : 'accessing' }
+{ #category : 'evaluating' }
 CELConstantStep >> value [
 
 	^ value

@@ -97,7 +97,7 @@ CELRegexAssertion >> instructionBefore: anInstruction in: aBuilder [
 			   yourself)
 ]
 
-{ #category : 'accessing' }
+{ #category : 'testing' }
 CELRegexAssertion >> isBeginOfText [
 
 	^ isBeginOfText

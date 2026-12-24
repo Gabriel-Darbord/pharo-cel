@@ -46,7 +46,7 @@ CELLiteralNode >> startsWithDigit [
 	^ value isNumber and: [ self printString first isDigit ]
 ]
 
-{ #category : 'accessing' }
+{ #category : 'evaluating' }
 CELLiteralNode >> value [
 
 	^ value
