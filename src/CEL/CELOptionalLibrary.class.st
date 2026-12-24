@@ -1,7 +1,7 @@
 "
 I give values that may be absent: `optional.of`, `optional.none`, `a.?b`, `a[?b]`, `[?a]`, `optMap` and what else belongs to them.
 
-```
+```smalltalk
 CEL evaluate: 'user.?nickname.orValue(user.name)' with: { 'user' -> { 'name' -> 'Ada' } asDictionary } asDictionary ""'Ada'""
 ```
 

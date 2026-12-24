@@ -1,0 +1,96 @@
+# Rules of strangers
+
+A rule that somebody else wrote runs inside your image. This page says what stops it from doing harm, and what is left for you to do.
+
+## It reaches nothing else
+
+A rule can use the variables, the functions and the types of its environment. It cannot name a class of the image, and an object answers only what its class declares: see [Give your objects to a rule](objects.md). An error message says nothing about an object, except the name that was given to its type.
+
+## It stops
+
+Everything that a rule does has a cost. Reading a variable or a field costs about 1, and so does a call of a simple function. Going through a text costs 1 for 10 characters. A loop pays for each element, and an operation on a long list pays for its length. The cost is taken *before* the work is done, so a rule cannot even begin something that is too large.
+
+When the cost is more than the limit, the rule stops. No operator of the rule can hide this.
+
+```smalltalk
+expensive := 'lists.range(1000).all(a, lists.range(1000).all(b, lists.range(1000).all(c, true)))'.
+rule := CELEnvironment extended compile: expensive.
+rule valueWith: {  }. "CELLimitExceeded: The rule costs more than 1000000"
+```
+
+The limit is for one evaluation. It is 1,000,000 if you say nothing, which is what Kubernetes allows for one rule. Most rules need less than 1,000, so a lower limit is a good idea:
+
+```smalltalk
+small := CELEnvironment new
+	limit: 1000;
+	variable: 'roles' type: 'list<string>';
+	compile: 'roles.exists(r, r == "editor")'.
+(small evaluateWith: { 'roles' -> #( 'author' 'editor' ) }) cost. "7"
+```
+
+## Refuse it before it runs
+
+The cost can also be estimated. The answer is a range. How long a text or a list of your program can be is not known, so say it. Else the largest cost can be infinite.
+
+```smalltalk
+environment := CELEnvironment new
+	variable: 'roles' type: 'list<string>';
+	sizeOf: 'roles' atMost: 100;
+	sizeOf: 'roles.@items' atMost: 20;
+	yourself.
+(environment compile: 'roles.exists(r, r == "editor")') estimatedCost largest. "361.0"
+```
+
+`user.roles` is the path of a field, `@items` stands for the elements of a list, and `@keys` and `@values` for what is in a map.
+
+`estimateLimit:` refuses a rule when it is compiled, so that its author sees it at once:
+
+```smalltalk
+environment
+	estimateLimit: 1000;
+	compile: 'roles.all(a, roles.all(b, a == b))'. "CELCostError: The rule can cost 60201, and the limit is 1000"
+```
+
+The estimate does not replace the limit. In two cases a rule can cost more than its largest estimate. One is a search for *all* matches of a pattern such as `a(.*b)?`. The other is a set of your program in a variable of the type `dyn`. And your values can be longer than you said. The limit counts all of this while the rule runs.
+
+## Other limits
+
+| What | Limit |
+| --- | --- |
+| Length of the text of a rule | 100,000 characters |
+| Depth of an expression | 250 levels |
+| Elements of `lists.range` | 1,000,000 |
+| Digits after the point in `format` | 100 |
+| Size of a regular expression | 10,000 instructions |
+| Repetitions in a regular expression, as in `a{1000}` | 1,000 |
+
+[Regular expressions](regular-expressions.md) run in a time that grows with the length of the text only. No pattern makes them slow.
+
+## What was measured
+
+`CELLimitTest>>expensiveRules` has rules that were written to take as much time or memory as possible. They ran in Pharo 14 on a laptop with an Apple processor, with the limit of 1,000,000. The memory is all that was allocated from the start to the end. Nearly all of it was free again at once: the memory that stays did not grow.
+
+| Rule | Result | Time | Memory allocated |
+| --- | --- | --- | --- |
+| Four loops of 1,000 in each other | stopped | 16 ms | 4 MB |
+| A text that doubles 60 times | stopped | 20 ms | 11 MB |
+| A list that has itself twice inside, 60 times | stopped | 52 ms | 133 MB |
+| A map that has itself twice inside, compared | stopped | 272 ms | 904 MB |
+| A text that doubles with `regex.replace` | stopped | 386 ms | 1,334 MB |
+| 100,000 different regular expressions | stopped | 326 ms | 553 MB |
+| `(a+)+` on 65,536 characters | gives its value | 5 ms | 1 MB |
+| `a{1000}` repeated 1,000 times, 4 times over | refused | 1 ms | 0 MB |
+| Doubles with very many digits | stopped | 505 ms | 754 MB |
+| 10,000 brackets in each other | refused | 0 ms | 0 MB |
+| A text of 1,000,000 characters | refused | 0 ms | 0 MB |
+
+The other rules in the list take less. The slowest operation that was found takes about 3 microseconds for a cost of 1, so a rule stops within about 3 seconds in the worst case. With a limit of 10,000 this is 30 milliseconds.
+
+## What is left for you
+
+- **Choose the limit** for the number of rules and the number of objects that you have. The limit is for one evaluation, not for all of them.
+- **Give a cost to your functions** and methods when they are slow. A block that never ends is not stopped.
+- **Declare only what reads.**
+- **Limit the size of what you give**, if it comes from a stranger too.
+- **Show the errors of a rule** to its author, but look at `cause` yourself: it can have data of your program.
+- **Do not put the result in a query or a page without care.** A text that a rule gives is a text of a stranger.

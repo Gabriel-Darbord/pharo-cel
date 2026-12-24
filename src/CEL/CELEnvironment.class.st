@@ -251,14 +251,14 @@ CELEnvironment >> estimateLimit: anInteger [
 
 { #category : 'declaring' }
 CELEnvironment >> function: aSignature cost: aCost do: aBlock [
-	"The cost is a number, or a block that gets the sizes of the arguments. In the block use only `+`, `*`, `min:` and `max:`: the sizes are ranges when the cost is estimated."
+	"The cost is a number, or a block that gets one array with the sizes of the arguments, such as `[ :sizes | sizes first * 2 ]`. In the block use only `+`, `*`, `min:` and `max:`: the sizes are ranges when the cost is estimated."
 
 	self function: aSignature cost: aCost size: nil do: aBlock
 ]
 
 { #category : 'declaring' }
 CELEnvironment >> function: aSignature cost: aCost size: aSize do: aBlock [
-	"As #function:cost:do:, with a second block that gets the sizes of the arguments too. It answers the largest size of the result, for the estimate of the cost of a rule."
+	"As #function:cost:do:, with a second block that gets the same array. It answers the largest size of the result, for the estimate of the cost of a rule."
 
 	| overload |
 	overload := CELSignatureReader readFunction: aSignature types: self typeNames.

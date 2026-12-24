@@ -150,6 +150,14 @@ CELEvaluationTest >> testLongestNameWins [
 	self assert: ((environment compile: '[7].all(a, a == 7)') resultWith: #(  )) equals: true
 ]
 
+{ #category : 'tests - errors' }
+CELEvaluationTest >> testMessageNamesTheOperatorAsItIsWritten [
+
+	#( '1 + 1.0' '"+" cannot be applied to (int, double)' '-dyn("a")' '"-" cannot be applied to (string)'
+	   '1 in 2' '"in" cannot be applied to (int, int)' '1[2]' '"[]" cannot be applied to (int, int)' ) pairsDo: [ :rule :message |
+		self assert: ((CELEnvironment new compileUnchecked: rule) resultWith: {  }) messageText equals: message ]
+]
+
 { #category : 'tests - comparing' }
 CELEvaluationTest >> testNumbersOfDifferentTypes [
 

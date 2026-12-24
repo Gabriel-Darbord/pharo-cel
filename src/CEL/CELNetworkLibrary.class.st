@@ -1,7 +1,7 @@
 "
 I give functions for IP addresses and for their ranges in the notation of CIDR: `ip`, `isIP`, `ip.isCanonical`, `cidr`, `isCIDR`, and the functions of their values such as `isLoopback`, `family`, `containsIP` and `prefixLength`. They are those of Kubernetes too.
 
-```
+```smalltalk
 CEL evaluate: ' cidr(""10.0.0.0/8"").containsIP(""10.1.2.3"") '. ""true""
 ```
 

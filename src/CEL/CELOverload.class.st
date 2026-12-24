@@ -49,7 +49,7 @@ CELOverload >> beMember [
 
 { #category : 'accessing' }
 CELOverload >> cost: aCost [
-	"The cost is nil, a number, or a block that gets the sizes of the arguments."
+	"The cost is nil, a number, or a block that gets one array with the sizes of the arguments."
 
 	costRule := aCost isNumber
 		            ifTrue: [ [ :sizes | aCost ] ]

@@ -59,7 +59,7 @@ CELFailure class >> noFieldsIn: aType [
 CELFailure class >> noOverloadOf: aName for: types [
 
 	^ self kind: #noSuchOverload message: ('"{1}" cannot be applied to ({2})' format: {
-				   aName.
+				   (CELOperatorNode signOf: aName).
 				   (', ' join: (types collect: [ :each | each runtimeName ])) })
 ]
 

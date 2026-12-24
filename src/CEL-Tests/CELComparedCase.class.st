@@ -47,11 +47,11 @@ CELComparedCase class >> differencesOfErrors [
 	     #( invalidArgument 'NaN has no order' 'cel-go words the error of NaN in two ways' )
 	     #( invalidArgument 'The regular expression is wrong' 'cel-go does not read a pattern that it does not need' )
 	     #( noSuchOverload 'has no elements' 'cel-go finds no elements in an empty text, we refuse every text' )
-	     #( noSuchOverload '"_<_" cannot' 'cel-go compares NaN with values of all types' )
-	     #( noSuchOverload '"_<=_" cannot' 'cel-go compares NaN with values of all types' )
-	     #( noSuchOverload '"_>_" cannot' 'cel-go compares NaN with values of all types' )
-	     #( noSuchOverload '"_>=_" cannot' 'cel-go compares NaN with values of all types' )
-	     #( noSuchOverload '"-_" cannot be applied to (google.protobuf.Duration)'
+	     #( noSuchOverload '"<" cannot' 'cel-go compares NaN with values of all types' )
+	     #( noSuchOverload '"<=" cannot' 'cel-go compares NaN with values of all types' )
+	     #( noSuchOverload '">" cannot' 'cel-go compares NaN with values of all types' )
+	     #( noSuchOverload '">=" cannot' 'cel-go compares NaN with values of all types' )
+	     #( noSuchOverload '"-" cannot be applied to (google.protobuf.Duration)'
 	        'cel-go can negate a duration' ) )
 ]
 

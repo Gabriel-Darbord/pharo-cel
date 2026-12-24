@@ -50,6 +50,16 @@ CELRegexTest >> testCharacters [
 	self deny: ((CELRegex on: 'a$') matches: 'a' , String lf)
 ]
 
+{ #category : 'tests' }
+CELRegexTest >> testErrorNamesTheCharacter [
+
+	self
+		should: [ CELRegex on: 'a\y' ]
+		raise: CELRegexError
+		whoseDescriptionIncludes: '"\y" means nothing'
+		description: 'The message has the character'
+]
+
 { #category : 'tests - matching' }
 CELRegexTest >> testFirstMatch [
 

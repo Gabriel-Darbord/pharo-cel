@@ -1,7 +1,7 @@
 "
 I give functions that find and replace parts of a text with a regular expression: `regex.extract`, `regex.extractAll` and `regex.replace`. The language itself only has `matches`.
 
-```
+```smalltalk
 CEL evaluate: ' regex.extract(""id:42"", ""id:([0-9]+)"").orValue(""none"") '. ""'42'""
 CEL evaluate: ' regex.replace(""Ada Lovelace"", r""(\w+) (\w+)"", r""\2, \1"") '. ""'Lovelace, Ada'""
 ```

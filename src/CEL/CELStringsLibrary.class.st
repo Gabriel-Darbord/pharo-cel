@@ -1,7 +1,7 @@
 "
 I give functions of texts: `charAt`, `indexOf`, `lastIndexOf`, `substring`, `replace`, `split`, `join`, `trim`, `reverse`, `lowerAscii`, `upperAscii`, `format` and `strings.quote`.
 
-```
+```smalltalk
 CEL evaluate: ' "" a,b "" .trim().split("","") '. ""#('a' 'b')""
 CEL evaluate: ' ""%s is %.1f years old"".format([""Ada"", 36.25]) '. ""'Ada is 36.2 years old'""
 ```

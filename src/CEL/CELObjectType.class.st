@@ -182,7 +182,7 @@ CELObjectType >> isObject [
 
 { #category : 'declaring' }
 CELObjectType >> method: aSignature cost: aCost do: aBlock [
-	"The cost is a number, or a block that gets the sizes of the object and of the arguments: see CELEnvironment>>#function:cost:do:."
+	"The cost is a number, or a block that gets one array with the sizes of the object and of the arguments: see CELEnvironment>>#function:cost:do:."
 
 	| overload |
 	overload := self overloadFrom: aSignature.

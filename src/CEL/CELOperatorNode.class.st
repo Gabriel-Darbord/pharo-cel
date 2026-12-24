@@ -36,6 +36,16 @@ CELOperatorNode class >> operators [
 				                  '_/_' #( '/' 6 2 ) '_%_' #( '%' 6 2 ) '!_' #( '!' 7 1 ) '-_' #( '-' 7 1 ) ) ]
 ]
 
+{ #category : 'accessing' }
+CELOperatorNode class >> signOf: aFunctionName [
+	"Answer the name of a function as somebody writes it: `+` for `_+_`."
+
+	^ self operators at: aFunctionName ifPresent: [ :operator | operator first ] ifAbsent: [
+			  (aFunctionName beginsWith: '_[')
+				  ifTrue: [ '[]' ]
+				  ifFalse: [ aFunctionName ] ]
+]
+
 { #category : 'visiting' }
 CELOperatorNode >> acceptVisitor: aVisitor [
 

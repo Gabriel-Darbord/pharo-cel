@@ -163,7 +163,7 @@ CELRegexParser >> parseCharacterEscape [
 	character = $x ifTrue: [ ^ self parseHexadecimal ].
 	('aftnrv' includes: character) ifTrue: [ ^ Character value: (#( 7 12 9 10 13 11 ) at: ('aftnrv' indexOf: character)) ].
 	(character asInteger < 128 and: [ character isAlphaNumeric not ]) ifTrue: [ ^ character ].
-	^ self signal: ('"\{1}" means nothing in a regular expression' format: { character asString })
+	^ self signal: ('"{1}" means nothing in a regular expression' format: { ('\' , character asString) })
 ]
 
 { #category : 'parsing - escapes' }
