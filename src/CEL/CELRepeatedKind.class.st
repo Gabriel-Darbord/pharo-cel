@@ -112,9 +112,9 @@ CELRepeatedKind >> pharoValueFor: aValue in: aRun [
 { #category : 'reading' }
 CELRepeatedKind >> read: aValue in: aRun [
 
-	element isDynamic ifFalse: [ ^ aValue ].
-	aRun spend: aValue size.
-	^ aValue collect: [ :each | aRun require: (element read: each in: aRun) ]
+	^ element isDynamic
+		  ifTrue: [ element readAll: aValue in: aRun ]
+		  ifFalse: [ aValue ]
 ]
 
 { #category : 'converting' }

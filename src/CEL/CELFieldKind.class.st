@@ -169,6 +169,19 @@ CELFieldKind >> read: aValue in: aRun [
 	^ aValue
 ]
 
+{ #category : 'reading' }
+CELFieldKind >> readAll: aCollection in: aRun [
+	"Answer what a rule reads for each of the kept values, or the first one that is no value."
+
+	aRun spend: aCollection size.
+	^ Array new: aCollection size streamContents: [ :stream |
+			  aCollection do: [ :each |
+					  | value |
+					  value := self read: each in: aRun.
+					  value isCELValue ifFalse: [ ^ value ].
+					  stream nextPut: value ] ]
+]
+
 { #category : 'estimating' }
 CELFieldKind >> readingCostOf: aShape [
 	"A CELRange for what it costs to read a value of mine from an object of the program."

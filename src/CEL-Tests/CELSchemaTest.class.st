@@ -47,6 +47,25 @@ CELSchemaTest >> testClassOfAnotherType [
 ]
 
 { #category : 'tests' }
+CELSchemaTest >> testDefaultOfAnExtension [
+
+	| values |
+	environment := CELEnvironment extended.
+	schema message: 'shop.Order' do: [ :order | order optional: 'id' type: 'string' ].
+	schema
+		extension: 'gift.count'
+		type: 'int32'
+		of: 'shop.Order'
+		default: 3.
+	environment
+		schema: schema;
+		variable: 'order' type: 'shop.Order'.
+	values := { ('order' -> (CELRecord type: 'shop.Order' fields: {  })) }.
+	self assert: ((environment compile: 'proto.getExt(order, gift.count)') valueWith: values) equals: 3.
+	self deny: ((environment compile: 'proto.hasExt(order, gift.count)') valueWith: values)
+]
+
+{ #category : 'tests' }
 CELSchemaTest >> testDefinitionOfAWellKnownMessage [
 	"An application can give all files that it knows. A `Timestamp` stays a value of CEL."
 

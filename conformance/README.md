@@ -26,3 +26,12 @@ go run ./schema-json -packed ../conformance <cel-conformance>/proto ../conforman
 ```
 
 It holds no answers. The expected values stay in the files of the suite, which nobody changed.
+
+## The messages of the shop
+
+[`schemas/shop.json`](schemas/shop.json) has the same form. It holds the messages of [`tools/shop`](../tools/shop), which are no part of the suite. The [comparison with cel-go](cel-go/README.md) uses them to see that nothing works only for the messages of the suite. To make the file and the Go code of the messages again, run this in `tools/`:
+
+```bash
+go run ./proto-go . shop/legacy/legacy.proto shop/shop.proto
+go run ./schema-json . ../conformance/schemas/shop.json shop/legacy/legacy.proto shop/shop.proto
+```

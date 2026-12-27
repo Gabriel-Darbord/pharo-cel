@@ -415,6 +415,10 @@ CELPlanner >> visitStruct: aNode [
 	| message entries |
 	message := environment messageNamed: aNode typeName.
 	message ifNil: [ ^ self failure: (self undeclared: aNode typeName) at: aNode ].
+	aNode repeatedEntry ifNotNil: [ :entry |
+			^ self
+				  failure: (CELFailure kind: #repeatedKey message: ('The field "{1}" is written twice' format: { entry key }))
+				  at: aNode ].
 	entries := aNode entries.
 	^ self
 		  place: (CELMessageStep new

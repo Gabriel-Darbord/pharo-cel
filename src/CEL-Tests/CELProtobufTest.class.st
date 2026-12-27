@@ -138,6 +138,14 @@ CELProtobufTest >> testEquality [
 ]
 
 { #category : 'tests' }
+CELProtobufTest >> testFieldWrittenTwice [
+	"The specification makes it an error. The type checker finds it, and a rule that nobody checked fails."
+
+	self should: [ environment compile: 'Order{id: "a", limit: 1, id: "b"}' ] raise: CELTypeError.
+	self assert: ((environment compileUnchecked: 'Order{id: "a", limit: 1, id: "b"}') resultWith: {  }) kind equals: #repeatedKey
+]
+
+{ #category : 'tests' }
 CELProtobufTest >> testKindsOfMistakes [
 	"A type that is not known, a field that is not known, a field that is not set and a wrong value are four things."
 
@@ -170,6 +178,17 @@ CELProtobufTest >> testLiteralBecomesARecord [
 					 ('parts' -> { ('c' -> 1) } asDictionary).
 					 ('made' -> (DateAndTime fromUnixTime: 0)).
 					 ('data' -> #( 1.0 )) })
+]
+
+{ #category : 'tests' }
+CELProtobufTest >> testMistakeThatNobodyNeeds [
+	"The logical operators do not need the wrong value."
+
+	self assert: 'false && Order{lines: ["a", x]} == Order{}' gives: false.
+	self assert: 'Order{lines: ["a", x]} == Order{} && false' gives: false.
+	self assert: 'Order{parts: {"a": x}} == Order{} || true' gives: true.
+	self assert: 'Order{lines: ["a", x]}' failsWith: #typeMismatch.
+	self assert: (self resultOf: 'Order{id: "a", lines: ["a", x]}') position equals: 23
 ]
 
 { #category : 'tests' }
@@ -272,6 +291,15 @@ CELProtobufTest >> testResultCanBeReadAgain [
 
 	fields addAll: (self resultOf: 'Order{limit: 0, child: Order{size: 1}, extra: Order{id: "a"}, data: {"a": 1u}}') fields.
 	self assert: 'order == Order{limit: 0, child: Order{size: 1}, extra: Order{id: "a"}, data: {"a": 1.0}}' gives: true
+]
+
+{ #category : 'tests' }
+CELProtobufTest >> testTimesInJSON [
+	"Protobuf writes 0, 3, 6 or 9 digits after the point for a field of a message."
+
+	self assert: 'Order{data: Order{made: timestamp("2023-01-01T00:00:00.5Z")}}.data.made' gives: '2023-01-01T00:00:00.500Z'.
+	self assert: 'Order{data: Order{made: timestamp("2023-01-01T00:00:00.0005Z")}}.data.made' gives: '2023-01-01T00:00:00.000500Z'.
+	self assert: 'Order{data: Order{made: timestamp(0)}}.data.made' gives: '1970-01-01T00:00:00Z'
 ]
 
 { #category : 'tests' }

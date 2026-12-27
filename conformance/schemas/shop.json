@@ -1,0 +1,440 @@
+{
+ "enums": [
+  {
+   "name": "shop.legacy.Country",
+   "values": [
+    {
+     "name": "FRANCE",
+     "number": 33
+    },
+    {
+     "name": "SPAIN",
+     "number": 34
+    },
+    {
+     "name": "UNITED_KINGDOM",
+     "number": 44
+    }
+   ]
+  },
+  {
+   "name": "shop.Status",
+   "values": [
+    {
+     "name": "UNKNOWN",
+     "number": 0
+    },
+    {
+     "name": "OPEN",
+     "number": 1
+    },
+    {
+     "name": "CLOSED",
+     "number": 2
+    }
+   ]
+  },
+  {
+   "name": "shop.Order.Line.Kind",
+   "values": [
+    {
+     "name": "GOOD",
+     "number": 0
+    },
+    {
+     "name": "SERVICE",
+     "number": 1
+    }
+   ]
+  }
+ ],
+ "messages": [
+  {
+   "name": "shop.legacy.Address",
+   "fields": [
+    {
+     "name": "city",
+     "type": "string",
+     "label": "singular",
+     "presence": "required",
+     "jsonName": "city"
+    },
+    {
+     "name": "street",
+     "type": "string",
+     "label": "singular",
+     "presence": "explicit",
+     "default": "unknown",
+     "jsonName": "street"
+    },
+    {
+     "name": "country",
+     "type": "shop.legacy.Country",
+     "label": "singular",
+     "presence": "explicit",
+     "default": 34,
+     "jsonName": "country"
+    },
+    {
+     "name": "origin",
+     "type": "shop.legacy.Country",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "origin"
+    },
+    {
+     "name": "floor",
+     "type": "sint32",
+     "label": "singular",
+     "presence": "explicit",
+     "default": -1,
+     "jsonName": "floor"
+    },
+    {
+     "name": "height",
+     "type": "double",
+     "label": "singular",
+     "presence": "explicit",
+     "default": 2.5,
+     "jsonName": "height"
+    },
+    {
+     "name": "key",
+     "type": "bytes",
+     "label": "singular",
+     "presence": "explicit",
+     "default": "a2V5",
+     "jsonName": "key"
+    },
+    {
+     "name": "lines",
+     "type": "string",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "lines"
+    },
+    {
+     "name": "next",
+     "type": "shop.legacy.Address",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "next"
+    },
+    {
+     "name": "phone",
+     "type": "string",
+     "label": "singular",
+     "presence": "explicit",
+     "oneof": "reach",
+     "jsonName": "phone"
+    },
+    {
+     "name": "radio",
+     "type": "fixed64",
+     "label": "singular",
+     "presence": "explicit",
+     "oneof": "reach",
+     "default": 5,
+     "jsonName": "radio"
+    }
+   ]
+  },
+  {
+   "name": "shop.Order",
+   "fields": [
+    {
+     "name": "id",
+     "type": "string",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "id"
+    },
+    {
+     "name": "limit",
+     "type": "int32",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "limit"
+    },
+    {
+     "name": "status",
+     "type": "shop.Status",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "status"
+    },
+    {
+     "name": "previous",
+     "type": "shop.Status",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "previous"
+    },
+    {
+     "name": "card",
+     "type": "string",
+     "label": "singular",
+     "presence": "explicit",
+     "oneof": "payment",
+     "jsonName": "card"
+    },
+    {
+     "name": "cash",
+     "type": "int64",
+     "label": "singular",
+     "presence": "explicit",
+     "oneof": "payment",
+     "jsonName": "cash"
+    },
+    {
+     "name": "exchange",
+     "type": "shop.Order.Line",
+     "label": "singular",
+     "presence": "explicit",
+     "oneof": "payment",
+     "jsonName": "exchange"
+    },
+    {
+     "name": "invoice",
+     "type": "google.protobuf.Timestamp",
+     "label": "singular",
+     "presence": "explicit",
+     "oneof": "payment",
+     "jsonName": "invoice"
+    },
+    {
+     "name": "lines",
+     "type": "shop.Order.Line",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "lines"
+    },
+    {
+     "name": "labels",
+     "type": "int32",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "labels"
+    },
+    {
+     "name": "by_number",
+     "type": "shop.Order.Line",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "byNumber"
+    },
+    {
+     "name": "answers",
+     "type": "shop.Status",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "answers"
+    },
+    {
+     "name": "parent",
+     "type": "shop.Order",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "parent"
+    },
+    {
+     "name": "address",
+     "type": "shop.legacy.Address",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "address"
+    },
+    {
+     "name": "created",
+     "type": "google.protobuf.Timestamp",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "created"
+    },
+    {
+     "name": "delay",
+     "type": "google.protobuf.Duration",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "delay"
+    },
+    {
+     "name": "extra",
+     "type": "google.protobuf.Any",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "extra"
+    },
+    {
+     "name": "extras",
+     "type": "google.protobuf.Any",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "extras"
+    },
+    {
+     "name": "notes",
+     "type": "google.protobuf.Struct",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "notes"
+    },
+    {
+     "name": "value",
+     "type": "google.protobuf.Value",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "value"
+    },
+    {
+     "name": "discount",
+     "type": "google.protobuf.DoubleValue",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "discount"
+    },
+    {
+     "name": "coupon",
+     "type": "google.protobuf.StringValue",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "coupon"
+    },
+    {
+     "name": "weight",
+     "type": "float",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "weight"
+    },
+    {
+     "name": "total",
+     "type": "double",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "total"
+    },
+    {
+     "name": "token",
+     "type": "bytes",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "token"
+    },
+    {
+     "name": "count",
+     "type": "fixed32",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "count"
+    },
+    {
+     "name": "serial",
+     "type": "uint64",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "serial"
+    },
+    {
+     "name": "gift",
+     "type": "bool",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "gift"
+    },
+    {
+     "name": "history",
+     "type": "shop.Status",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "history"
+    },
+    {
+     "name": "rates",
+     "type": "float",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "rates"
+    }
+   ]
+  },
+  {
+   "name": "shop.Order.Line",
+   "fields": [
+    {
+     "name": "name",
+     "type": "string",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "name"
+    },
+    {
+     "name": "count",
+     "type": "int32",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "count"
+    },
+    {
+     "name": "price",
+     "type": "double",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "price"
+    },
+    {
+     "name": "kind",
+     "type": "shop.Order.Line.Kind",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "kind"
+    },
+    {
+     "name": "parts",
+     "type": "shop.Order.Line",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "parts"
+    }
+   ]
+  }
+ ],
+ "extensions": [
+  {
+   "name": "shop.legacy.door_code",
+   "type": "string",
+   "label": "singular",
+   "presence": "explicit",
+   "extends": "shop.legacy.Address",
+   "jsonName": "[shop.legacy.door_code]"
+  },
+  {
+   "name": "shop.legacy.bells",
+   "type": "int32",
+   "label": "repeated",
+   "presence": "implicit",
+   "extends": "shop.legacy.Address",
+   "jsonName": "[shop.legacy.bells]"
+  },
+  {
+   "name": "shop.legacy.second",
+   "type": "shop.legacy.Address",
+   "label": "singular",
+   "presence": "explicit",
+   "extends": "shop.legacy.Address",
+   "jsonName": "[shop.legacy.second]"
+  },
+  {
+   "name": "shop.legacy.rank",
+   "type": "int64",
+   "label": "singular",
+   "presence": "explicit",
+   "default": 10,
+   "extends": "shop.legacy.Address",
+   "jsonName": "[shop.legacy.rank]"
+  }
+ ]
+}

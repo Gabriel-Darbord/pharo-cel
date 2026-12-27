@@ -91,9 +91,11 @@ CELOptional >> celHasFieldAt: aName in: aRun [
 
 { #category : 'converting' }
 CELOptional >> celJSONIn: aRun [
-	"An optional value that is not there is `null`."
+	"I am my value. JSON has nothing for a value that is not there: `null` is a value."
 
-	^ self ifPresent: [ :present | present celJSONIn: aRun ] ifNone: [ nil ]
+	^ self
+		  ifPresent: [ :present | present celJSONIn: aRun ]
+		  ifNone: [ CELFailure kind: #typeMismatch message: 'An optional value that is not there has no form in JSON' ]
 ]
 
 { #category : 'values' }

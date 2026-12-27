@@ -1,0 +1,67 @@
+// Orders of a shop, in proto3. The comparison with cel-go uses them beside the
+// messages of the official suite, which this library was made to pass.
+syntax = "proto3";
+
+package shop;
+
+import "google/protobuf/any.proto";
+import "google/protobuf/duration.proto";
+import "google/protobuf/struct.proto";
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/wrappers.proto";
+import "shop/legacy/legacy.proto";
+
+option go_package = "github.com/Gabriel-Darbord/pharo-cel/tools/shop";
+
+enum Status {
+  UNKNOWN = 0;
+  OPEN = 1;
+  CLOSED = 2;
+}
+
+message Order {
+  message Line {
+    enum Kind {
+      GOOD = 0;
+      SERVICE = 1;
+    }
+    string name = 1;
+    int32 count = 2;
+    optional double price = 3;
+    Kind kind = 4;
+    repeated Line parts = 5;
+  }
+
+  string id = 1;
+  optional int32 limit = 2;
+  Status status = 3;
+  optional Status previous = 4;
+  oneof payment {
+    string card = 5;
+    int64 cash = 6;
+    Line exchange = 7;
+    google.protobuf.Timestamp invoice = 8;
+  }
+  repeated Line lines = 9;
+  map<string, int32> labels = 10;
+  map<int64, Line> by_number = 11;
+  map<bool, Status> answers = 12;
+  Order parent = 13;
+  legacy.Address address = 14;
+  google.protobuf.Timestamp created = 15;
+  google.protobuf.Duration delay = 16;
+  google.protobuf.Any extra = 17;
+  repeated google.protobuf.Any extras = 18;
+  google.protobuf.Struct notes = 19;
+  google.protobuf.Value value = 20;
+  google.protobuf.DoubleValue discount = 21;
+  google.protobuf.StringValue coupon = 22;
+  float weight = 23;
+  double total = 24;
+  bytes token = 25;
+  fixed32 count = 26;
+  uint64 serial = 27;
+  bool gift = 28;
+  repeated Status history = 29;
+  repeated float rates = 30;
+}

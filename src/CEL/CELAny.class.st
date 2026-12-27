@@ -106,6 +106,7 @@ CELAny >> celJSONIn: aRun [
 	"The address of the type is beside the fields of the message, or beside the value if it has another form in JSON."
 
 	| message json keys values |
+	self isEmpty ifTrue: [ ^ CELEntriesMap keys: #(  ) values: #(  ) ifRepeated: [  ] ].
 	message := self unpackedIn: aRun.
 	message isCELValue ifFalse: [ ^ message ].
 	json := (aRun environment messageKindNamed: self typeName) jsonFor: message in: aRun.
@@ -132,6 +133,13 @@ CELAny >> is: anAny in: aRun [
 	mine isCELValue ifFalse: [ ^ false ].
 	other := anAny unpackedIn: aRun.
 	^ other isCELValue and: [ mine celEquals: other in: aRun ]
+]
+
+{ #category : 'testing' }
+CELAny >> isEmpty [
+	"Whether nobody put a message into me. That is allowed, but a rule cannot read me."
+
+	^ typeUrl isEmpty and: [ bytes isNotNil and: [ bytes isEmpty ] ]
 ]
 
 { #category : 'printing' }

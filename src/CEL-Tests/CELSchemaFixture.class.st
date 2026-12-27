@@ -24,20 +24,34 @@ Class {
 	#tag : 'Conformance'
 }
 
+{ #category : 'instance creation' }
+CELSchemaFixture class >> all [
+	"The messages of the official suite and those of the shop, together."
+
+	^ self fixtures at: #all ifAbsentPut: [
+			  | files |
+			  files := #( 'test_all_types' 'shop' ) collect: [ :each | self jsonIn: each ].
+			  self new setJSON:
+				  (files first keys collect: [ :key | key -> (files flatCollect: [ :file | file at: key ifAbsent: [ #(  ) ] ]) ]) asDictionary ]
+]
+
 { #category : 'private' }
 CELSchemaFixture class >> fixtures [
 
 	^ fixtures ifNil: [ fixtures := Dictionary new ]
 ]
 
+{ #category : 'private' }
+CELSchemaFixture class >> jsonIn: aFileName [
+
+	^ (CELRepository fileNamed: 'conformance/schemas/' , aFileName , '.json') readStreamDo: [ :stream | STONJSON fromStream: stream ]
+]
+
 { #category : 'instance creation' }
 CELSchemaFixture class >> named: aFileName [
 	"Each file is read once. See #reset."
 
-	^ self fixtures at: aFileName ifAbsentPut: [
-			  self new setJSON:
-				  ((CELRepository fileNamed: 'conformance/schemas/' , aFileName , '.json') readStreamDo: [ :stream |
-					   STONJSON fromStream: stream ]) ]
+	^ self fixtures at: aFileName ifAbsentPut: [ self new setJSON: (self jsonIn: aFileName) ]
 ]
 
 { #category : 'class initialization' }
@@ -57,10 +71,12 @@ CELSchemaFixture class >> testAllTypes [
 
 { #category : 'reading' }
 CELSchemaFixture >> anyFrom: aDictionary [
-	"With an address, the message is beside it in JSON. Without one, there are only bytes. A record says itself what its type is."
+	"With an address, the message is beside it in JSON. Without one, there are only bytes, or nothing. A record says itself what its type is."
 
 	| url name |
-	url := aDictionary at: '@type' ifAbsent: [ ^ CELAny typeUrl: '' bytes: (aDictionary at: 'value') base64Decoded asByteArray ].
+	url := aDictionary
+		       at: '@type'
+		       ifAbsent: [ ^ CELAny typeUrl: '' bytes: (aDictionary at: 'value' ifAbsent: [ '' ]) base64Decoded asByteArray ].
 	name := url copyAfterLast: $/.
 	(fieldsByMessage includesKey: name) ifTrue: [ ^ self recordOf: name from: aDictionary ].
 	name = 'google.protobuf.Empty' ifTrue: [ ^ self valueOf: name from: aDictionary ].
@@ -75,9 +91,19 @@ CELSchemaFixture >> declare: aField in: aMessage [
 	| declared |
 	aField
 		at: 'oneof'
-		ifPresent: [ :oneof | aMessage oneof: oneof do: [ declared := aMessage field: (aField at: 'name') type: (aField at: 'type') ] ]
+		ifPresent: [ :oneof | aMessage oneof: oneof do: [ declared := self declareSingle: aField in: aMessage ] ]
 		ifAbsent: [ declared := self declareSingle: aField in: aMessage ].
 	declared jsonName: (aField at: 'jsonName')
+]
+
+{ #category : 'private' }
+CELSchemaFixture >> declareExtension: aField in: aSchema [
+
+	| declared |
+	declared := (aField at: 'label') = 'repeated'
+		            ifTrue: [ aSchema repeatedExtension: (aField at: 'name') type: (aField at: 'type') of: (aField at: 'extends') ]
+		            ifFalse: [ aSchema extension: (aField at: 'name') type: (aField at: 'type') of: (aField at: 'extends') ].
+	aField at: 'default' ifPresent: [ :default | declared setDefault: (self valueOf: (aField at: 'type') from: default) ]
 ]
 
 { #category : 'private' }
@@ -135,10 +161,7 @@ CELSchemaFixture >> newSchema [
 		new enum: (each at: 'name') values: ((each at: 'values') collect: [ :value | (value at: 'name') -> (value at: 'number') ]) ].
 	(json at: 'messages') do: [ :each |
 		new message: (each at: 'name') do: [ :message | (each at: 'fields') do: [ :field | self declare: field in: message ] ] ].
-	(json at: 'extensions') do: [ :each |
-			(each at: 'label') = 'repeated'
-				ifTrue: [ new repeatedExtension: (each at: 'name') type: (each at: 'type') of: (each at: 'extends') ]
-				ifFalse: [ new extension: (each at: 'name') type: (each at: 'type') of: (each at: 'extends') ] ].
+	(json at: 'extensions') do: [ :each | self declareExtension: each in: new ].
 	new unpack: [ :any | self messageIn: any ].
 	^ new
 ]

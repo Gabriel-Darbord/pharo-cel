@@ -30,6 +30,12 @@ CELTimeKind >> default [
 	^ default
 ]
 
+{ #category : 'converting' }
+CELTimeKind >> jsonFor: aValue in: aRun [
+
+	^ CELTimestampFormat protobufTextOf: (aValue celJSONIn: aRun)
+]
+
 { #category : 'initialization' }
 CELTimeKind >> setType: aType default: aValue [
 

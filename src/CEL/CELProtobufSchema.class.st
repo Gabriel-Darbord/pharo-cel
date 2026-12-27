@@ -19,7 +19,7 @@ rule valueWith: { 'order' -> (CELRecord type: 'shop.Order' fields: { 'status' ->
 
 An environment makes types of its own from me. So the types stay in the environment, and several environments can use me. Two environments can know two editions of one message: give each one its own schema.
 
-`extension:type:of:` adds a field to a message, also to one of a schema that the environment got before. `unpack:` gives the block that reads the bytes of a `google.protobuf.Any`: see CELAny.
+`extension:type:of:` adds a field to a message, also to one of a schema that the environment got before, and `extension:type:of:default:` one with a default. `unpack:` gives the block that reads the bytes of a `google.protobuf.Any`: see CELAny.
 "
 Class {
 	#name : 'CELProtobufSchema',
@@ -74,6 +74,15 @@ CELProtobufSchema >> extension: aName type: aTypeName of: aMessageName [
 		  label: #singular
 		  presence: #explicit
 		  to: aMessageName
+]
+
+{ #category : 'declaring' }
+CELProtobufSchema >> extension: aName type: aTypeName of: aMessageName default: aValue [
+	"The value is what a rule reads when the message does not have the extension."
+
+	^ (self extension: aName type: aTypeName of: aMessageName)
+		  setDefault: aValue;
+		  yourself
 ]
 
 { #category : 'accessing' }

@@ -393,6 +393,7 @@ CELChecker >> visitStruct: aNode [
 	| message |
 	message := environment messageNamed: aNode typeName.
 	message ifNil: [ self signalUndeclared: aNode typeName at: aNode ].
+	aNode repeatedEntry ifNotNil: [ :entry | self signal: ('The field "{1}" is written twice' format: { entry key }) at: entry ].
 	aNode entries do: [ :entry |
 			| type |
 			type := message typeOfField: entry key.

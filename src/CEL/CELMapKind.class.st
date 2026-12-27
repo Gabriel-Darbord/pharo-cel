@@ -128,9 +128,12 @@ CELMapKind >> pharoValueFor: aValue in: aRun [
 { #category : 'reading' }
 CELMapKind >> read: aValue in: aRun [
 
+	| values |
 	element isDynamic ifFalse: [ ^ aValue ].
-	aRun spend: aValue size.
-	^ self mapWith: (aValue keysIn: aRun) and: (aValue values collect: [ :each | aRun require: (element read: each in: aRun) ])
+	values := element readAll: aValue values in: aRun.
+	^ values isCELValue
+		  ifTrue: [ self mapWith: (aValue keysIn: aRun) and: values ]
+		  ifFalse: [ values ]
 ]
 
 { #category : 'converting' }
@@ -165,9 +168,14 @@ CELMapKind >> valueFromProgram: anObject named: aLabel in: aRun [
 	keys := OrderedCollection new: anObject size.
 	values := OrderedCollection new: anObject size.
 	anObject keysAndValuesDo: [ :rawKey :rawValue |
+			| newKey value |
 			(rawValue isNil and: [ element retainsNull not ]) ifTrue: [ ^ element mismatch: nil named: aLabel ].
-			keys add: (aRun require: (key valueFromProgram: rawKey named: aLabel in: aRun)).
-			values add: (aRun require: (element valueFromProgram: rawValue named: aLabel in: aRun)) ].
+			newKey := key valueFromProgram: rawKey named: aLabel in: aRun.
+			newKey isCELValue ifFalse: [ ^ newKey ].
+			value := element valueFromProgram: rawValue named: aLabel in: aRun.
+			value isCELValue ifFalse: [ ^ value ].
+			keys add: newKey.
+			values add: value ].
 	^ self mapWith: keys asArray and: values asArray
 ]
 

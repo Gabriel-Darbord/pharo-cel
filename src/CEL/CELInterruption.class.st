@@ -14,7 +14,8 @@ Class {
 		'result'
 	],
 	#classInstVars : [
-		'errorsOfTheProgram'
+		'errorsOfTheProgram',
+		'errorsOfValues'
 	],
 	#category : 'CEL-Errors',
 	#package : 'CEL',
@@ -26,6 +27,13 @@ CELInterruption class >> errorsOfTheProgram [
 	"What can go wrong in code of the program that a rule calls. I am not one of them: I must reach the end of the rule. The set is kept, because each field that is read needs it."
 
 	^ errorsOfTheProgram ifNil: [ errorsOfTheProgram := Error - self ]
+]
+
+{ #category : 'accessing' }
+CELInterruption class >> errorsOfValues [
+	"What an operation signals for an error inside of a value, but not that the rule costs too much."
+
+	^ errorsOfValues ifNil: [ errorsOfValues := self - CELLimitExceeded ]
 ]
 
 { #category : 'accessing' }

@@ -43,6 +43,16 @@ CELConformanceValues class >> dynamicFrom: aValue [
 ]
 
 { #category : 'comparing' }
+CELConformanceValues class >> is: aField inMessage: aMessage sameAs: anotherMessage in: aRun [
+	"A `google.protobuf.Any` without an address has no value."
+
+	| values |
+	values := { aMessage. anotherMessage } collect: [ :each | each celFieldAt: aField name in: aRun ].
+	values first isCELValue ifFalse: [ ^ values second isCELValue not and: [ values first kind == values second kind ] ].
+	^ values second isCELValue and: [ self is: values first sameAs: values second in: aRun ]
+]
+
+{ #category : 'comparing' }
 CELConformanceValues class >> is: aValue sameAs: anObject in: aRun [
 	"The object is what the suite wants, and can be a record. The types must be the same, and NaN is NaN here."
 
@@ -59,7 +69,21 @@ CELConformanceValues class >> is: aValue sameAs: anObject in: aRun [
 			^ aValue size = expected size and: [
 					  (aValue keysIn: aRun) allSatisfy: [ :key |
 						  self is: (aValue at: key in: aRun ifAbsent: [ nil ]) sameAs: (expected at: key in: aRun ifAbsent: [ ^ false ]) in: aRun ] ] ].
+	(type isKindOf: CELProtobufType) ifTrue: [ ^ self isMessage: aValue sameAs: expected in: aRun ].
 	^ aValue celEquals: expected in: aRun
+]
+
+{ #category : 'comparing' }
+CELConformanceValues class >> isMessage: aMessage sameAs: anotherMessage in: aRun [
+	"Both have the same type. The same fields must be set, and what a rule reads in them must be the same. JSON has only one word for all numbers of a `google.protobuf.NullValue`, so these fields say nothing."
+
+	aMessage celType orderedFields do: [ :field |
+			(field name endsWith: 'null_value') ifFalse: [
+					| isSet |
+					isSet := aMessage celHasFieldAt: field name in: aRun.
+					isSet = (anotherMessage celHasFieldAt: field name in: aRun) ifFalse: [ ^ false ].
+					(isSet == false or: [ self is: field inMessage: aMessage sameAs: anotherMessage in: aRun ]) ifFalse: [ ^ false ] ] ].
+	^ aMessage unknownFields = anotherMessage unknownFields
 ]
 
 { #category : 'reading' }
@@ -83,9 +107,9 @@ CELConformanceValues class >> messageTypeNamed: aName in: anEnvironment [
 
 { #category : 'reading' }
 CELConformanceValues class >> objectFrom: aDictionary [
-	"A message of the suite is a CELRecord. The other ones are values of CEL."
+	"A message is a CELRecord. The other ones are values of CEL."
 
-	^ CELSchemaFixture testAllTypes anyFrom: aDictionary
+	^ CELSchemaFixture all anyFrom: aDictionary
 ]
 
 { #category : 'reading' }
