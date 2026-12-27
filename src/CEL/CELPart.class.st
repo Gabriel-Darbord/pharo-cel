@@ -13,7 +13,8 @@ Class {
 		'result',
 		'parts',
 		'omittedCount',
-		'resultText'
+		'resultText',
+		'origin'
 	],
 	#category : 'CEL-Explanation',
 	#package : 'CEL',
@@ -47,6 +48,7 @@ CELPart >> describeIn: anEnvironment [
 	"Write the results now, because the objects of the program can change later."
 
 	resultText := CELDescriber textOf: result in: anEnvironment.
+	(self isDefaultIn: anEnvironment) ifTrue: [ resultText := resultText , ' (not set)' ].
 	parts do: [ :part | part describeIn: anEnvironment ]
 ]
 
@@ -56,6 +58,16 @@ CELPart >> finishWith: aValue [
 
 	result := aValue.
 	CELPartChooser new choosePartsOf: self
+]
+
+{ #category : 'testing' }
+CELPart >> isDefaultIn: anEnvironment [
+	"Whether I read a field of a message that is not set. Its default looks like a value that somebody gave."
+
+	(origin isNil or: [ origin celType isMessageWithFields not ]) ifTrue: [ ^ false ].
+	^ ([ origin celHasFieldAt: node field in: (CELDescriber runIn: anEnvironment) ]
+		   on: CELInterruption
+		   do: [ :interruption | interruption result ]) == false
 ]
 
 { #category : 'adding' }
@@ -76,6 +88,13 @@ CELPart >> omittedCount [
 	"How many parts are left out before the last one."
 
 	^ omittedCount
+]
+
+{ #category : 'accessing' }
+CELPart >> origin: aValue [
+	"The value whose field I read."
+
+	origin := aValue
 ]
 
 { #category : 'accessing' }

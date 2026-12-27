@@ -74,6 +74,15 @@ CELRun >> localAt: anInteger put: aValue [
 	^ locals at: anInteger put: aValue
 ]
 
+{ #category : 'converting' }
+CELRun >> messageFor: aRecord [
+	"Answer the message for a CELRecord, or a CELFailure. Only the environment says what the name of its type means."
+
+	^ (environment messageTypeNamed: aRecord typeName)
+		  ifNil: [ CELFailure unknownType: aRecord typeName ]
+		  ifNotNil: [ :type | type messageFor: aRecord in: self ]
+]
+
 { #category : 'accessing' }
 CELRun >> regexFor: aString [
 	"Answer a CELRegex or a failure."
@@ -125,7 +134,7 @@ CELRun >> spent [
 CELRun >> standInFor: anObject [
 	"Answer what a rule gets in the place of an object of the program."
 
-	^ CELObject on: anObject type: (environment objectTypeOf: anObject)
+	^ (environment objectTypeOf: anObject) standInFor: anObject
 ]
 
 { #category : 'variables' }

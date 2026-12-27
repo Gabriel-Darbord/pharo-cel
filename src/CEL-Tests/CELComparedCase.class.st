@@ -266,7 +266,8 @@ CELComparedCase >> problemIn: anEnvironment [
 		        on: CELSyntaxError , CELTypeError
 		        do: [ :error | ^ self problemOfRefusal: error ].
 	json at: 'refused' ifPresent: [ :message | ^ self problemOfAcceptedRule: message ].
-	^ (self problemOfResultOf: rule in: (anEnvironment runWith: self bindings)) ifNil: [ self problemOfType: rule type ]
+	^ (self problemOfResultOf: rule in: (anEnvironment runWith: self bindings)) ifNil: [
+		  self problemOfType: rule type in: anEnvironment ]
 ]
 
 { #category : 'running' }
@@ -321,10 +322,10 @@ CELComparedCase >> problemOfResultOf: aRule in: aRun [
 ]
 
 { #category : 'running' }
-CELComparedCase >> problemOfType: aType [
+CELComparedCase >> problemOfType: aType in: anEnvironment [
 
 	| expected kind |
-	expected := CELConformanceValues typeFrom: (json at: 'type').
+	expected := CELConformanceValues typeFrom: (json at: 'type') in: anEnvironment.
 	expected printString = aType printString ifTrue: [ ^ nil ].
 	kind := (self is: aType looserThan: expected)
 		        ifTrue: [ 'our type says less' ]

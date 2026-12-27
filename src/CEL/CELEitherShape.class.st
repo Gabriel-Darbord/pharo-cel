@@ -102,6 +102,12 @@ CELEitherShape >> orDifferent: aShape [
 ]
 
 { #category : 'costs' }
+CELEitherShape >> packingCost [
+
+	^ self most: [ :shape | shape packingCost ]
+]
+
+{ #category : 'costs' }
 CELEitherShape >> readingCost [
 
 	^ self most: [ :shape | shape readingCost ]

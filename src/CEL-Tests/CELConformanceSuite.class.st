@@ -22,6 +22,12 @@ Class {
 }
 
 { #category : 'accessing' }
+CELConformanceSuite >> allCases [
+
+	^ self fileNames flatCollect: [ :each | self casesOf: each ]
+]
+
+{ #category : 'accessing' }
 CELConformanceSuite >> casesOf: aFileName [
 
 	^ cases at: aFileName ifAbsentPut: [ self readCasesOf: aFileName ]
@@ -29,7 +35,7 @@ CELConformanceSuite >> casesOf: aFileName [
 
 { #category : 'accessing' }
 CELConformanceSuite >> exceptions [
-	"The tests that do not pass, besides those that need the messages of the suite. Each one has its reason."
+	"The paths of the tests that do not pass, each with its reason."
 
 	^ Dictionary new
 ]
@@ -61,7 +67,7 @@ CELConformanceSuite >> initialize [
 { #category : 'testing' }
 CELConformanceSuite >> isException: aCase [
 
-	^ aCase needsMessages or: [ self exceptions includesKey: aCase path ]
+	^ self exceptions includesKey: aCase path
 ]
 
 { #category : 'private' }

@@ -406,6 +406,13 @@ CELType >> isMap [
 ]
 
 { #category : 'testing' }
+CELType >> isMessageWithFields [
+	"Whether my values are objects with fields in the JSON of Protobuf."
+
+	^ false
+]
+
+{ #category : 'testing' }
 CELType >> isNull [
 
 	^ self == Null
@@ -534,6 +541,13 @@ CELType >> shapeWith: aHints [
 CELType >> size [
 
 	^ size
+]
+
+{ #category : 'values' }
+CELType >> standInFor: anObject [
+	"Answer what a rule gets in the place of an object of the program that is one of me."
+
+	^ CELObject on: anObject type: self
 ]
 
 { #category : 'evaluating' }

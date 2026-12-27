@@ -111,6 +111,7 @@ CELEstimateTest >> testOfficialSuite [
 	"No test of the suite costs more than was estimated for it."
 
 	| suite |
+	self timeLimit: 2 minutes.
 	suite := CELConformanceSuite new.
 	suite fileNames do: [ :name |
 			(suite casesOf: name) do: [ :case |

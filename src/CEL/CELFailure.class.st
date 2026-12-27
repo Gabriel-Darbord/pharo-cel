@@ -84,6 +84,13 @@ CELFailure class >> typeOf: aName is: aType not: anExpectedType [
 				   anExpectedType })
 ]
 
+{ #category : 'instance creation - kinds' }
+CELFailure class >> unknownType: aName [
+	"A message came whose type the environment does not have."
+
+	^ self kind: #unknownType message: ('The message type "{1}" is not declared' format: { aName })
+]
+
 { #category : 'accessing' }
 CELFailure >> atPosition: aPosition [
 	"Answer me with a position. A failure keeps the first position it gets, which is where it began."

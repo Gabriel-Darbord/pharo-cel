@@ -11,7 +11,8 @@ Class {
 	#instVars : [
 		'key',
 		'value',
-		'isOptional'
+		'isOptional',
+		'position'
 	],
 	#category : 'CEL-Tree',
 	#package : 'CEL',
@@ -40,6 +41,19 @@ CELEntry >> key [
 CELEntry >> key: anObject [
 
 	key := anObject
+]
+
+{ #category : 'accessing' }
+CELEntry >> position [
+	"Where my key begins in the text of the rule."
+
+	^ position
+]
+
+{ #category : 'accessing' }
+CELEntry >> position: anInteger [
+
+	position := anInteger
 ]
 
 { #category : 'printing' }

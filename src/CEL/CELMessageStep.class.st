@@ -46,6 +46,23 @@ CELMessageStep >> put: aValue at: aField in: aDictionary [
 		at: aField put: aValue
 ]
 
+{ #category : 'private' }
+CELMessageStep >> valueAt: anInteger in: aRun [
+	"Answer what the message keeps for the field, myself if an optional value has nothing for it, or no value. A failure of the field is where its value is."
+
+	| step value |
+	step := values at: anInteger.
+	value := step valueIn: aRun.
+	value isCELValue ifFalse: [ ^ value ].
+	(optionalIndexes includes: anInteger) ifTrue: [
+			value celType == CELType optional ifFalse: [ ^ self noOverloadOf: '{?}' for: { value } ].
+			value := value valueIfNone: [ ^ self ] ].
+	value := message valueOfField: (fields at: anInteger) for: value in: aRun.
+	^ value isCELValue
+		  ifTrue: [ value ]
+		  ifFalse: [ value atPosition: step position ]
+]
+
 { #category : 'evaluating' }
 CELMessageStep >> valueIn: aRun [
 
@@ -54,17 +71,12 @@ CELMessageStep >> valueIn: aRun [
 	found := OrderedDictionary new.
 	1 to: values size do: [ :index |
 			| value |
-			value := (values at: index) valueIn: aRun.
+			value := self valueAt: index in: aRun.
 			value isCELValue
+				ifTrue: [ value == self ifFalse: [ self put: value at: (fields at: index) in: found ] ]
 				ifFalse: [
 						value isFailure ifTrue: [ ^ value ].
-						unknown := self unknownOf: value with: unknown ]
-				ifTrue: [
-						(optionalIndexes includes: index)
-							ifFalse: [ self put: value at: (fields at: index) in: found ]
-							ifTrue: [
-									value celType == CELType optional ifFalse: [ ^ self noOverloadOf: '{?}' for: { value } ].
-									value ifPresent: [ :present | self put: present at: (fields at: index) in: found ] ifNone: [ ] ] ] ].
+						unknown := self unknownOf: value with: unknown ] ].
 	unknown ifNotNil: [ ^ unknown ].
 	result := message valueWith: found in: aRun.
 	^ result isCELValue

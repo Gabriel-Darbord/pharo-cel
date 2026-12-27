@@ -148,6 +148,13 @@ CELShape >> orDifferent: aShape [
 ]
 
 { #category : 'costs' }
+CELShape >> packingCost [
+	"A CELRange for what it costs to put me into a `google.protobuf.Any`. A list or a map becomes JSON, which costs less than to write it as a text."
+
+	^ self zeroTo: self textCost
+]
+
+{ #category : 'costs' }
 CELShape >> patternGrowth [
 	"A CELRange for how many instructions I have more than characters, as a regular expression. A pattern that is not known can be as large as the library allows. I remember it, because a rule can use the same text thousands of times."
 

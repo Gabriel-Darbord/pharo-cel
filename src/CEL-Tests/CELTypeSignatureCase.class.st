@@ -35,13 +35,24 @@ CELTypeSignatureCase class >> path: aString json: aDictionary [
 ]
 
 { #category : 'private' }
+CELTypeSignatureCase >> environmentForInputs [
+
+	^ CELEnvironment extended
+		  container: ((json at: 'env') at: 'container' ifAbsent: [ '' ]);
+		  schema: CELSchemaFixture testAllTypes schema;
+		  yourself
+]
+
+{ #category : 'private' }
 CELTypeSignatureCase >> environmentFrom: aDictionary [
 
 	| environment |
 	environment := (aDictionary includesKey: 'extensions')
 		               ifTrue: [ CELEnvironment extended ]
 		               ifFalse: [ CELEnvironment new ].
-	environment container: (aDictionary at: 'container' ifAbsent: [ '' ]).
+	environment
+		container: (aDictionary at: 'container' ifAbsent: [ '' ]);
+		schema: CELSchemaFixture testAllTypes schema.
 	(self listNamed: 'types' in: aDictionary) do: [ :each | environment addType: (self typeFrom: each) ].
 	(self listNamed: 'variables' in: aDictionary) do: [ :each | environment variable: (each at: 'name') type: (each at: 'type') ].
 	(self signaturesIn: aDictionary) do: [ :each | environment function: each do: [ :argument | argument ] ].
@@ -68,36 +79,22 @@ CELTypeSignatureCase >> exportProblemsOf: anEnvironment against: aDictionary [
 
 { #category : 'accessing' }
 CELTypeSignatureCase >> expressionTests [
-	"The tests on a variable that is left out are left out too."
 
-	| missing |
-	missing := ((json at: 'env') at: 'variables' ifAbsent: [ #(  ) ])
-		           select: [ :each | self hasMessages: each ]
-		           thenCollect: [ :each | each at: 'name' ].
-	^ (self listNamed: 'expr_tests' in: json) reject: [ :each |
-		  missing anySatisfy: [ :name | (each at: 'expr') includesSubstring: name ] ]
-]
-
-{ #category : 'testing' }
-CELTypeSignatureCase >> hasMessages: aDictionary [
-
-	^ (STONJSON toString: aDictionary) includesSubstring: 'TestAllTypes'
+	^ self listNamed: 'expr_tests' in: json
 ]
 
 { #category : 'private' }
 CELTypeSignatureCase >> inputsOf: aTest [
-	"A variable without a value is `null`: only variables of that type have none."
+	"A variable without a value is `null`: only variables of that type have none. An expression that gives a value is written for the same container and the same messages."
 
 	| inputs |
 	inputs := (aTest at: 'input' ifAbsent: [ nil ]) ifNil: [ Dictionary new ].
-	^ inputs isEmpty
-		  ifTrue: [ Dictionary with: (aTest at: 'expr') -> nil ]
-		  ifFalse: [
-				  inputs collect: [ :each |
-						  each
-							  at: 'expr'
-							  ifPresent: [ :expression | CEL evaluate: expression ]
-							  ifAbsent: [ CELConformanceValues valueFrom: (each at: 'value') ] ] ]
+	inputs ifEmpty: [ ^ Dictionary with: (aTest at: 'expr') -> nil ].
+	^ inputs collect: [ :each |
+			  each
+				  at: 'expr'
+				  ifPresent: [ :expression | (self environmentForInputs compile: expression) valueWith: {  } ]
+				  ifAbsent: [ CELConformanceValues valueFrom: (each at: 'value') ] ]
 ]
 
 { #category : 'testing' }
@@ -109,17 +106,8 @@ CELTypeSignatureCase >> isAboutYAML [
 
 { #category : 'private' }
 CELTypeSignatureCase >> listNamed: aName in: aDictionary [
-	"What needs a message of the suite is left out."
 
-	^ (aDictionary at: aName ifAbsent: [ #(  ) ]) reject: [ :each | self hasMessages: each ]
-]
-
-{ #category : 'testing' }
-CELTypeSignatureCase >> needsMessages [
-	"Whether all my variables are messages that the suite defines for itself."
-
-	^ self isAboutYAML not and: [
-		  ((json at: 'env') at: 'variables' ifAbsent: [ ^ false ]) allSatisfy: [ :each | self hasMessages: each ] ]
+	^ aDictionary at: aName ifAbsent: [ #(  ) ]
 ]
 
 { #category : 'accessing' }
@@ -163,7 +151,7 @@ CELTypeSignatureCase >> problemsOf: aTest in: anEnvironment [
 		        do: [ :error | ^ { error messageText } ].
 	aTest at: 'deduced_type' ifPresent: [ :deduced |
 			| type |
-			type := CELConformanceValues typeFrom: deduced.
+			type := CELConformanceValues typeFrom: deduced in: anEnvironment.
 			rule type printString = type printString ifFalse: [
 					^ { ('{1} has the type {2}' format: {
 							   rule source.

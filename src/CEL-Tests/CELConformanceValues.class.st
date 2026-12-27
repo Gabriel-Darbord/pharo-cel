@@ -10,10 +10,10 @@ Class {
 }
 
 { #category : 'reading' }
-CELConformanceValues class >> abstractTypeFrom: aDictionary [
+CELConformanceValues class >> abstractTypeFrom: aDictionary in: anEnvironment [
 
 	| types |
-	types := (aDictionary at: 'parameter_types' ifAbsent: [ #(  ) ]) collect: [ :each | self typeFrom: each ].
+	types := (aDictionary at: 'parameter_types' ifAbsent: [ #(  ) ]) collect: [ :each | self typeFrom: each in: anEnvironment ].
 	^ (aDictionary at: 'name') = 'optional_type'
 		  ifTrue: [ CELType optionalOf: types first ]
 		  ifFalse: [ CELNullableType named: (aDictionary at: 'name') parameters: types ]
@@ -43,24 +43,23 @@ CELConformanceValues class >> dynamicFrom: aValue [
 ]
 
 { #category : 'comparing' }
-CELConformanceValues class >> is: aValue sameAs: anotherValue in: aRun [
+CELConformanceValues class >> is: aValue sameAs: anObject in: aRun [
+	"The object is what the suite wants, and can be a record. The types must be the same, and NaN is NaN here."
 
-	| type |
+	| type expected |
 	type := aValue celType.
-	type == anotherValue celType ifFalse: [ ^ false ].
-	type == CELType double ifTrue: [ ^ aValue = anotherValue or: [ aValue isNaN and: [ anotherValue isNaN ] ] ].
+	expected := anObject asCELValueIn: aRun.
+	type == expected celType ifFalse: [ ^ false ].
+	type == CELType double ifTrue: [ ^ aValue = expected or: [ aValue isNaN and: [ expected isNaN ] ] ].
 	type == CELType list ifTrue: [
-			^ aValue size = anotherValue size and: [
+			^ aValue size = expected size and: [
 					  (1 to: aValue size) allSatisfy: [ :index |
-						  self is: (aValue celElementAt: index in: aRun) sameAs: (anotherValue celElementAt: index in: aRun) in: aRun ] ] ].
+						  self is: (aValue celElementAt: index in: aRun) sameAs: (expected celElementAt: index in: aRun) in: aRun ] ] ].
 	type == CELType map ifTrue: [
-			^ aValue size = anotherValue size and: [
+			^ aValue size = expected size and: [
 					  (aValue keysIn: aRun) allSatisfy: [ :key |
-						  self
-							  is: (aValue at: key in: aRun ifAbsent: [ nil ])
-							  sameAs: (anotherValue at: key in: aRun ifAbsent: [ ^ false ])
-							  in: aRun ] ] ].
-	^ aValue celEquals: anotherValue in: aRun
+						  self is: (aValue at: key in: aRun ifAbsent: [ nil ]) sameAs: (expected at: key in: aRun ifAbsent: [ ^ false ]) in: aRun ] ] ].
+	^ aValue celEquals: expected in: aRun
 ]
 
 { #category : 'reading' }
@@ -74,23 +73,19 @@ CELConformanceValues class >> mapFrom: aDictionary [
 		  ifRepeated: [ self error: 'A key is there twice' ]
 ]
 
+{ #category : 'private' }
+CELConformanceValues class >> messageTypeNamed: aName in: anEnvironment [
+
+	^ CELType
+		  standardNamed: aName
+		  ifAbsent: [ (anEnvironment messageTypeNamed: aName) ifNil: [ CELConformanceUnsupported signal: aName ] ]
+]
+
 { #category : 'reading' }
 CELConformanceValues class >> objectFrom: aDictionary [
-	"The messages that are values of CEL."
+	"A message of the suite is a CELRecord. The other ones are values of CEL."
 
-	| name value |
-	name := (aDictionary at: '@type') withoutPrefix: 'type.googleapis.com/google.protobuf.'.
-	value := aDictionary at: 'value' ifAbsent: [ ^ CELConformanceUnsupported signal: name ].
-	name = 'Duration' ifTrue: [ ^ CELDurationFormat read: value ].
-	name = 'Timestamp' ifTrue: [ ^ CELTimestampFormat read: value ].
-	name = 'Any' ifTrue: [ ^ self objectFrom: value ].
-	(#( 'Int32Value' 'Int64Value' ) includes: name) ifTrue: [ ^ value asInteger ].
-	(#( 'UInt32Value' 'UInt64Value' ) includes: name) ifTrue: [ ^ CELUnsigned value: value asInteger ].
-	(#( 'FloatValue' 'DoubleValue' ) includes: name) ifTrue: [ ^ self doubleFrom: value ].
-	name = 'BytesValue' ifTrue: [ ^ value base64Decoded asByteArray ].
-	(#( 'BoolValue' 'StringValue' ) includes: name) ifTrue: [ ^ value ].
-	(#( 'Value' 'Struct' 'ListValue' ) includes: name) ifTrue: [ ^ self dynamicFrom: value ].
-	^ CELConformanceUnsupported signal: name
+	^ CELSchemaFixture testAllTypes anyFrom: aDictionary
 ]
 
 { #category : 'reading' }
@@ -102,7 +97,8 @@ CELConformanceValues class >> primitiveNamed: aName [
 ]
 
 { #category : 'reading' }
-CELConformanceValues class >> typeFrom: aDictionary [
+CELConformanceValues class >> typeFrom: aDictionary in: anEnvironment [
+	"The environment knows the messages."
 
 	aDictionary keysAndValuesDo: [ :kind :value |
 			kind = 'dyn' ifTrue: [ ^ CELType dyn ].
@@ -110,16 +106,18 @@ CELConformanceValues class >> typeFrom: aDictionary [
 			kind = 'primitive' ifTrue: [ ^ self primitiveNamed: value ].
 			kind = 'wrapper' ifTrue: [ ^ CELType fromString: (self primitiveNamed: value) name , '_wrapper' ].
 			kind = 'well_known' ifTrue: [ ^ CELType fromString: value asLowercase ].
-			kind = 'message_type' ifTrue: [ ^ CELType standardNamed: value ifAbsent: [ CELConformanceUnsupported signal: value ] ].
-			kind = 'list_type' ifTrue: [ ^ CELType listOf: (self typeFrom: (value at: 'elem_type')) ].
+			kind = 'message_type' ifTrue: [ ^ self messageTypeNamed: value in: anEnvironment ].
+			kind = 'list_type' ifTrue: [ ^ CELType listOf: (self typeFrom: (value at: 'elem_type') in: anEnvironment) ].
 			kind = 'map_type' ifTrue: [
-				^ CELType mapFrom: (self typeFrom: (value at: 'key_type')) to: (self typeFrom: (value at: 'value_type')) ].
+					^ CELType
+						  mapFrom: (self typeFrom: (value at: 'key_type') in: anEnvironment)
+						  to: (self typeFrom: (value at: 'value_type') in: anEnvironment) ].
 			kind = 'type' ifTrue: [
-				^ value isEmpty
-					  ifTrue: [ CELType type ]
-					  ifFalse: [ CELType typeOf: (self typeFrom: value) ] ].
+					^ value isEmpty
+						  ifTrue: [ CELType type ]
+						  ifFalse: [ CELType typeOf: (self typeFrom: value in: anEnvironment) ] ].
 			kind = 'type_param' ifTrue: [ ^ CELType parameter: value ].
-			kind = 'abstract_type' ifTrue: [ ^ self abstractTypeFrom: value ] ].
+			kind = 'abstract_type' ifTrue: [ ^ self abstractTypeFrom: value in: anEnvironment ] ].
 	^ CELConformanceUnsupported signal: aDictionary printString
 ]
 
@@ -140,4 +138,19 @@ CELConformanceValues class >> valueFrom: aDictionary [
 			kind = 'list_value' ifTrue: [ ^ (value at: 'values' ifAbsent: [ #(  ) ]) collect: [ :each | self valueFrom: each ] as: Array ].
 			kind = 'map_value' ifTrue: [ ^ self mapFrom: value ] ].
 	^ CELConformanceUnsupported signal: aDictionary printString
+]
+
+{ #category : 'reading' }
+CELConformanceValues class >> wellKnown: aName from: value [
+	"The messages of Protobuf that are another form of a value of CEL. The name has no package."
+
+	aName = 'Duration' ifTrue: [ ^ CELDurationFormat read: value ].
+	aName = 'Timestamp' ifTrue: [ ^ CELTimestampFormat read: value ].
+	(#( 'Int32Value' 'Int64Value' ) includes: aName) ifTrue: [ ^ value asInteger ].
+	(#( 'UInt32Value' 'UInt64Value' ) includes: aName) ifTrue: [ ^ CELUnsigned value: value asInteger ].
+	(#( 'FloatValue' 'DoubleValue' ) includes: aName) ifTrue: [ ^ self doubleFrom: value ].
+	aName = 'BytesValue' ifTrue: [ ^ value base64Decoded asByteArray ].
+	(#( 'BoolValue' 'StringValue' ) includes: aName) ifTrue: [ ^ value ].
+	(#( 'Value' 'Struct' 'ListValue' ) includes: aName) ifTrue: [ ^ self dynamicFrom: value ].
+	^ CELConformanceUnsupported signal: aName
 ]

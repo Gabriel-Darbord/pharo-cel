@@ -88,7 +88,9 @@ CELPartChooser >> visitQuantifier: aNode [
 
 { #category : 'visiting' }
 CELPartChooser >> visitSelect: aNode [
-	"The value of a field says enough. The object it comes from matters only when there is none."
+	"The value of a field says enough, but it must know the object it comes from: the field of a message can be not set. Without a value, that object is a part."
 
-	self hasValue ifTrue: [ part keepParts: #(  ) ]
+	self hasValue ifFalse: [ ^ self ].
+	aNode isOptional ifFalse: [ part parts ifNotEmpty: [ :parts | part origin: parts last result ] ].
+	part keepParts: #(  )
 ]

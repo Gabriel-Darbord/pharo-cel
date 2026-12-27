@@ -401,7 +401,7 @@ CELChecker >> visitStruct: aNode [
 						signal: ('The message "{1}" has no field "{2}"' format: {
 									 message name.
 									 entry key })
-						at: aNode ].
+						at: entry ].
 			self check: (self visitElement: entry value isOptional: entry isOptional) is: type at: entry value ].
 	aNode reference: message.
 	^ message type

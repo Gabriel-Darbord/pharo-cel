@@ -102,6 +102,13 @@ CELObjectType >> add: anOverload cost: aCost implementation: anImplementation [
 ]
 
 { #category : 'accessing' }
+CELObjectType >> asSuperType [
+	"The type that the subclasses of my class inherit from."
+
+	^ self
+]
+
+{ #category : 'accessing' }
 CELObjectType >> describedClass [
 
 	^ describedClass

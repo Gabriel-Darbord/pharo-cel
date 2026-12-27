@@ -7,7 +7,7 @@ CEL evaluate: 'google.protobuf.Struct{fields: {""a"": 1}}.a'. ""1.0""
 CEL evaluate: 'google.protobuf.Duration{seconds: 60} == duration(""1m"")' ""true""
 ```
 
-I am not a library for Protobuf. A rule cannot write a message that somebody defined.
+I am not a library for Protobuf. The messages that an application defines are CELProtobufTypes, which an environment makes from a CELProtobufSchema.
 "
 Class {
 	#name : 'CELMessageType',
@@ -28,12 +28,10 @@ Class {
 
 { #category : 'well-known messages' }
 CELMessageType class >> any [
-	"To read the bytes of any message, one must know how it is defined."
+	"Only the environment can know how the bytes are read."
 
-	^ self
-		  name: 'Any'
-		  fields: #( 'type_url' 'string' 'value' 'bytes' )
-		  do: [ CELFailure kind: #invalidArgument message: 'A message in "google.protobuf.Any" cannot be read' ]
+	^ self name: 'Any' fields: #( 'type_url' 'string' 'value' 'bytes' ) do: [ :values :run |
+		  (CELAny typeUrl: (values at: 'type_url' ifAbsent: [ '' ]) bytes: (values at: 'value' ifAbsent: [ #[  ] ])) unpackedIn: run ]
 ]
 
 { #category : 'private' }
@@ -161,6 +159,13 @@ CELMessageType class >> wrappers [
 		  (self wrapper: 'UInt32Value' of: 'uint' default: (CELUnsigned value: 0) do: [ :value | self check: value from: 0 to: 4294967295 ]) }
 ]
 
+{ #category : 'estimating' }
+CELMessageType >> costOfField: aName with: aShape [
+	"A message that holds JSON reads all of the value. This costs less than to write it as a text."
+
+	^ CELRange from: 0 to: aShape textCost largest
+]
+
 { #category : 'accessing' }
 CELMessageType >> name [
 
@@ -184,10 +189,11 @@ CELMessageType >> setName: aName fieldTypes: aDictionary builder: aBlock [
 ]
 
 { #category : 'estimating' }
-CELMessageType >> shapeWith: shapes [
+CELMessageType >> shapeOfFields: names with: shapes [
 	"Answer what is known about the size of my value. That of a wrapper is one of its fields, or empty. JSON is written anew."
 
-	type isWrapper ifTrue: [ ^ shapes inject: (type shapeWith: (CELSizeHints sizes: { '' -> 0 } asDictionary)) into: [ :shape :each | shape or: each ] ].
+	type isWrapper ifTrue: [
+		^ shapes inject: (type shapeWith: (CELSizeHints sizes: { ('' -> 0) } asDictionary)) into: [ :shape :each | shape or: each ] ].
 	^ (type isDyn or: [ type isList or: [ type isMap ] ])
 		  ifTrue: [ CELUnknownShape new ]
 		  ifFalse: [ CELSingleShape new ]
@@ -205,6 +211,13 @@ CELMessageType >> typeOfField: aName [
 	"Answer the type of a field, or nil if I have no such field."
 
 	^ fieldTypes at: aName ifAbsent: [ nil ]
+]
+
+{ #category : 'evaluating' }
+CELMessageType >> valueOfField: aName for: aValue in: aRun [
+	"The value waits until all fields are there."
+
+	^ aValue
 ]
 
 { #category : 'evaluating' }
