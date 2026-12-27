@@ -34,7 +34,9 @@ CELDynamicType >> isNullable [
 { #category : 'estimating' }
 CELDynamicType >> shapeWith: aHints [
 
-	^ CELUnknownShape hints: aHints
+	^ (self == CELType any
+		   ifTrue: [ CELAnyShape ]
+		   ifFalse: [ CELUnknownShape ]) hints: aHints
 ]
 
 { #category : 'values' }

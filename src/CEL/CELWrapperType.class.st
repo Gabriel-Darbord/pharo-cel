@@ -32,7 +32,7 @@ CELWrapperType >> accepts: aType [
 ]
 
 { #category : 'values' }
-CELWrapperType >> hasNumbersToConvert [
+CELWrapperType >> hasPartsToConvert [
 
 	^ wrapped == CELType uint or: [ wrapped == CELType double ]
 ]

@@ -147,6 +147,18 @@ CELLimitTest >> testCostIsCountedBeforeTheWork [
 ]
 
 { #category : 'tests' }
+CELLimitTest >> testCostWithAWrongVariable [
+	"The list has a number that is no `uint`, and this ends the rule."
+
+	| result |
+	result := (CELEnvironment new
+		           variable: 'numbers' type: 'list<uint>';
+		           compile: '1 + 1 == 2 && numbers.size() == 1') evaluateWith: { ('numbers' -> #( 1 -1 )) }.
+	self assert: result result kind equals: #overflow.
+	self assert: result cost equals: 3
+]
+
+{ #category : 'tests' }
 CELLimitTest >> testEstimateWarnsOfExpensiveRules [
 	"What is stopped when it runs could be refused before. The exceptions are written in the comment of CELRule>>#estimatedCost."
 

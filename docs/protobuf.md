@@ -175,6 +175,8 @@ rule valueWith: { 'box' -> (CELAny typeUrl: 'type.googleapis.com/shop.Order.Line
 
 Here the bytes are only a text. In your program, the block calls your Protobuf library. It is called only when a rule reads the message, and it answers `nil` for a type that it does not know.
 
+A variable can also be a list or a map of them, such as `list<google.protobuf.Any>`. When a rule reads this variable for the first time, the block is called once for each message in it. A message that nobody can read is an error only for a rule that needs it.
+
 If your program already has the message, it needs no bytes and no block:
 
 ```smalltalk

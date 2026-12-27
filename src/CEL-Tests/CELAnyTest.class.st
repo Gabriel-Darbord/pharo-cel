@@ -30,6 +30,14 @@ CELAnyTest >> note: aString [
 ]
 
 { #category : 'tests' }
+CELAnyTest >> resultOf: aString for: aType with: anObject [
+	"Answer the CELResult of a rule on the variable `many`."
+
+	environment variable: 'many' type: aType.
+	^ (environment compile: aString) evaluateWith: { ('many' -> anObject) }
+]
+
+{ #category : 'tests' }
 CELAnyTest >> resultOf: aString with: anAny [
 
 	^ (environment compile: aString) resultWith: {
@@ -59,6 +67,39 @@ CELAnyTest >> setUp [
 		container: 'shop';
 		variable: 'box' type: 'shop.Box';
 		variable: 'any' type: 'google.protobuf.Any'
+]
+
+{ #category : 'tests' }
+CELAnyTest >> testCostInAListIsWithinTheEstimate [
+	"Each element is converted once, however often a rule reads it."
+
+	| numbers bytes |
+	numbers := CELAny holding: (1 to: 1000) asArray named: 'google.protobuf.ListValue'.
+	bytes := self note: (String new: 1000 withAll: $a).
+	{
+		('list<google.protobuf.Any>' -> '[1, 2, 3].all(i, many[0].size() > 0)' -> { numbers }).
+		('list<list<google.protobuf.Any>>' -> '[1, 2, 3].all(i, many[0][0].size() > 0)' -> { { numbers } }).
+		('map<string, google.protobuf.Any>' -> '[1, 2, 3].all(i, many.a.size() > 0)' -> { ('a' -> numbers) } asDictionary).
+		('list<google.protobuf.Any>' -> '[1, 2, 3].all(i, type(many[0]) == Note)' -> { bytes }) } do: [ :each |
+			| result estimate |
+			result := self resultOf: each key value for: each key key with: each value.
+			estimate := (environment compile: each key value) estimatedCost.
+			self assert: result value.
+			self assert: estimate isLimited.
+			self assert: result cost <= estimate largest ].
+	self assert: asked asArray equals: #( 'shop.Note' )
+]
+
+{ #category : 'tests' }
+CELAnyTest >> testCostOfAFieldIsWithoutLimit [
+	"An object of the program gives a new message each time."
+
+	(environment objectTypeFor: Association) field: 'value' type: 'google.protobuf.Any'.
+	environment
+		variable: 'pair' type: Association;
+		function: 'packed() -> google.protobuf.Any' do: [ self note: 'hi' ].
+	self deny: (environment compile: 'pair.value == 1') estimatedCost isLimited.
+	self deny: (environment compile: 'packed() == 1') estimatedCost isLimited
 ]
 
 { #category : 'tests' }
@@ -134,6 +175,25 @@ CELAnyTest >> testReadAMessage [
 	self
 		assert: (self resultOf: 'any + 1' with: (CELAny typeUrl: 'type.googleapis.com/google.protobuf.Int64Value' bytes: #[ 4 ]))
 		equals: 5
+]
+
+{ #category : 'tests' }
+CELAnyTest >> testUnreadableMessageInAList [
+	"It is an error only for a rule that needs it. The program never gets a list with a CELFailure in it."
+
+	| many |
+	many := {
+		        (self note: 'hi').
+		        (CELAny typeUrl: 'x/shop.Color' bytes: #[ 1 ]) }.
+	#( 'many.size() == 2' 'many[0].text == "hi"' 'many.exists(m, type(m) == Note)' 'many[1] == 1 || true' ) do: [ :rule |
+		self assert: (self resultOf: rule for: 'list<google.protobuf.Any>' with: many) value ].
+	#( 'many[1]' 'many' '{"a": many}' 'many.all(m, type(m) == Note)' ) do: [ :rule |
+		self assert: (self resultOf: rule for: 'list<google.protobuf.Any>' with: many) result kind equals: #unknownType ].
+	many := {
+		        ('a' -> many first).
+		        ('b' -> many last) } asDictionary.
+	self assert: (self resultOf: 'many.a.text == "hi" && has(many.b)' for: 'map<string, google.protobuf.Any>' with: many) value.
+	self assert: (self resultOf: 'many.b' for: 'map<string, google.protobuf.Any>' with: many) result kind equals: #unknownType
 ]
 
 { #category : 'tests' }

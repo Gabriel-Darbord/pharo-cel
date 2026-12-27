@@ -19,6 +19,13 @@ CELNoValue >> asCELValueIn: aRun [
 	^ self
 ]
 
+{ #category : 'converting' }
+CELNoValue >> asPharoValueIn: aRun [
+	"I can be in a list of the program, in the place of a message that nobody can read. The program gets the error, and no list with me in it."
+
+	^ aRun require: self
+]
+
 { #category : 'accessing' }
 CELNoValue >> atPosition: aPosition [
 	"Only a failure keeps where it began."

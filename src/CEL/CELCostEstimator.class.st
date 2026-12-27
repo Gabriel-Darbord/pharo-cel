@@ -3,7 +3,7 @@ I estimate what a rule costs before it runs. The answer is a range: what a CELRu
 
 I follow the steps that a CELPlanner makes. My visit methods answer the CELShape of the value, and I keep the cost of each node.
 
-What I do not count: a set, or another collection that is no list, where the type says `dyn`; a regular expression that finds many things and reads the rest of the text again after each of them; and keys with the same hash in a map that becomes a dictionary. All of this is counted while the rule runs, so the limit stops them.
+What I do not count: what a rule converts each time that it reads it, where the type says only `dyn` or `google.protobuf.Any`, such as a set, a CELAny, or a list in a message; a regular expression that finds many things and reads the rest of the text again after each of them; and keys with the same hash in a map that becomes a dictionary. All of this is counted while the rule runs, so the limit stops them.
 
 ```smalltalk
 (CELEnvironment new
