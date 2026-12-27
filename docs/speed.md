@@ -15,6 +15,25 @@ Each rule was compiled once and evaluated for 100,000 objects. The table has the
 - A block is 10 times faster and more. If you write the rule yourself, use a block.
 - Compiling the second rule takes about 60 microseconds, so compile it once and keep it.
 
+## Messages of Protobuf
+
+The same rules and people, but `user` is now a [message](protobuf.md). The first column is the path above, a class that is declared. The second one has the same objects, whose class stands for a message. The third one has `CELRecord`s. Each cell is the time for 100,000 evaluations, and the memory that one evaluation allocates.
+
+| Rule | Declared objects | Objects as messages | Records |
+| --- | --- | --- | --- |
+| `user.age >= 18` | 53 ms, 1.5 kB | 61 ms, 1.5 kB | 136 ms, 2.2 kB |
+| `user.age >= 18 && user.roles.exists(r, r == "editor")` | 80 ms, 1.6 kB | 108 ms, 2.2 kB | 183 ms, 2.8 kB |
+| `user.age * 2 + 1 > 30 \|\| user.nickname.startsWith("x")` | 83 ms, 1.5 kB | 96 ms, 1.7 kB | 176 ms, 2.7 kB |
+| `user.name.matches("^P[0-9]+ .*$")` | 147 ms, 3.4 kB | 158 ms, 3.7 kB | 203 ms, 4.3 kB |
+| `user.age > 3 ? user.roles.map(r, r + "!").size() > 1 : false` | 128 ms, 1.8 kB | 167 ms, 2.6 kB | 231 ms, 3.2 kB |
+| `has(user.nickname) && user.age != 0` | – | 102 ms, 2.5 kB | 168 ms, 3.1 kB |
+| `shop.Person{name: user.name, age: user.age + 1}` | – | 284 ms, 7.5 kB | 345 ms, 6.8 kB |
+| `user == shop.Person{…}`, with all four fields | – | 665 ms, 13.3 kB | 728 ms, 13.6 kB |
+
+- An object as a message takes about a third more time at most than a declared object, because each value is compared with the type of its field.
+- A record takes about one microsecond more, because the names of its fields are checked first.
+- The memory is mostly garbage of the evaluation. Nothing stays after it.
+
 ## How a rule runs
 
 A compiled rule is a tree of small objects, the `CELStep`s. Each one gives the value of one part. The profiler showed that the time goes into the operations on the values, and not into the tree. So a rule is not turned into bytecode.
