@@ -31,14 +31,14 @@ CELComparedMessageCase class >> differencesOfErrors [
 { #category : 'private' }
 CELComparedMessageCase class >> environmentWithContainer: aString [
 
-	| environment |
-	environment := CELEnvironment extended.
-	environment schema: CELSchemaFixture all schema.
-	aString ifNotEmpty: [ environment container: aString ].
+	| described |
+	described := CELEnvironment extended.
+	described schema: CELSchemaFixture all schema.
+	aString ifNotEmpty: [ described container: aString ].
 	#( 'i' 'int' 'u' 'uint' 'd' 'double' 's' 'string' 'x' 'dyn' 'p' 'bool' ) pairsDo: [ :variable :type |
-		environment variable: variable type: type ].
-	self messageVariables keysAndValuesDo: [ :variable :type | environment variable: variable type: type ].
-	^ environment
+		described variable: variable type: type ].
+	self messageVariables keysAndValuesDo: [ :variable :type | described variable: variable type: type ].
+	^ described
 ]
 
 { #category : 'accessing' }
@@ -75,7 +75,7 @@ CELComparedMessageCase class >> sharedEnvironment [
 		   container -> (self environmentWithContainer: container) ]) asDictionary
 ]
 
-{ #category : 'accessing' }
+{ #category : 'comparing' }
 CELComparedMessageCase class >> unexplainedKinds [
 
 	^ super unexplainedKinds , #( 'other overload' )

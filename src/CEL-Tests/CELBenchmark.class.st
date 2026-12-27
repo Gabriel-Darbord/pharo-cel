@@ -57,8 +57,8 @@ CELBenchmark >> initialize [
 ]
 
 { #category : 'measuring' }
-CELBenchmark >> measure: aBlock on: aStream [
-	"The memory is what one object takes in the fastest run. Only that of this image counts."
+CELBenchmark >> measure: aBlock named: aString on: aStream [
+	"The memory is what one object takes in a run. Only that of this image counts."
 
 	| allocated milliseconds |
 	milliseconds := self best: aBlock.
@@ -66,6 +66,9 @@ CELBenchmark >> measure: aBlock on: aStream [
 	aBlock value.
 	allocated := (Smalltalk vm parameterAt: 34) - allocated.
 	aStream
+		<< '  ';
+		<< aString;
+		<< ': ';
 		print: milliseconds;
 		<< ' ms, ';
 		print: allocated // people size;
@@ -74,16 +77,17 @@ CELBenchmark >> measure: aBlock on: aStream [
 ]
 
 { #category : 'measuring' }
-CELBenchmark >> measureRule: aString of: anEnvironment for: users on: aStream [
+CELBenchmark >> measureRule: aRuleText of: anEnvironment for: users named: aString on: aStream [
 
 	| rule bindings |
-	rule := anEnvironment compile: aString.
+	rule := anEnvironment compile: aRuleText.
 	bindings := Dictionary new.
 	self
 		measure: [
 				users do: [ :user |
 						bindings at: 'user' put: user.
 						rule valueWith: bindings ] ]
+		named: aString
 		on: aStream
 ]
 
@@ -143,50 +147,18 @@ CELBenchmark >> report [
 			  self rulesAndBlocks do: [ :each |
 					  stream
 						  << each key;
-						  lf;
-						  << '  objects: '.
-					  self
-						  measureRule: each key
-						  of: forObjects
-						  for: people
-						  on: stream.
-					  stream << '  maps: '.
-					  self
-						  measureRule: each key
-						  of: forMaps
-						  for: maps
-						  on: stream.
-					  stream << '  objects as messages: '.
-					  self
-						  measureRule: each key
-						  of: forMessages
-						  for: people
-						  on: stream.
-					  stream << '  records of messages: '.
-					  self
-						  measureRule: each key
-						  of: forRecords
-						  for: records
-						  on: stream.
-					  each value ifNotNil: [ :block |
-							  stream << '  block: '.
-							  self measure: [ people do: block ] on: stream ] ].
+						  lf.
+					  self measureRule: each key of: forObjects for: people named: 'objects' on: stream.
+					  self measureRule: each key of: forMaps for: maps named: 'maps' on: stream.
+					  self measureRule: each key of: forMessages for: people named: 'objects as messages' on: stream.
+					  self measureRule: each key of: forRecords for: records named: 'records of messages' on: stream.
+					  each value ifNotNil: [ :block | self measure: [ people do: block ] named: 'block' on: stream ] ].
 			  self messageRules do: [ :each |
 					  stream
 						  << each;
-						  lf;
-						  << '  objects as messages: '.
-					  self
-						  measureRule: each
-						  of: forMessages
-						  for: people
-						  on: stream.
-					  stream << '  records of messages: '.
-					  self
-						  measureRule: each
-						  of: forRecords
-						  for: records
-						  on: stream ] ]
+						  lf.
+					  self measureRule: each of: forMessages for: people named: 'objects as messages' on: stream.
+					  self measureRule: each of: forRecords for: records named: 'records of messages' on: stream ] ]
 ]
 
 { #category : 'accessing' }

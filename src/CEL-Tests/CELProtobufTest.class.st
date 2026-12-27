@@ -5,7 +5,6 @@ Class {
 	#name : 'CELProtobufTest',
 	#superclass : 'TestCase',
 	#instVars : [
-		'schema',
 		'environment',
 		'fields'
 	],
@@ -73,6 +72,7 @@ CELProtobufTest >> resultOf: aString [
 { #category : 'running' }
 CELProtobufTest >> setUp [
 
+	| schema |
 	super setUp.
 	fields := Dictionary new.
 	schema := CELProtobufSchema new.

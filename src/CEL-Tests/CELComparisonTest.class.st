@@ -16,7 +16,10 @@ CELComparisonTest >> assertCostIsWithinTheEstimate: cases [
 	shared := cases first class sharedEnvironment.
 	cases do: [ :case |
 			(case costIn: shared) ifNotNil: [ :cost |
-				self assert: cost key <= cost value largest description: [ case expression , ' costs ' , cost printString ] ] ]
+					self assert: cost key <= cost value largest description: [
+							'{1} costs {2}' format: {
+									case expression.
+									cost } ] ] ]
 ]
 
 { #category : 'asserting' }

@@ -51,18 +51,18 @@ CELAny class >> messageNames [
 CELAny class >> packing: aValue in: aRun [
 	"Answer one of me with the value of CEL, or a CELFailure. A list and a map are kept as JSON."
 
-	| type name value |
+	| type typeName content |
 	type := aValue celType.
-	name := self messageNames at: type runtimeName ifAbsent: [
+	typeName := self messageNames at: type runtimeName ifAbsent: [
 			        ^ CELFailure
 				          kind: #typeMismatch
 				          message: ('A value of the type "{1}" cannot be in "google.protobuf.Any"' format: { type runtimeName }) ].
-	value := (type isList or: [ type isMap ])
+	content := (type isList or: [ type isMap ])
 		         ifTrue: [ aValue celJSONIn: aRun ]
 		         ifFalse: [ aValue ].
-	^ value isCELValue
-		  ifTrue: [ self holding: value named: name ]
-		  ifFalse: [ value ]
+	^ content isCELValue
+		  ifTrue: [ self holding: content named: typeName ]
+		  ifFalse: [ content ]
 ]
 
 { #category : 'instance creation' }
