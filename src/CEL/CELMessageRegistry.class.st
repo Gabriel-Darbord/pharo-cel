@@ -236,7 +236,6 @@ CELMessageRegistry >> setEnvironment: anEnvironment [
 	schemas := IdentitySet new.
 	kinds := CELFieldKind standard.
 	types := Dictionary new.
-	lastFound := nil -> nil.
 	unpackers := OrderedCollection new
 ]
 
@@ -252,7 +251,7 @@ CELMessageRegistry >> typeNamed: aName [
 
 	| last |
 	last := lastFound.
-	last key = aName ifTrue: [ ^ last value ].
+	(last isNotNil and: [ last key = aName ]) ifTrue: [ ^ last value ].
 	^ types
 		  at: aName
 		  ifPresent: [ :type |
