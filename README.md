@@ -7,7 +7,7 @@ The [Common Expression Language](https://cel.dev) (CEL) is a small language for 
 
 A rule is not a program. It can only read what you declare. It cannot change an object, it always ends, and it stops when it costs too much. So you can accept rules from people that you do not know.
 
-Kubernetes, Envoy and Google Cloud use CEL too. This library is written in Pharo only, and needs no other project. It passes the [official tests](docs/conformance.md), except those about messages of Protobuf.
+Kubernetes, Envoy and Google Cloud use CEL too. This library is written in Pharo only, and needs no other project. It passes the [official tests](docs/conformance.md).
 
 ## Example
 
@@ -54,7 +54,7 @@ This loads the library and its panes for the inspector. `load: 'Core'` leaves ou
 
 ## What it does not cover
 
-- **Messages of Protobuf.** CEL often runs on them. Here a rule reads objects, dictionaries and JSON. [Protobuf](docs/protobuf.md) says what works, and how to give a message of a Protobuf library to a rule.
+- **Reading Protobuf.** A rule reads and writes messages, when your program [says which messages there are](docs/protobuf.md). It is the work of a Protobuf library to read `.proto` files and bytes, and to make classes. [protobuf-smalltalk](https://github.com/jvdsandt/protobuf-smalltalk) gives you message objects. [PharoProtoBuf](https://github.com/NicolasAnquetil/PharoProtoBuf) plans to read schemas, to have classes for messages, and to generate them.
 - **Actions.** A rule gives a value. Your program decides what to do with it.
 - **Searching.** A rule is about the values that you give to it. To find values in a JSON document, use [pharo-jsonpath](https://github.com/Gabriel-Darbord/pharo-jsonpath). To derive facts from other facts, use [pharo-datalog](https://github.com/Gabriel-Darbord/pharo-datalog). [When to use it](docs/when-to-use.md) compares them.
 - **Code of your own team.** A block of Pharo does the same work much faster, if you trust the person who writes it.
@@ -68,7 +68,7 @@ This loads the library and its panes for the inspector. `load: 'Core'` leaves ou
 - [Rules of strangers](docs/safety.md): the limits, the estimated cost, and what was measured.
 - [See why](docs/explanations.md): explanations and the inspector.
 - [Regular expressions](docs/regular-expressions.md): what a pattern can have.
-- [Protobuf](docs/protobuf.md): what works without a Protobuf library.
+- [Protobuf](docs/protobuf.md): rules on messages, without a Protobuf library.
 - [Speed](docs/speed.md): beside cel-go and a block of Pharo.
 - [When to use it](docs/when-to-use.md), and when something else is better.
 - [Tests and differences](docs/conformance.md): the official suite, cel-go, Kubernetes, and how to run the tests.

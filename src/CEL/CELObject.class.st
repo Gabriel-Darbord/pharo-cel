@@ -101,3 +101,10 @@ CELObject >> type [
 
 	^ type
 ]
+
+{ #category : 'reading' }
+CELObject >> valueOfDeclared: aField in: aRun [
+	"The type checker found the field already."
+
+	^ aField valueOf: object in: aRun
+]

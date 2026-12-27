@@ -1,6 +1,17 @@
 Extension { #name : 'Object' }
 
 { #category : '*CEL' }
+Object >> asCELAnyIn: aRun [
+	"Answer a CELAny with what a rule sees of me, or a CELFailure."
+
+	| value |
+	value := self asCELValueIn: aRun.
+	^ value isCELValue
+		  ifTrue: [ value celPackedIn: aRun ]
+		  ifFalse: [ value ]
+]
+
+{ #category : '*CEL' }
 Object >> asCELUnsignedValueIn: aRun [
 	"Answer my value where an unsigned integer is declared. Only integers differ from their usual value."
 
@@ -54,6 +65,13 @@ Object >> celIsZero [
 ]
 
 { #category : '*CEL' }
+Object >> celIsZeroIn: aRun [
+	"As #celIsZero, for a value that must be read to know it."
+
+	^ self celIsZero
+]
+
+{ #category : '*CEL' }
 Object >> celJSONIn: aRun [
 	"Answer me as a value of JSON, for the messages of Protobuf that hold JSON. Most objects have no such form."
 
@@ -85,6 +103,13 @@ Object >> celNumber [
 Object >> celOptionalFieldAt: aName in: aRun [
 
 	^ CELFailure noFieldsIn: self celType
+]
+
+{ #category : '*CEL' }
+Object >> celPackedIn: aRun [
+	"Answer a CELAny that holds me, or a CELFailure. I am a value of CEL."
+
+	^ CELAny packing: self in: aRun
 ]
 
 { #category : '*CEL' }

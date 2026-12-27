@@ -1,8 +1,10 @@
 "
-I measure how long rules take for 100,000 objects, beside blocks of Pharo that do the same. The command `tools/benchmark` does it with cel-go. The page docs/speed.md has the results.
+I measure how long rules take for 100,000 objects, and how much memory they allocate, beside blocks of Pharo that do the same. The command `tools/benchmark` does it with cel-go. The page docs/speed.md has the results.
+
+A rule reads the same people in four ways: as objects of a class that is declared, as dictionaries, as objects of a class that stands for a message of Protobuf, and as a CELRecord of such a message.
 
 ```
-CELBenchmark new report ""a text with a line for each rule""
+CELBenchmark new report ""a text with some lines for each rule""
 ```
 "
 Class {
@@ -10,7 +12,8 @@ Class {
 	#superclass : 'Object',
 	#instVars : [
 		'people',
-		'maps'
+		'maps',
+		'records'
 	],
 	#category : 'CEL-Tests-Benchmarks',
 	#package : 'CEL-Tests',
@@ -26,17 +29,97 @@ CELBenchmark >> best: aBlock [
 			   aBlock timeToRun asMilliSeconds ]) min
 ]
 
+{ #category : 'private' }
+CELBenchmark >> environmentWithUser: aType [
+
+	^ CELEnvironment new
+		  variable: 'user' type: aType;
+		  yourself
+]
+
+{ #category : 'private' }
+CELBenchmark >> fieldsOf: aPerson [
+
+	^ {
+		  ('name' -> aPerson fullName).
+		  ('nickname' -> aPerson nickname).
+		  ('age' -> aPerson age).
+		  ('roles' -> aPerson roles asArray) }
+]
+
 { #category : 'initialization' }
 CELBenchmark >> initialize [
 
 	super initialize.
 	people := (1 to: 100000) collect: [ :index | self personAt: index ].
-	maps := people collect: [ :person |
-			        {
-				        ('name' -> person fullName).
-				        ('nickname' -> person nickname).
-				        ('age' -> person age).
-				        ('roles' -> person roles asArray) } asDictionary ]
+	maps := people collect: [ :person | (self fieldsOf: person) asDictionary ].
+	records := people collect: [ :person | CELRecord type: 'shop.Person' fields: (self fieldsOf: person) ]
+]
+
+{ #category : 'measuring' }
+CELBenchmark >> measure: aBlock named: aString on: aStream [
+	"The memory is what one object takes in a run. Only that of this image counts."
+
+	| allocated milliseconds |
+	milliseconds := self best: aBlock.
+	allocated := Smalltalk vm parameterAt: 34.
+	aBlock value.
+	allocated := (Smalltalk vm parameterAt: 34) - allocated.
+	aStream
+		<< '  ';
+		<< aString;
+		<< ': ';
+		print: milliseconds;
+		<< ' ms, ';
+		print: allocated // people size;
+		<< ' bytes for each';
+		lf
+]
+
+{ #category : 'measuring' }
+CELBenchmark >> measureRule: aRuleText of: anEnvironment for: users named: aString on: aStream [
+
+	| rule bindings |
+	rule := anEnvironment compile: aRuleText.
+	bindings := Dictionary new.
+	self
+		measure: [
+				users do: [ :user |
+						bindings at: 'user' put: user.
+						rule valueWith: bindings ] ]
+		named: aString
+		on: aStream
+]
+
+{ #category : 'private' }
+CELBenchmark >> messageEnvironmentFor: aClass [
+	"An environment where the user is a message of Protobuf. Its objects are of the class, or records if the class is nil."
+
+	| schema |
+	schema := CELProtobufSchema new.
+	schema message: 'shop.Person' do: [ :person |
+			| name |
+			aClass ifNotNil: [ person class: aClass ].
+			name := person field: 'name' type: 'string'.
+			aClass ifNotNil: [
+					name
+						reader: [ :object | object fullName ];
+						writer: [ :object :value | object setFirstName: value age: object age ] ].
+			person
+				field: 'nickname' type: 'string';
+				field: 'age' type: 'int64';
+				repeated: 'roles' type: 'string' ].
+	^ (CELEnvironment new schema: schema)
+		  variable: 'user' type: 'shop.Person';
+		  yourself
+]
+
+{ #category : 'accessing' }
+CELBenchmark >> messageRules [
+	"Rules that need messages: the presence of a field, a new message, and two messages that are compared."
+
+	^ #( 'has(user.nickname) && user.age != 0' 'shop.Person{name: user.name, age: user.age + 1}'
+	     'user == shop.Person{name: user.name, nickname: user.nickname, age: user.age, roles: user.roles}' )
 ]
 
 { #category : 'private' }
@@ -52,31 +135,30 @@ CELBenchmark >> personAt: anInteger [
 	^ person
 ]
 
-{ #category : 'running' }
+{ #category : 'accessing' }
 CELBenchmark >> report [
 
-	| forObjects forMaps |
-	forObjects := CELEnvironment new
-		              variable: 'user' type: CELPersonExample;
-		              yourself.
-	forMaps := CELEnvironment new
-		           variable: 'user' type: 'map<string, dyn>';
-		           yourself.
+	| forObjects forMaps forMessages forRecords |
+	forObjects := self environmentWithUser: CELPersonExample.
+	forMaps := self environmentWithUser: 'map<string, dyn>'.
+	forMessages := self messageEnvironmentFor: CELPersonExample.
+	forRecords := self messageEnvironmentFor: nil.
 	^ String streamContents: [ :stream |
 			  self rulesAndBlocks do: [ :each |
 					  stream
 						  << each key;
-						  << ': objects ';
-						  print: (self timeOf: (forObjects compile: each key) for: people);
-						  << ' ms, maps ';
-						  print: (self timeOf: (forMaps compile: each key) for: maps);
-						  << ' ms'.
-					  each value ifNotNil: [ :block |
-							  stream
-								  << ', block ';
-								  print: (self best: [ people do: block ]);
-								  << ' ms' ].
-					  stream lf ] ]
+						  lf.
+					  self measureRule: each key of: forObjects for: people named: 'objects' on: stream.
+					  self measureRule: each key of: forMaps for: maps named: 'maps' on: stream.
+					  self measureRule: each key of: forMessages for: people named: 'objects as messages' on: stream.
+					  self measureRule: each key of: forRecords for: records named: 'records of messages' on: stream.
+					  each value ifNotNil: [ :block | self measure: [ people do: block ] named: 'block' on: stream ] ].
+			  self messageRules do: [ :each |
+					  stream
+						  << each;
+						  lf.
+					  self measureRule: each of: forMessages for: people named: 'objects as messages' on: stream.
+					  self measureRule: each of: forRecords for: records named: 'records of messages' on: stream ] ]
 ]
 
 { #category : 'accessing' }
@@ -92,15 +174,4 @@ CELBenchmark >> rulesAndBlocks [
 		  ('user.name.matches("^P[0-9]+ .*$")' -> nil).
 		  ('user.age > 3 ? user.roles.map(r, r + "!").size() > 1 : false'
 		   -> [ :user | user age > 3 and: [ (user roles collect: [ :role | role , '!' ]) size > 1 ] ]) }
-]
-
-{ #category : 'private' }
-CELBenchmark >> timeOf: aRule for: users [
-
-	| bindings |
-	bindings := Dictionary new.
-	^ self best: [
-			  users do: [ :user |
-					  bindings at: 'user' put: user.
-					  aRule valueWith: bindings ] ]
 ]

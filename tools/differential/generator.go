@@ -12,10 +12,12 @@ import (
 // A generator writes random expressions. Most have correct types.
 type generator struct {
 	random *rand.Rand
-	names  []string          // the variables, always in the same order
-	scope  map[string]string // the names an expression can use, with their types
-	count  int               // of the names made so far
-	text   string            // the last program
+	names  []string            // the variables, always in the same order
+	scope  map[string]string   // the names an expression can use, with their types
+	count  int                 // of the names made so far
+	text   string              // the last program
+	roots  []string            // more types that a program can have
+	byKind map[string][]string // more productions, by the type of the result
 }
 
 var scalars = []string{"int", "uint", "double", "string", "bytes", "bool", "timestamp", "duration", "dyn", "null", "type"}
@@ -44,6 +46,9 @@ func (g *generator) program() string {
 		kind = one(g, []string{"list(" + kind + ")", "map(string," + kind + ")", "map(int," + kind + ")"})
 	} else if g.chance(40) {
 		kind = "bool"
+	}
+	if len(g.roots) > 0 {
+		kind = one(g, g.roots)
 	}
 	g.text = g.expression(kind, 1+g.random.Intn(4))
 	if g.chance(3) {
@@ -84,8 +89,11 @@ func (g *generator) expression(kind string, depth int) string {
 	if g.chance(2) {
 		return "dyn(" + g.expression(one(g, scalars), depth) + ")"
 	}
-	if depth <= 0 || strings.HasPrefix(kind, "~") || kind == "small" || g.chance(10) {
+	if depth <= 0 || strings.HasPrefix(kind, "~") || kind == "small" || kind == "enum" || g.chance(10) {
 		return g.leaf(kind)
+	}
+	if more := g.byKind[kind]; len(more) > 0 && g.chance(75) {
+		return g.fill(one(g, more), map[string]string{}, depth-1)
 	}
 	for {
 		candidate := one(g, productions)
@@ -144,7 +152,7 @@ func parts(kind string) (name string, arguments []string, generic bool) {
 	return name, append(arguments, rest[start:]), true
 }
 
-var hole = regexp.MustCompile(`\{[~a-zA-Z][a-z0-9A-Z(),]*\}|<[a-z]+(=[A-Z])?>`)
+var hole = regexp.MustCompile(`\{[~a-zA-Z][a-z0-9A-Z(),._]*\}|<[a-z]+(=[A-Z])?>`)
 
 // fill replaces the holes of a production from left to right.
 func (g *generator) fill(text string, bound map[string]string, depth int) string {
@@ -227,7 +235,7 @@ func needsParentheses(text, written string) bool {
 }
 
 func (g *generator) leaf(kind string) string {
-	if kind == "small" {
+	if kind == "small" || kind == "enum" {
 		return one(g, literals[kind])
 	}
 	if strings.HasPrefix(kind, "~") {
@@ -278,6 +286,11 @@ func (g *generator) valueFor(kind string) string {
 			return "optional.none()"
 		}
 		return "optional.of(" + g.valueFor(arguments[0]) + ")"
+	case "wrapper":
+		if g.chance(30) {
+			return "null"
+		}
+		return g.valueFor(arguments[0])
 	case "int":
 		if g.chance(30) {
 			return strconv.FormatInt(int64(g.random.Uint64())>>g.random.Intn(64), 10)
@@ -286,6 +299,9 @@ func (g *generator) valueFor(kind string) string {
 		if g.chance(30) {
 			return strconv.FormatFloat(g.random.NormFloat64()*1000, 'e', -1, 64)
 		}
+	}
+	if len(literals[name]) == 0 {
+		return kind + "{}" // a message
 	}
 	return one(g, literals[name])
 }

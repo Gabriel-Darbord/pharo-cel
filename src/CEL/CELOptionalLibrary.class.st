@@ -183,10 +183,10 @@ CELOptionalLibrary >> with: aValue [
 ]
 
 { #category : 'functions' }
-CELOptionalLibrary >> withNonZero: aValue [
+CELOptionalLibrary >> withNonZero: aValue in: aRun [
 
 	<cel: 'optional.ofNonZeroValue(~T) -> optional_type<~T>'>
-	^ aValue celIsZero
+	^ (aValue celIsZeroIn: aRun)
 		  ifTrue: [ CELOptional none ]
 		  ifFalse: [ CELOptional with: aValue ]
 ]

@@ -238,8 +238,10 @@ CELParser >> parseEntries: aKeyBlock [
 	self parseUntil: '}' do: [
 			| entry |
 			entry := CELEntry new.
-			entry isOptional: self acceptQuestionMark.
-			entry key: aKeyBlock value.
+			entry
+				isOptional: self acceptQuestionMark;
+				position: token start;
+				key: aKeyBlock value.
 			self expect: ':'.
 			entry value: self parseExpression.
 			entries add: entry ].

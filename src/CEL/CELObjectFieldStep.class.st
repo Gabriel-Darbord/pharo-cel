@@ -24,7 +24,7 @@ Class {
 CELObjectFieldStep >> read: aValue in: aRun [
 
 	^ aValue celType == type
-		  ifTrue: [ declaredField valueOf: aValue object in: aRun ]
+		  ifTrue: [ aValue valueOfDeclared: declaredField in: aRun ]
 		  ifFalse: [ super read: aValue in: aRun ]
 ]
 

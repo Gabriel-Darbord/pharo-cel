@@ -28,7 +28,8 @@ Class {
 		'objectTypes',
 		'nearestTypes',
 		'sizes',
-		'estimateLimit'
+		'estimateLimit',
+		'messages'
 	],
 	#classInstVars : [
 		'typeConstants'
@@ -94,21 +95,25 @@ CELEnvironment >> addFunction: aFunction [
 ]
 
 { #category : 'private' }
+CELEnvironment >> addMessageType: aType [
+
+	self addType: aType.
+	aType describedClass ifNotNil: [ :class | self addType: aType for: class ]
+]
+
+{ #category : 'private' }
 CELEnvironment >> addObjectTypeFor: aClass named: aName [
 	"The type is there before its fields are read, because a field can have the same type."
 
 	| type |
-	(aClass lookupSelector: #asCELValueIn:) methodClass == Object ifFalse: [
-		CELSignatureError signal: ('{1} cannot be declared: rules have a type for its objects already' format: { aClass }) ].
-	((objectTypes includesKey: aClass) or: [ types includesKey: aName asString ]) ifTrue: [
-		CELSignatureError signal: ('{1} is declared already' format: { aName }) ].
+	self checkClass: aClass.
+	(self knowsType: aName) ifTrue: [ CELSignatureError signal: ('{1} is declared already' format: { aName }) ].
 	aClass allSuperclasses
 		detect: [ :each | CELObjectType isDeclaredBy: each ]
 		ifFound: [ :superclass | self objectTypeFor: superclass ].
 	type := CELObjectType for: aClass named: aName in: self.
-	objectTypes at: aClass put: type.
 	self
-		linkObjectTypes;
+		addType: type for: aClass;
 		addType: type.
 	type readPragmas.
 	^ type
@@ -126,6 +131,13 @@ CELEnvironment >> addType: aType [
 
 	types at: aType name asString put: aType.
 	declarations at: aType name asString put: (CELConstant named: aType name type: (CELType typeOf: aType) value: aType)
+]
+
+{ #category : 'private' }
+CELEnvironment >> addType: aType for: aClass [
+
+	objectTypes at: aClass put: aType.
+	self linkObjectTypes
 ]
 
 { #category : 'accessing' }
@@ -150,6 +162,15 @@ CELEnvironment >> candidatesFor: aName [
 						            ifTrue: [ prefix copyUpToLast: $. ]
 						            ifFalse: [ '' ] ].
 			  stream nextPut: aName ]
+]
+
+{ #category : 'private' }
+CELEnvironment >> checkClass: aClass [
+	"The objects of a class can have one type only."
+
+	(aClass lookupSelector: #asCELValueIn:) methodClass == Object ifFalse: [
+		CELSignatureError signal: ('{1} cannot be declared: rules have a type for its objects already' format: { aClass }) ].
+	(objectTypes includesKey: aClass) ifTrue: [ CELSignatureError signal: ('{1} is declared already' format: { aClass }) ]
 ]
 
 { #category : 'compiling' }
@@ -300,6 +321,7 @@ CELEnvironment >> initialize [
 	types := Dictionary new.
 	objectTypes := IdentityDictionary new.
 	nearestTypes := IdentityDictionary new.
+	messages := CELMessageRegistry for: self.
 	functions := Dictionary new.
 	macros := OrderedCollection withAll: CELMacro standard.
 	limit := self class defaultLimit.
@@ -309,6 +331,12 @@ CELEnvironment >> initialize [
 		library: CELStandardLibrary;
 		library: CELConversionLibrary;
 		library: CELTimeLibrary
+]
+
+{ #category : 'private' }
+CELEnvironment >> knowsType: aName [
+
+	^ types includesKey: aName asString
 ]
 
 { #category : 'declaring' }
@@ -339,7 +367,8 @@ CELEnvironment >> limit: anInteger [
 CELEnvironment >> linkObjectTypes [
 
 	nearestTypes := IdentityDictionary new.
-	objectTypes keysAndValuesDo: [ :class :type | type superType: (self nearestTypeOf: class superclass) ]
+	objectTypes keysAndValuesDo: [ :class :type |
+		type superType: ((self nearestTypeOf: class superclass) ifNotNil: [ :nearest | nearest asSuperType ]) ]
 ]
 
 { #category : 'declaring' }
@@ -348,12 +377,27 @@ CELEnvironment >> macro: aMacro [
 	macros addFirst: aMacro
 ]
 
+{ #category : 'looking up' }
+CELEnvironment >> messageKindNamed: aName [
+	"Answer the CELFieldKind for a message or an enumeration with this full name, or nil."
+
+	^ messages kindNamed: aName
+]
+
 { #category : 'accessing' }
 CELEnvironment >> messageNamed: aName [
-	"Answer the CELMessageType that the name in a rule stands for, or nil."
+	"Answer the CELProtobufType or the CELMessageType that the name in a rule stands for, or nil."
 
-	(self candidatesFor: aName) do: [ :name | (CELMessageType named: name) ifNotNil: [ :message | ^ message ] ].
+	(self candidatesFor: aName) do: [ :name |
+		((messages typeNamed: name) ifNil: [ CELMessageType named: name ]) ifNotNil: [ :message | ^ message ] ].
 	^ nil
+]
+
+{ #category : 'looking up' }
+CELEnvironment >> messageTypeNamed: aName [
+	"Answer the CELProtobufType with this full name, or nil."
+
+	^ messages typeNamed: aName
 ]
 
 { #category : 'private' }
@@ -408,6 +452,13 @@ CELEnvironment >> runWith: aDictionary [
 	^ CELRun of: self bindings: aDictionary limit: limit
 ]
 
+{ #category : 'declaring' }
+CELEnvironment >> schema: aSchema [
+	"Rules can use the messages and the enumerations of Protobuf that the CELProtobufSchema defines. The types that I make from it are mine alone."
+
+	messages add: aSchema
+]
+
 { #category : 'limits' }
 CELEnvironment >> sizeOf: aPath atMost: anInteger [
 	"Promise the size of a variable, or of what is inside of it, for the estimate of the cost: `user.roles` for a field, `user.roles.@items` for each element of the list, `@keys` and `@values` for a map."
@@ -432,6 +483,20 @@ CELEnvironment >> typeFrom: anObject [
 CELEnvironment >> typeNames [
 
 	^ CELTypeNames environment: self types: types
+]
+
+{ #category : 'evaluating' }
+CELEnvironment >> unpack: anAny in: aRun [
+	"Answer the value of CEL for the message in a CELAny, or a CELFailure. The schemas say who can read it."
+
+	^ messages unpack: anAny in: aRun
+]
+
+{ #category : 'evaluating' }
+CELEnvironment >> valueOf: anObject in: anAny in: aRun [
+	"Answer the value of CEL for an object that the application put into a CELAny, or a CELFailure."
+
+	^ messages valueOf: anObject in: anAny in: aRun
 ]
 
 { #category : 'declaring' }

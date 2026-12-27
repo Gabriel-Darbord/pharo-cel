@@ -51,7 +51,7 @@ environment
 	compile: 'roles.all(a, roles.all(b, a == b))'. "CELCostError: The rule can cost 60201, and the limit is 1000"
 ```
 
-The estimate does not replace the limit. In three cases a rule can cost more than its largest estimate. The first is a search for *all* matches of a pattern such as `a(.*b)?`. The second is a set of your program in a variable of the type `dyn`. The third is a map whose keys were chosen to have the same hash in Pharo: it is slow to make a dictionary of it, for the result or for a function of your program. And your values can be longer than you said. The limit counts all of this while the rule runs.
+The estimate does not replace the limit. In three cases a rule can cost more than its largest estimate. The first is a search for *all* matches of a pattern such as `a(.*b)?`. The second is a value of your program that a rule converts each time that it reads it, where the type says only `dyn` or `google.protobuf.Any`: a set, a `CELAny`, or a list in a message. Declare a more exact type to have it counted, such as `list<google.protobuf.Any>` or the type of the message. The third is a map whose keys were chosen to have the same hash in Pharo: it is slow to make a dictionary of it, for the result or for a function of your program. And your values can be longer than you said. The limit counts all of this while the rule runs.
 
 ## Other limits
 

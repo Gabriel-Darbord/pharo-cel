@@ -61,6 +61,20 @@ CELStructNode >> reference: anObject [
 ]
 
 { #category : 'accessing' }
+CELStructNode >> repeatedEntry [
+	"Answer the first entry whose field an entry before it has too, or nil. That is an error, also if one of them turns out to have no value."
+
+	| names |
+	names := Set new.
+	^ entries
+		  detect: [ :entry |
+				  (names includes: entry key) or: [
+						  names add: entry key.
+						  false ] ]
+		  ifNone: [ nil ]
+]
+
+{ #category : 'accessing' }
 CELStructNode >> typeName [
 
 	^ typeName

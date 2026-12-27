@@ -62,7 +62,7 @@ CELMessageTest >> testMistakes [
 
 	self assert: 'google.protobuf.Int64Value{value: 3u}' failsWith: #typeMismatch.
 	self assert: 'google.protobuf.Int64Value{number: 3}' failsWith: #noSuchField.
-	self assert: 'google.protobuf.Any{}' failsWith: #invalidArgument.
+	self assert: 'google.protobuf.Any{}' failsWith: #unknownType.
 	self assert: 'my.Message{}' failsWith: #undeclaredReference
 ]
 

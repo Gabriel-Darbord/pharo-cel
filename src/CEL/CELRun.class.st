@@ -74,6 +74,15 @@ CELRun >> localAt: anInteger put: aValue [
 	^ locals at: anInteger put: aValue
 ]
 
+{ #category : 'converting' }
+CELRun >> messageFor: aRecord [
+	"Answer the message for a CELRecord, or a CELFailure. Only the environment says what the name of its type means."
+
+	^ (environment messageTypeNamed: aRecord typeName)
+		  ifNil: [ CELFailure unknownType: aRecord typeName ]
+		  ifNotNil: [ :type | type messageFor: aRecord in: self ]
+]
+
 { #category : 'accessing' }
 CELRun >> regexFor: aString [
 	"Answer a CELRegex or a failure."
@@ -125,12 +134,12 @@ CELRun >> spent [
 CELRun >> standInFor: anObject [
 	"Answer what a rule gets in the place of an object of the program."
 
-	^ CELObject on: anObject type: (environment objectTypeOf: anObject)
+	^ (environment objectTypeOf: anObject) standInFor: anObject
 ]
 
 { #category : 'variables' }
 CELRun >> valueOf: aVariable [
-	"The program gives the value once, so the rule does not pay for the numbers that are converted in it."
+	"The program gives the value once, so the rule does not pay for what is converted in it. An error in it can end the rule, and then too the rule has cost what it paid."
 
 	| value paid |
 	value := bindings
@@ -139,7 +148,5 @@ CELRun >> valueOf: aVariable [
 		         ^ CELFailure kind: #unboundVariable message: ('The variable "{1}" has no value' format: { aVariable name }) ].
 	paid := spent.
 	spent := Float negativeInfinity.
-	value := aVariable type valueOf: value named: aVariable name in: self.
-	spent := paid.
-	^ value
+	^ [ aVariable type valueOf: value named: aVariable name in: self ] ensure: [ spent := paid ]
 ]

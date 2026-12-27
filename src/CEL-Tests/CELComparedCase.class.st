@@ -86,6 +86,13 @@ CELComparedCase class >> kinds [
 ]
 
 { #category : 'accessing' }
+CELComparedCase class >> partsWithoutType [
+	"Parts of an expression that can stand for any type."
+
+	^ #( '[]' '{}' 'optional.none()' '.value()' 'dyn(' )
+]
+
+{ #category : 'accessing' }
 CELComparedCase class >> refusalsOfConstants [
 	"Parts of the messages of cel-go about a constant that is wrong. This library says it when the rule runs."
 
@@ -155,27 +162,27 @@ CELComparedCase >> agreesWith: aFailure [
 ]
 
 { #category : 'private' }
-CELComparedCase >> bindings [
+CELComparedCase >> bindingsIn: anEnvironment [
 	"The values are literals. A name that is not known gets no value here, as in cel-go."
 
-	| bindings environment |
-	environment := CELEnvironment extended.
+	| bindings |
 	bindings := Dictionary new.
 	(json at: 'values' ifAbsent: [ Dictionary new ]) keysAndValuesDo: [ :name :text |
-		bindings at: name put: ((environment compile: text) celValueIn: (environment runWith: Dictionary new)) ].
+		bindings at: name put: ((anEnvironment compile: text) celValueIn: (anEnvironment runWith: Dictionary new)) ].
 	(json at: 'unknown' ifAbsent: [ #(  ) ]) do: [ :name | bindings at: name put: (CELUnknown named: name) ].
 	^ bindings
 ]
 
 { #category : 'running' }
-CELComparedCase >> costIn: anEnvironment [
+CELComparedCase >> costIn: shared [
 	"Answer an association with the cost of the rule and its estimate, or nil if the rule is refused."
 
-	| rule run |
-	rule := [ anEnvironment compile: self expression ]
+	| environment rule run |
+	environment := self environmentIn: shared.
+	rule := [ environment compile: self expression ]
 		        on: CELSyntaxError , CELTypeError
 		        do: [ ^ nil ].
-	run := anEnvironment runWith: self bindings.
+	run := environment runWith: (self bindingsIn: environment).
 	[ rule celValueIn: run ]
 		on: CELInterruption
 		do: [ :interruption | interruption result ].
@@ -190,10 +197,24 @@ CELComparedCase >> describe: aFailure [
 			  (json at: 'error' ifAbsent: [ 'a value' ]) }
 ]
 
+{ #category : 'private' }
+CELComparedCase >> environmentIn: shared [
+	"The argument is what #sharedEnvironment of my class answers."
+
+	^ shared
+]
+
 { #category : 'accessing' }
 CELComparedCase >> expression [
 
 	^ json at: 'expr'
+]
+
+{ #category : 'testing' }
+CELComparedCase >> hasOnlyTypeOfValue [
+	"Whether the file has only the name of the type of the value, because JSON has no form for it."
+
+	^ json includesKey: 'text'
 ]
 
 { #category : 'testing' }
@@ -258,15 +279,16 @@ CELComparedCase >> printOn: aStream [
 ]
 
 { #category : 'running' }
-CELComparedCase >> problemIn: anEnvironment [
+CELComparedCase >> problemIn: shared [
 	"Answer nil if both agree, or an association with the kind of the difference and a text."
 
-	| rule |
-	rule := [ anEnvironment compile: self expression ]
+	| environment rule |
+	environment := self environmentIn: shared.
+	rule := [ environment compile: self expression ]
 		        on: CELSyntaxError , CELTypeError
 		        do: [ :error | ^ self problemOfRefusal: error ].
 	json at: 'refused' ifPresent: [ :message | ^ self problemOfAcceptedRule: message ].
-	^ (self problemOfResultOf: rule in: (anEnvironment runWith: self bindings)) ifNil: [ self problemOfType: rule type ]
+	^ self problemOfRule: rule in: environment
 ]
 
 { #category : 'running' }
@@ -278,7 +300,7 @@ CELComparedCase >> problemOfAcceptedRule: aMessage [
 		ifFound: [ ^ 'cel-go reads constants before it runs' -> aMessage ].
 	(aMessage includesSubstring: '''optional_type(null)''') ifTrue: [
 		^ 'cel-go does not take null for an optional value' -> aMessage ].
-	^ ((#( '[]' '{}' 'optional.none()' '.value()' 'dyn(' ) anySatisfy: [ :each | self expression includesSubstring: each ])
+	^ ((self class partsWithoutType anySatisfy: [ :each | self expression includesSubstring: each ])
 		   ifTrue: [ 'cel-go chooses a type that nothing says' ]
 		   ifFalse: [ 'only cel-go refuses' ]) -> aMessage
 ]
@@ -321,10 +343,17 @@ CELComparedCase >> problemOfResultOf: aRule in: aRun [
 ]
 
 { #category : 'running' }
-CELComparedCase >> problemOfType: aType [
+CELComparedCase >> problemOfRule: aRule in: anEnvironment [
+
+	^ (self problemOfResultOf: aRule in: (anEnvironment runWith: (self bindingsIn: anEnvironment))) ifNil: [
+		  self problemOfType: aRule type in: anEnvironment ]
+]
+
+{ #category : 'running' }
+CELComparedCase >> problemOfType: aType in: anEnvironment [
 
 	| expected kind |
-	expected := CELConformanceValues typeFrom: (json at: 'type').
+	expected := CELConformanceValues typeFrom: (json at: 'type') in: anEnvironment.
 	expected printString = aType printString ifTrue: [ ^ nil ].
 	kind := (self is: aType looserThan: expected)
 		        ifTrue: [ 'our type says less' ]

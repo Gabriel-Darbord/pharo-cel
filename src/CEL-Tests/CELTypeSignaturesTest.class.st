@@ -10,22 +10,21 @@ Class {
 }
 
 { #category : 'tests' }
-CELTypeSignaturesTest >> testSignatures [
+CELTypeSignaturesTest >> testOneCaseIsAboutYAML [
+	"The same key twice in a mapping is a mistake of YAML, and the library reads no files."
 
-	| cases |
-	cases := CELTypeSignatureCase all reject: [ :each | each needsMessages or: [ each isAboutYAML ] ].
-	self denyEmpty: cases.
-	cases do: [ :each | self assert: each path -> each problems asArray equals: each path -> #(  ) ]
+	self
+		assertCollection: (CELTypeSignatureCase all select: [ :each | each isAboutYAML ] thenCollect: [ :each | each path ])
+		hasSameElements: #( 'type_signatures/errors/duplicate_type_key' )
 ]
 
 { #category : 'tests' }
-CELTypeSignaturesTest >> testWhatIsLeftOut [
-	"Those that need the messages of the suite, and one that is about reading YAML: the library reads no files."
+CELTypeSignaturesTest >> testSignatures [
 
-	self
-		assertCollection: (CELTypeSignatureCase all
-				 select: [ :each | each needsMessages or: [ each isAboutYAML ] ]
-				 thenCollect: [ :each | each path copyAfterLast: $/ ])
-		hasSameElements: #( 'message' 'message_in_collections' 'message_with_container' 'unqualified_message_type_with_container'
-			   'type_message' 'duplicate_type_key' )
+	| cases |
+	cases := CELTypeSignatureCase all.
+	self assert: cases size equals: 50.
+	cases
+		reject: [ :each | each isAboutYAML ]
+		thenDo: [ :each | self assert: each path -> each problems asArray equals: each path -> #(  ) ]
 ]

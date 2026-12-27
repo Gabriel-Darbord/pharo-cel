@@ -41,6 +41,8 @@ CELSizeMeter >> measure: aValue at: aPath [
 					  self
 						  measure: key at: aPath , '.@keys';
 						  measure: value at: aPath , '.@values' ] ].
+	(aValue isKindOf: CELRecord) ifTrue: [
+		^ aValue fields keysAndValuesDo: [ :field :value | self measure: value at: aPath , '.' , field ] ].
 	aValue isCollection ifFalse: [ ^ self put: 1 at: aPath ].
 	self put: aValue size at: aPath.
 	(aValue isString or: [ aValue isKindOf: ByteArray ]) ifFalse: [ aValue do: [ :each | self measure: each at: aPath , '.@items' ] ]

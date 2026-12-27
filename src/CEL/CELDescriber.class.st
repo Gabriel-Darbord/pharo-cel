@@ -38,13 +38,29 @@ CELDescriber class >> maximumSize [
 	^ 60
 ]
 
+{ #category : 'private' }
+CELDescriber class >> runIn: anEnvironment [
+	"What an explanation reads has no limit, because it looks at a few parts only."
+
+	^ CELRun of: anEnvironment bindings: Dictionary new limit: Float infinity
+]
+
 { #category : 'instance creation' }
 CELDescriber class >> textOf: aValue in: anEnvironment [
 
 	^ String streamContents: [ :stream |
 			  self new
-				  setStream: stream run: (CELRun of: anEnvironment bindings: Dictionary new limit: Float infinity);
+				  setStream: stream run: (self runIn: anEnvironment);
 				  describe: aValue ]
+]
+
+{ #category : 'private' }
+CELDescriber >> attempt: aBlock [
+	"Answer the value of the block, or the failure that stopped it. An explanation shows what is wrong in a message, and does not stop there."
+
+	^ aBlock
+		  on: CELInterruption
+		  do: [ :interruption | interruption result ]
 ]
 
 { #category : 'writing' }
@@ -69,6 +85,19 @@ CELDescriber >> write: aString [
 ]
 
 { #category : 'writing' }
+CELDescriber >> writeAny: anAny [
+	"A message that cannot be read shows its type."
+
+	| value |
+	value := anAny unpackedIn: run.
+	self write: 'Any('.
+	value isCELValue
+		ifTrue: [ self describe: value ]
+		ifFalse: [ self write: anAny typeName ].
+	self write: ')'
+]
+
+{ #category : 'writing' }
 CELDescriber >> writeList: aCollection [
 
 	self
@@ -76,6 +105,17 @@ CELDescriber >> writeList: aCollection [
 		from: $[
 		to: $]
 		with: [ :index | self describe: (aCollection celElementAt: index in: run) ]
+]
+
+{ #category : 'writing' }
+CELDescriber >> writeList: anArray of: aKind [
+	"The values that a message keeps are not always those that a rule reads."
+
+	self
+		writeParts: anArray size
+		from: $[
+		to: $]
+		with: [ :index | aKind describe: (anArray at: index) with: self ]
 ]
 
 { #category : 'writing' }
@@ -99,6 +139,43 @@ CELDescriber >> writeMap: aMap [
 				self describe: key.
 				stream << ': '.
 				self describe: (aMap at: key in: run ifAbsent: [ CELFailure noSuchKey ]) ]
+]
+
+{ #category : 'writing' }
+CELDescriber >> writeMap: aMap of: aKind [
+
+	| keys |
+	keys := aMap keysIn: run.
+	self
+		writeParts: keys size
+		from: ${
+		to: $}
+		with: [ :index |
+				self describe: (keys at: index).
+				stream << ': '.
+				aKind describe: (aMap values at: index) with: self ]
+]
+
+{ #category : 'writing' }
+CELDescriber >> writeMessage: aMessage [
+	"Only the fields that are set are there, so that one sees what `has` answers."
+
+	| type fields |
+	type := aMessage celType.
+	fields := type orderedFields reject: [ :field | (self attempt: [ aMessage isSet: field in: run ]) == false ].
+	stream << type runtimeName.
+	self
+		writeParts: fields size
+		from: ${
+		to: $}
+		with: [ :index |
+				| field value |
+				field := fields at: index.
+				value := self attempt: [ aMessage keptValueOf: field in: run ].
+				stream << field name << ': '.
+				value isCELValue
+					ifTrue: [ field kind describe: value with: self ]
+					ifFalse: [ self describe: value ] ]
 ]
 
 { #category : 'private' }

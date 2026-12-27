@@ -19,7 +19,7 @@ Class {
 		'parameters',
 		'size',
 		'hasTypeParameters',
-		'hasNumbersToConvert'
+		'hasPartsToConvert'
 	],
 	#classVars : [
 		'Any',
@@ -313,8 +313,7 @@ CELType >> convertMap: aMap named: aName in: aRun [
 	keys := aMap keysIn: aRun.
 	aRun spend: keys size.
 	values := keys collect: [ :key |
-			          aRun require:
-				          (self last valueOf: (aRun require: (aMap at: key in: aRun ifAbsent: [ CELFailure noSuchKey ])) named: aName in: aRun) ].
+		          self last partFrom: (aMap at: key in: aRun ifAbsent: [ CELFailure noSuchKey ]) named: aName in: aRun ].
 	^ CELEntriesMap
 		  keys: (keys collect: [ :key | aRun require: (self first valueOf: key named: aName in: aRun) ])
 		  values: values
@@ -326,12 +325,10 @@ CELType >> convertPartsOf: aValue named: aName in: aRun [
 
 	self isList ifTrue: [
 			aRun spend: aValue size.
-			^ (1 to: aValue size) collect: [ :index | aRun require: (self first valueOf: (aValue at: index) named: aName in: aRun) ] ].
+			^ (1 to: aValue size) collect: [ :index | self first partFrom: (aValue at: index) named: aName in: aRun ] ].
 	self isMap ifTrue: [ ^ self convertMap: aValue named: aName in: aRun ].
 	self isOptional ifTrue: [
-			^ aValue
-				  ifPresent: [ :value | CELOptional with: (aRun require: (self first valueOf: value named: aName in: aRun)) ]
-				  ifNone: [ aValue ] ].
+		^ aValue ifPresent: [ :value | CELOptional with: (self first partFrom: value named: aName in: aRun) ] ifNone: [ aValue ] ].
 	^ aValue
 ]
 
@@ -355,12 +352,11 @@ CELType >> hasField: aName of: anObject in: aRun [
 ]
 
 { #category : 'values' }
-CELType >> hasNumbersToConvert [
-	"Pharo has one kind of whole numbers, so a list of unsigned numbers is a list of integers in the program."
+CELType >> hasPartsToConvert [
+	"Pharo has one kind of whole numbers, so a list of unsigned numbers is a list of integers in the program. A CELAny is converted only once in this way, and not each time that a rule reads the element."
 
-	^ hasNumbersToConvert ifNil: [
-			  hasNumbersToConvert := parameters anySatisfy: [ :type |
-				                         type == Uint or: [ type == Double or: [ type hasNumbersToConvert ] ] ] ]
+	^ hasPartsToConvert ifNil: [
+		  hasPartsToConvert := parameters anySatisfy: [ :type | type isConvertedInside or: [ type hasPartsToConvert ] ] ]
 ]
 
 { #category : 'testing' }
@@ -373,6 +369,13 @@ CELType >> hasTypeParameters [
 CELType >> hash [
 
 	^ name hash bitXor: parameters size
+]
+
+{ #category : 'converting' }
+CELType >> isConvertedInside [
+	"Whether my values must be converted when they are inside of a list, a map or an optional value of the program."
+
+	^ self == Uint or: [ self == Double or: [ self == Any ] ]
 ]
 
 { #category : 'testing' }
@@ -403,6 +406,13 @@ CELType >> isList [
 CELType >> isMap [
 
 	^ name == #map
+]
+
+{ #category : 'testing' }
+CELType >> isMessageWithFields [
+	"Whether my values are objects with fields in the JSON of Protobuf."
+
+	^ false
 ]
 
 { #category : 'testing' }
@@ -485,6 +495,17 @@ CELType >> parameters [
 	^ parameters
 ]
 
+{ #category : 'converting' }
+CELType >> partFrom: anObject named: aName in: aRun [
+	"Answer the value for something inside of a list, a map or an optional value. A CELAny that nobody can read is an error only for a rule that reads it, so the CELFailure stays in its place."
+
+	| value |
+	value := self valueOf: anObject named: aName in: aRun.
+	^ self == Any
+		  ifTrue: [ value ]
+		  ifFalse: [ aRun require: value ]
+]
+
 { #category : 'printing' }
 CELType >> printOn: aStream [
 
@@ -536,6 +557,13 @@ CELType >> size [
 	^ size
 ]
 
+{ #category : 'values' }
+CELType >> standInFor: anObject [
+	"Answer what a rule gets in the place of an object of the program that is one of me."
+
+	^ CELObject on: anObject type: self
+]
+
 { #category : 'evaluating' }
 CELType >> stepForField: aName [
 	"Answer the step that reads the field of a value that the type checker found to be one of me."
@@ -562,7 +590,7 @@ CELType >> valueOf: anObject named: aName in: aRun [
 		         ifFalse: [ anObject asCELValueIn: aRun ].
 	value isCELValue ifFalse: [ ^ value ].
 	(self accepts: value celType) ifTrue: [
-			^ self hasNumbersToConvert
+			^ self hasPartsToConvert
 				  ifTrue: [ self convertPartsOf: value named: aName in: aRun ]
 				  ifFalse: [ value ] ].
 	(value isNil and: [ self isNullable ]) ifTrue: [ ^ nil ].

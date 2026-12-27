@@ -30,6 +30,24 @@ CELInspectorTest >> testExplanation [
 ]
 
 { #category : 'tests' }
+CELInspectorTest >> testFieldsOfAMessage [
+	"A message can be inside of itself. The tree asks for the fields only when somebody opens it."
+
+	| tree order child |
+	tree := (CELEnvironment new
+		         schema: CELOrderExample firstEdition;
+		         variable: 'order' type: 'shop.Order';
+		         yourself) inspectionNames: SpPresenter new.
+	order := tree roots detect: [ :each | each name = 'order' ].
+	self assertCollection: (self textsOf: tree in: order) equals: #( 'order' 'shop.Order' ).
+	child := (tree children value: order) detect: [ :each | each name = 'child' ].
+	self assertCollection: (self textsOf: tree in: child) equals: #( 'child' 'shop.Order' ).
+	self
+		assertCollection: ((tree children value: child) collect: [ :each | each name ])
+		hasSameElements: #( 'id' 'limit' 'status' 'card' 'cash' 'lines' 'child' )
+]
+
+{ #category : 'tests' }
 CELInspectorTest >> testFunctionsOfAnEnvironment [
 
 	| table |

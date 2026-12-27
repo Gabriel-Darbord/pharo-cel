@@ -1,0 +1,37 @@
+// Addresses as an old service wrote them, in proto2. See ../shop.proto.
+syntax = "proto2";
+
+package shop.legacy;
+
+option go_package = "github.com/Gabriel-Darbord/pharo-cel/tools/shop/legacy";
+
+// The first value is the default, and it is not zero.
+enum Country {
+  FRANCE = 33;
+  SPAIN = 34;
+  UNITED_KINGDOM = 44;
+}
+
+message Address {
+  required string city = 1;
+  optional string street = 2 [default = "unknown"];
+  optional Country country = 3 [default = SPAIN];
+  optional Country origin = 4;
+  optional sint32 floor = 5 [default = -1];
+  optional double height = 6 [default = 2.5];
+  optional bytes key = 7 [default = "key"];
+  repeated string lines = 8;
+  optional Address next = 9;
+  oneof reach {
+    string phone = 10;
+    fixed64 radio = 11 [default = 5];
+  }
+  extensions 100 to 199;
+}
+
+extend Address {
+  optional string door_code = 100;
+  repeated int32 bells = 101;
+  optional Address second = 102;
+  optional int64 rank = 103 [default = 10];
+}

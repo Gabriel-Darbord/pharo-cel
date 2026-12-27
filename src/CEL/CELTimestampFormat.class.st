@@ -50,6 +50,19 @@ CELTimestampFormat class >> nanosecondsOf: aDateAndTime [
 	^ (aDateAndTime - DateAndTime unixEpoch) asNanoSeconds
 ]
 
+{ #category : 'writing' }
+CELTimestampFormat class >> protobufTextOf: aString [
+	"Inside of a message, Protobuf writes 3, 6 or 9 digits after the point: `1.500s` for `1.5s`. The argument is a time or a duration that I or CELDurationFormat wrote."
+
+	| fraction |
+	fraction := aString copyAfter: $..
+	fraction ifEmpty: [ ^ aString ].
+	^ String streamContents: [ :stream |
+			  stream << aString allButLast.
+			  stream next: 1 - fraction size \\ 3 put: $0.
+			  stream nextPut: aString last ]
+]
+
 { #category : 'reading' }
 CELTimestampFormat class >> read: aString [
 	"Answer a DateAndTime, or nil if the text is something else."

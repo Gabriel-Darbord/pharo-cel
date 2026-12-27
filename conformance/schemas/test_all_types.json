@@ -1,0 +1,4285 @@
+{
+ "enums": [
+  {
+   "name": "cel.expr.conformance.proto2.GlobalEnum",
+   "values": [
+    {
+     "name": "GOO",
+     "number": 0
+    },
+    {
+     "name": "GAR",
+     "number": 1
+    },
+    {
+     "name": "GAZ",
+     "number": 2
+    }
+   ]
+  },
+  {
+   "name": "cel.expr.conformance.proto2.TestAllTypes.NestedEnum",
+   "values": [
+    {
+     "name": "FOO",
+     "number": 0
+    },
+    {
+     "name": "BAR",
+     "number": 1
+    },
+    {
+     "name": "BAZ",
+     "number": 2
+    }
+   ]
+  },
+  {
+   "name": "cel.expr.conformance.proto3.GlobalEnum",
+   "values": [
+    {
+     "name": "GOO",
+     "number": 0
+    },
+    {
+     "name": "GAR",
+     "number": 1
+    },
+    {
+     "name": "GAZ",
+     "number": 2
+    }
+   ]
+  },
+  {
+   "name": "cel.expr.conformance.proto3.TestAllTypes.NestedEnum",
+   "values": [
+    {
+     "name": "FOO",
+     "number": 0
+    },
+    {
+     "name": "BAR",
+     "number": 1
+    },
+    {
+     "name": "BAZ",
+     "number": 2
+    }
+   ]
+  }
+ ],
+ "messages": [
+  {
+   "name": "cel.expr.conformance.proto2.TestAllTypes",
+   "fields": [
+    {
+     "name": "single_int32",
+     "type": "int32",
+     "label": "singular",
+     "presence": "explicit",
+     "default": -32,
+     "jsonName": "singleInt32"
+    },
+    {
+     "name": "single_int64",
+     "type": "int64",
+     "label": "singular",
+     "presence": "explicit",
+     "default": -64,
+     "jsonName": "singleInt64"
+    },
+    {
+     "name": "single_uint32",
+     "type": "uint32",
+     "label": "singular",
+     "presence": "explicit",
+     "default": 32,
+     "jsonName": "singleUint32"
+    },
+    {
+     "name": "single_uint64",
+     "type": "uint64",
+     "label": "singular",
+     "presence": "explicit",
+     "default": 64,
+     "jsonName": "singleUint64"
+    },
+    {
+     "name": "single_sint32",
+     "type": "sint32",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "singleSint32"
+    },
+    {
+     "name": "single_sint64",
+     "type": "sint64",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "singleSint64"
+    },
+    {
+     "name": "single_fixed32",
+     "type": "fixed32",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "singleFixed32"
+    },
+    {
+     "name": "single_fixed64",
+     "type": "fixed64",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "singleFixed64"
+    },
+    {
+     "name": "single_sfixed32",
+     "type": "sfixed32",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "singleSfixed32"
+    },
+    {
+     "name": "single_sfixed64",
+     "type": "sfixed64",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "singleSfixed64"
+    },
+    {
+     "name": "single_float",
+     "type": "float",
+     "label": "singular",
+     "presence": "explicit",
+     "default": 3,
+     "jsonName": "singleFloat"
+    },
+    {
+     "name": "single_double",
+     "type": "double",
+     "label": "singular",
+     "presence": "explicit",
+     "default": 6.4,
+     "jsonName": "singleDouble"
+    },
+    {
+     "name": "single_bool",
+     "type": "bool",
+     "label": "singular",
+     "presence": "explicit",
+     "default": true,
+     "jsonName": "singleBool"
+    },
+    {
+     "name": "single_string",
+     "type": "string",
+     "label": "singular",
+     "presence": "explicit",
+     "default": "empty",
+     "jsonName": "singleString"
+    },
+    {
+     "name": "single_bytes",
+     "type": "bytes",
+     "label": "singular",
+     "presence": "explicit",
+     "default": "bm9uZQ==",
+     "jsonName": "singleBytes"
+    },
+    {
+     "name": "in",
+     "type": "bool",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "in"
+    },
+    {
+     "name": "single_any",
+     "type": "google.protobuf.Any",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "singleAny"
+    },
+    {
+     "name": "single_duration",
+     "type": "google.protobuf.Duration",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "singleDuration"
+    },
+    {
+     "name": "single_timestamp",
+     "type": "google.protobuf.Timestamp",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "singleTimestamp"
+    },
+    {
+     "name": "single_struct",
+     "type": "google.protobuf.Struct",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "singleStruct"
+    },
+    {
+     "name": "single_value",
+     "type": "google.protobuf.Value",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "singleValue"
+    },
+    {
+     "name": "single_int64_wrapper",
+     "type": "google.protobuf.Int64Value",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "singleInt64Wrapper"
+    },
+    {
+     "name": "single_int32_wrapper",
+     "type": "google.protobuf.Int32Value",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "singleInt32Wrapper"
+    },
+    {
+     "name": "single_double_wrapper",
+     "type": "google.protobuf.DoubleValue",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "singleDoubleWrapper"
+    },
+    {
+     "name": "single_float_wrapper",
+     "type": "google.protobuf.FloatValue",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "singleFloatWrapper"
+    },
+    {
+     "name": "single_uint64_wrapper",
+     "type": "google.protobuf.UInt64Value",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "singleUint64Wrapper"
+    },
+    {
+     "name": "single_uint32_wrapper",
+     "type": "google.protobuf.UInt32Value",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "singleUint32Wrapper"
+    },
+    {
+     "name": "single_string_wrapper",
+     "type": "google.protobuf.StringValue",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "singleStringWrapper"
+    },
+    {
+     "name": "single_bool_wrapper",
+     "type": "google.protobuf.BoolValue",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "singleBoolWrapper"
+    },
+    {
+     "name": "single_bytes_wrapper",
+     "type": "google.protobuf.BytesValue",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "singleBytesWrapper"
+    },
+    {
+     "name": "list_value",
+     "type": "google.protobuf.ListValue",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "listValue"
+    },
+    {
+     "name": "null_value",
+     "type": "google.protobuf.NullValue",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "nullValue"
+    },
+    {
+     "name": "optional_null_value",
+     "type": "google.protobuf.NullValue",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "optionalNullValue"
+    },
+    {
+     "name": "field_mask",
+     "type": "google.protobuf.FieldMask",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "fieldMask"
+    },
+    {
+     "name": "empty",
+     "type": "google.protobuf.Empty",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "empty"
+    },
+    {
+     "name": "single_nested_message",
+     "type": "cel.expr.conformance.proto2.TestAllTypes.NestedMessage",
+     "label": "singular",
+     "presence": "explicit",
+     "oneof": "nested_type",
+     "jsonName": "singleNestedMessage"
+    },
+    {
+     "name": "single_nested_enum",
+     "type": "cel.expr.conformance.proto2.TestAllTypes.NestedEnum",
+     "label": "singular",
+     "presence": "explicit",
+     "oneof": "nested_type",
+     "default": 1,
+     "jsonName": "singleNestedEnum"
+    },
+    {
+     "name": "standalone_message",
+     "type": "cel.expr.conformance.proto2.TestAllTypes.NestedMessage",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "standaloneMessage"
+    },
+    {
+     "name": "standalone_enum",
+     "type": "cel.expr.conformance.proto2.TestAllTypes.NestedEnum",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "standaloneEnum"
+    },
+    {
+     "name": "repeated_int32",
+     "type": "int32",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedInt32"
+    },
+    {
+     "name": "repeated_int64",
+     "type": "int64",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedInt64"
+    },
+    {
+     "name": "repeated_uint32",
+     "type": "uint32",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedUint32"
+    },
+    {
+     "name": "repeated_uint64",
+     "type": "uint64",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedUint64"
+    },
+    {
+     "name": "repeated_sint32",
+     "type": "sint32",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedSint32"
+    },
+    {
+     "name": "repeated_sint64",
+     "type": "sint64",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedSint64"
+    },
+    {
+     "name": "repeated_fixed32",
+     "type": "fixed32",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedFixed32"
+    },
+    {
+     "name": "repeated_fixed64",
+     "type": "fixed64",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedFixed64"
+    },
+    {
+     "name": "repeated_sfixed32",
+     "type": "sfixed32",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedSfixed32"
+    },
+    {
+     "name": "repeated_sfixed64",
+     "type": "sfixed64",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedSfixed64"
+    },
+    {
+     "name": "repeated_float",
+     "type": "float",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedFloat"
+    },
+    {
+     "name": "repeated_double",
+     "type": "double",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedDouble"
+    },
+    {
+     "name": "repeated_bool",
+     "type": "bool",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedBool"
+    },
+    {
+     "name": "repeated_string",
+     "type": "string",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedString"
+    },
+    {
+     "name": "repeated_bytes",
+     "type": "bytes",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedBytes"
+    },
+    {
+     "name": "repeated_nested_message",
+     "type": "cel.expr.conformance.proto2.TestAllTypes.NestedMessage",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedNestedMessage"
+    },
+    {
+     "name": "repeated_nested_enum",
+     "type": "cel.expr.conformance.proto2.TestAllTypes.NestedEnum",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedNestedEnum"
+    },
+    {
+     "name": "repeated_string_piece",
+     "type": "string",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedStringPiece"
+    },
+    {
+     "name": "repeated_cord",
+     "type": "string",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedCord"
+    },
+    {
+     "name": "repeated_lazy_message",
+     "type": "cel.expr.conformance.proto2.TestAllTypes.NestedMessage",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedLazyMessage"
+    },
+    {
+     "name": "repeated_any",
+     "type": "google.protobuf.Any",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedAny"
+    },
+    {
+     "name": "repeated_duration",
+     "type": "google.protobuf.Duration",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedDuration"
+    },
+    {
+     "name": "repeated_timestamp",
+     "type": "google.protobuf.Timestamp",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedTimestamp"
+    },
+    {
+     "name": "repeated_struct",
+     "type": "google.protobuf.Struct",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedStruct"
+    },
+    {
+     "name": "repeated_value",
+     "type": "google.protobuf.Value",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedValue"
+    },
+    {
+     "name": "repeated_int64_wrapper",
+     "type": "google.protobuf.Int64Value",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedInt64Wrapper"
+    },
+    {
+     "name": "repeated_int32_wrapper",
+     "type": "google.protobuf.Int32Value",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedInt32Wrapper"
+    },
+    {
+     "name": "repeated_double_wrapper",
+     "type": "google.protobuf.DoubleValue",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedDoubleWrapper"
+    },
+    {
+     "name": "repeated_float_wrapper",
+     "type": "google.protobuf.FloatValue",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedFloatWrapper"
+    },
+    {
+     "name": "repeated_uint64_wrapper",
+     "type": "google.protobuf.UInt64Value",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedUint64Wrapper"
+    },
+    {
+     "name": "repeated_uint32_wrapper",
+     "type": "google.protobuf.UInt32Value",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedUint32Wrapper"
+    },
+    {
+     "name": "repeated_string_wrapper",
+     "type": "google.protobuf.StringValue",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedStringWrapper"
+    },
+    {
+     "name": "repeated_bool_wrapper",
+     "type": "google.protobuf.BoolValue",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedBoolWrapper"
+    },
+    {
+     "name": "repeated_bytes_wrapper",
+     "type": "google.protobuf.BytesValue",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedBytesWrapper"
+    },
+    {
+     "name": "repeated_list_value",
+     "type": "google.protobuf.ListValue",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedListValue"
+    },
+    {
+     "name": "repeated_null_value",
+     "type": "google.protobuf.NullValue",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedNullValue"
+    },
+    {
+     "name": "map_int64_nested_type",
+     "type": "cel.expr.conformance.proto2.NestedTestAllTypes",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64NestedType"
+    },
+    {
+     "name": "map_bool_bool",
+     "type": "bool",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolBool"
+    },
+    {
+     "name": "map_bool_string",
+     "type": "string",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolString"
+    },
+    {
+     "name": "map_bool_bytes",
+     "type": "bytes",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolBytes"
+    },
+    {
+     "name": "map_bool_int32",
+     "type": "int32",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolInt32"
+    },
+    {
+     "name": "map_bool_int64",
+     "type": "int64",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolInt64"
+    },
+    {
+     "name": "map_bool_uint32",
+     "type": "uint32",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolUint32"
+    },
+    {
+     "name": "map_bool_uint64",
+     "type": "uint64",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolUint64"
+    },
+    {
+     "name": "map_bool_float",
+     "type": "float",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolFloat"
+    },
+    {
+     "name": "map_bool_double",
+     "type": "double",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolDouble"
+    },
+    {
+     "name": "map_bool_enum",
+     "type": "cel.expr.conformance.proto2.TestAllTypes.NestedEnum",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolEnum"
+    },
+    {
+     "name": "map_bool_message",
+     "type": "cel.expr.conformance.proto2.TestAllTypes.NestedMessage",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolMessage"
+    },
+    {
+     "name": "map_bool_duration",
+     "type": "google.protobuf.Duration",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolDuration"
+    },
+    {
+     "name": "map_bool_timestamp",
+     "type": "google.protobuf.Timestamp",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolTimestamp"
+    },
+    {
+     "name": "map_bool_null_value",
+     "type": "google.protobuf.NullValue",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolNullValue"
+    },
+    {
+     "name": "map_bool_any",
+     "type": "google.protobuf.Any",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolAny"
+    },
+    {
+     "name": "map_bool_struct",
+     "type": "google.protobuf.Struct",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolStruct"
+    },
+    {
+     "name": "map_bool_value",
+     "type": "google.protobuf.Value",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolValue"
+    },
+    {
+     "name": "map_bool_list_value",
+     "type": "google.protobuf.ListValue",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolListValue"
+    },
+    {
+     "name": "map_bool_int64_wrapper",
+     "type": "google.protobuf.Int64Value",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolInt64Wrapper"
+    },
+    {
+     "name": "map_bool_int32_wrapper",
+     "type": "google.protobuf.Int32Value",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolInt32Wrapper"
+    },
+    {
+     "name": "map_bool_double_wrapper",
+     "type": "google.protobuf.DoubleValue",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolDoubleWrapper"
+    },
+    {
+     "name": "map_bool_float_wrapper",
+     "type": "google.protobuf.FloatValue",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolFloatWrapper"
+    },
+    {
+     "name": "map_bool_uint64_wrapper",
+     "type": "google.protobuf.UInt64Value",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolUint64Wrapper"
+    },
+    {
+     "name": "map_bool_uint32_wrapper",
+     "type": "google.protobuf.UInt32Value",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolUint32Wrapper"
+    },
+    {
+     "name": "map_bool_string_wrapper",
+     "type": "google.protobuf.StringValue",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolStringWrapper"
+    },
+    {
+     "name": "map_bool_bool_wrapper",
+     "type": "google.protobuf.BoolValue",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolBoolWrapper"
+    },
+    {
+     "name": "map_bool_bytes_wrapper",
+     "type": "google.protobuf.BytesValue",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolBytesWrapper"
+    },
+    {
+     "name": "map_int32_bool",
+     "type": "bool",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32Bool"
+    },
+    {
+     "name": "map_int32_string",
+     "type": "string",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32String"
+    },
+    {
+     "name": "map_int32_bytes",
+     "type": "bytes",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32Bytes"
+    },
+    {
+     "name": "map_int32_int32",
+     "type": "int32",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32Int32"
+    },
+    {
+     "name": "map_int32_int64",
+     "type": "int64",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32Int64"
+    },
+    {
+     "name": "map_int32_uint32",
+     "type": "uint32",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32Uint32"
+    },
+    {
+     "name": "map_int32_uint64",
+     "type": "uint64",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32Uint64"
+    },
+    {
+     "name": "map_int32_float",
+     "type": "float",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32Float"
+    },
+    {
+     "name": "map_int32_double",
+     "type": "double",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32Double"
+    },
+    {
+     "name": "map_int32_enum",
+     "type": "cel.expr.conformance.proto2.TestAllTypes.NestedEnum",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32Enum"
+    },
+    {
+     "name": "map_int32_message",
+     "type": "cel.expr.conformance.proto2.TestAllTypes.NestedMessage",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32Message"
+    },
+    {
+     "name": "map_int32_duration",
+     "type": "google.protobuf.Duration",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32Duration"
+    },
+    {
+     "name": "map_int32_timestamp",
+     "type": "google.protobuf.Timestamp",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32Timestamp"
+    },
+    {
+     "name": "map_int32_null_value",
+     "type": "google.protobuf.NullValue",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32NullValue"
+    },
+    {
+     "name": "map_int32_any",
+     "type": "google.protobuf.Any",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32Any"
+    },
+    {
+     "name": "map_int32_struct",
+     "type": "google.protobuf.Struct",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32Struct"
+    },
+    {
+     "name": "map_int32_value",
+     "type": "google.protobuf.Value",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32Value"
+    },
+    {
+     "name": "map_int32_list_value",
+     "type": "google.protobuf.ListValue",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32ListValue"
+    },
+    {
+     "name": "map_int32_int64_wrapper",
+     "type": "google.protobuf.Int64Value",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32Int64Wrapper"
+    },
+    {
+     "name": "map_int32_int32_wrapper",
+     "type": "google.protobuf.Int32Value",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32Int32Wrapper"
+    },
+    {
+     "name": "map_int32_double_wrapper",
+     "type": "google.protobuf.DoubleValue",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32DoubleWrapper"
+    },
+    {
+     "name": "map_int32_float_wrapper",
+     "type": "google.protobuf.FloatValue",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32FloatWrapper"
+    },
+    {
+     "name": "map_int32_uint64_wrapper",
+     "type": "google.protobuf.UInt64Value",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32Uint64Wrapper"
+    },
+    {
+     "name": "map_int32_uint32_wrapper",
+     "type": "google.protobuf.UInt32Value",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32Uint32Wrapper"
+    },
+    {
+     "name": "map_int32_string_wrapper",
+     "type": "google.protobuf.StringValue",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32StringWrapper"
+    },
+    {
+     "name": "map_int32_bool_wrapper",
+     "type": "google.protobuf.BoolValue",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32BoolWrapper"
+    },
+    {
+     "name": "map_int32_bytes_wrapper",
+     "type": "google.protobuf.BytesValue",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32BytesWrapper"
+    },
+    {
+     "name": "map_int64_bool",
+     "type": "bool",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64Bool"
+    },
+    {
+     "name": "map_int64_string",
+     "type": "string",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64String"
+    },
+    {
+     "name": "map_int64_bytes",
+     "type": "bytes",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64Bytes"
+    },
+    {
+     "name": "map_int64_int32",
+     "type": "int32",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64Int32"
+    },
+    {
+     "name": "map_int64_int64",
+     "type": "int64",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64Int64"
+    },
+    {
+     "name": "map_int64_uint32",
+     "type": "uint32",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64Uint32"
+    },
+    {
+     "name": "map_int64_uint64",
+     "type": "uint64",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64Uint64"
+    },
+    {
+     "name": "map_int64_float",
+     "type": "float",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64Float"
+    },
+    {
+     "name": "map_int64_double",
+     "type": "double",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64Double"
+    },
+    {
+     "name": "map_int64_enum",
+     "type": "cel.expr.conformance.proto2.TestAllTypes.NestedEnum",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64Enum"
+    },
+    {
+     "name": "map_int64_message",
+     "type": "cel.expr.conformance.proto2.TestAllTypes.NestedMessage",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64Message"
+    },
+    {
+     "name": "map_int64_duration",
+     "type": "google.protobuf.Duration",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64Duration"
+    },
+    {
+     "name": "map_int64_timestamp",
+     "type": "google.protobuf.Timestamp",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64Timestamp"
+    },
+    {
+     "name": "map_int64_null_value",
+     "type": "google.protobuf.NullValue",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64NullValue"
+    },
+    {
+     "name": "map_int64_any",
+     "type": "google.protobuf.Any",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64Any"
+    },
+    {
+     "name": "map_int64_struct",
+     "type": "google.protobuf.Struct",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64Struct"
+    },
+    {
+     "name": "map_int64_value",
+     "type": "google.protobuf.Value",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64Value"
+    },
+    {
+     "name": "map_int64_list_value",
+     "type": "google.protobuf.ListValue",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64ListValue"
+    },
+    {
+     "name": "map_int64_int64_wrapper",
+     "type": "google.protobuf.Int64Value",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64Int64Wrapper"
+    },
+    {
+     "name": "map_int64_int32_wrapper",
+     "type": "google.protobuf.Int32Value",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64Int32Wrapper"
+    },
+    {
+     "name": "map_int64_double_wrapper",
+     "type": "google.protobuf.DoubleValue",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64DoubleWrapper"
+    },
+    {
+     "name": "map_int64_float_wrapper",
+     "type": "google.protobuf.FloatValue",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64FloatWrapper"
+    },
+    {
+     "name": "map_int64_uint64_wrapper",
+     "type": "google.protobuf.UInt64Value",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64Uint64Wrapper"
+    },
+    {
+     "name": "map_int64_uint32_wrapper",
+     "type": "google.protobuf.UInt32Value",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64Uint32Wrapper"
+    },
+    {
+     "name": "map_int64_string_wrapper",
+     "type": "google.protobuf.StringValue",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64StringWrapper"
+    },
+    {
+     "name": "map_int64_bool_wrapper",
+     "type": "google.protobuf.BoolValue",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64BoolWrapper"
+    },
+    {
+     "name": "map_int64_bytes_wrapper",
+     "type": "google.protobuf.BytesValue",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64BytesWrapper"
+    },
+    {
+     "name": "map_uint32_bool",
+     "type": "bool",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32Bool"
+    },
+    {
+     "name": "map_uint32_string",
+     "type": "string",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32String"
+    },
+    {
+     "name": "map_uint32_bytes",
+     "type": "bytes",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32Bytes"
+    },
+    {
+     "name": "map_uint32_int32",
+     "type": "int32",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32Int32"
+    },
+    {
+     "name": "map_uint32_int64",
+     "type": "int64",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32Int64"
+    },
+    {
+     "name": "map_uint32_uint32",
+     "type": "uint32",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32Uint32"
+    },
+    {
+     "name": "map_uint32_uint64",
+     "type": "uint64",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32Uint64"
+    },
+    {
+     "name": "map_uint32_float",
+     "type": "float",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32Float"
+    },
+    {
+     "name": "map_uint32_double",
+     "type": "double",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32Double"
+    },
+    {
+     "name": "map_uint32_enum",
+     "type": "cel.expr.conformance.proto2.TestAllTypes.NestedEnum",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32Enum"
+    },
+    {
+     "name": "map_uint32_message",
+     "type": "cel.expr.conformance.proto2.TestAllTypes.NestedMessage",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32Message"
+    },
+    {
+     "name": "map_uint32_duration",
+     "type": "google.protobuf.Duration",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32Duration"
+    },
+    {
+     "name": "map_uint32_timestamp",
+     "type": "google.protobuf.Timestamp",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32Timestamp"
+    },
+    {
+     "name": "map_uint32_null_value",
+     "type": "google.protobuf.NullValue",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32NullValue"
+    },
+    {
+     "name": "map_uint32_any",
+     "type": "google.protobuf.Any",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32Any"
+    },
+    {
+     "name": "map_uint32_struct",
+     "type": "google.protobuf.Struct",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32Struct"
+    },
+    {
+     "name": "map_uint32_value",
+     "type": "google.protobuf.Value",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32Value"
+    },
+    {
+     "name": "map_uint32_list_value",
+     "type": "google.protobuf.ListValue",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32ListValue"
+    },
+    {
+     "name": "map_uint32_int64_wrapper",
+     "type": "google.protobuf.Int64Value",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32Int64Wrapper"
+    },
+    {
+     "name": "map_uint32_int32_wrapper",
+     "type": "google.protobuf.Int32Value",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32Int32Wrapper"
+    },
+    {
+     "name": "map_uint32_double_wrapper",
+     "type": "google.protobuf.DoubleValue",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32DoubleWrapper"
+    },
+    {
+     "name": "map_uint32_float_wrapper",
+     "type": "google.protobuf.FloatValue",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32FloatWrapper"
+    },
+    {
+     "name": "map_uint32_uint64_wrapper",
+     "type": "google.protobuf.UInt64Value",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32Uint64Wrapper"
+    },
+    {
+     "name": "map_uint32_uint32_wrapper",
+     "type": "google.protobuf.UInt32Value",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32Uint32Wrapper"
+    },
+    {
+     "name": "map_uint32_string_wrapper",
+     "type": "google.protobuf.StringValue",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32StringWrapper"
+    },
+    {
+     "name": "map_uint32_bool_wrapper",
+     "type": "google.protobuf.BoolValue",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32BoolWrapper"
+    },
+    {
+     "name": "map_uint32_bytes_wrapper",
+     "type": "google.protobuf.BytesValue",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32BytesWrapper"
+    },
+    {
+     "name": "map_uint64_bool",
+     "type": "bool",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64Bool"
+    },
+    {
+     "name": "map_uint64_string",
+     "type": "string",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64String"
+    },
+    {
+     "name": "map_uint64_bytes",
+     "type": "bytes",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64Bytes"
+    },
+    {
+     "name": "map_uint64_int32",
+     "type": "int32",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64Int32"
+    },
+    {
+     "name": "map_uint64_int64",
+     "type": "int64",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64Int64"
+    },
+    {
+     "name": "map_uint64_uint32",
+     "type": "uint32",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64Uint32"
+    },
+    {
+     "name": "map_uint64_uint64",
+     "type": "uint64",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64Uint64"
+    },
+    {
+     "name": "map_uint64_float",
+     "type": "float",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64Float"
+    },
+    {
+     "name": "map_uint64_double",
+     "type": "double",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64Double"
+    },
+    {
+     "name": "map_uint64_enum",
+     "type": "cel.expr.conformance.proto2.TestAllTypes.NestedEnum",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64Enum"
+    },
+    {
+     "name": "map_uint64_message",
+     "type": "cel.expr.conformance.proto2.TestAllTypes.NestedMessage",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64Message"
+    },
+    {
+     "name": "map_uint64_duration",
+     "type": "google.protobuf.Duration",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64Duration"
+    },
+    {
+     "name": "map_uint64_timestamp",
+     "type": "google.protobuf.Timestamp",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64Timestamp"
+    },
+    {
+     "name": "map_uint64_null_value",
+     "type": "google.protobuf.NullValue",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64NullValue"
+    },
+    {
+     "name": "map_uint64_any",
+     "type": "google.protobuf.Any",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64Any"
+    },
+    {
+     "name": "map_uint64_struct",
+     "type": "google.protobuf.Struct",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64Struct"
+    },
+    {
+     "name": "map_uint64_value",
+     "type": "google.protobuf.Value",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64Value"
+    },
+    {
+     "name": "map_uint64_list_value",
+     "type": "google.protobuf.ListValue",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64ListValue"
+    },
+    {
+     "name": "map_uint64_int64_wrapper",
+     "type": "google.protobuf.Int64Value",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64Int64Wrapper"
+    },
+    {
+     "name": "map_uint64_int32_wrapper",
+     "type": "google.protobuf.Int32Value",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64Int32Wrapper"
+    },
+    {
+     "name": "map_uint64_double_wrapper",
+     "type": "google.protobuf.DoubleValue",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64DoubleWrapper"
+    },
+    {
+     "name": "map_uint64_float_wrapper",
+     "type": "google.protobuf.FloatValue",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64FloatWrapper"
+    },
+    {
+     "name": "map_uint64_uint64_wrapper",
+     "type": "google.protobuf.UInt64Value",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64Uint64Wrapper"
+    },
+    {
+     "name": "map_uint64_uint32_wrapper",
+     "type": "google.protobuf.UInt32Value",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64Uint32Wrapper"
+    },
+    {
+     "name": "map_uint64_string_wrapper",
+     "type": "google.protobuf.StringValue",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64StringWrapper"
+    },
+    {
+     "name": "map_uint64_bool_wrapper",
+     "type": "google.protobuf.BoolValue",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64BoolWrapper"
+    },
+    {
+     "name": "map_uint64_bytes_wrapper",
+     "type": "google.protobuf.BytesValue",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64BytesWrapper"
+    },
+    {
+     "name": "map_string_bool",
+     "type": "bool",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringBool"
+    },
+    {
+     "name": "map_string_string",
+     "type": "string",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringString"
+    },
+    {
+     "name": "map_string_bytes",
+     "type": "bytes",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringBytes"
+    },
+    {
+     "name": "map_string_int32",
+     "type": "int32",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringInt32"
+    },
+    {
+     "name": "map_string_int64",
+     "type": "int64",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringInt64"
+    },
+    {
+     "name": "map_string_uint32",
+     "type": "uint32",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringUint32"
+    },
+    {
+     "name": "map_string_uint64",
+     "type": "uint64",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringUint64"
+    },
+    {
+     "name": "map_string_float",
+     "type": "float",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringFloat"
+    },
+    {
+     "name": "map_string_double",
+     "type": "double",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringDouble"
+    },
+    {
+     "name": "map_string_enum",
+     "type": "cel.expr.conformance.proto2.TestAllTypes.NestedEnum",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringEnum"
+    },
+    {
+     "name": "map_string_message",
+     "type": "cel.expr.conformance.proto2.TestAllTypes.NestedMessage",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringMessage"
+    },
+    {
+     "name": "map_string_duration",
+     "type": "google.protobuf.Duration",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringDuration"
+    },
+    {
+     "name": "map_string_timestamp",
+     "type": "google.protobuf.Timestamp",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringTimestamp"
+    },
+    {
+     "name": "map_string_null_value",
+     "type": "google.protobuf.NullValue",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringNullValue"
+    },
+    {
+     "name": "map_string_any",
+     "type": "google.protobuf.Any",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringAny"
+    },
+    {
+     "name": "map_string_struct",
+     "type": "google.protobuf.Struct",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringStruct"
+    },
+    {
+     "name": "map_string_value",
+     "type": "google.protobuf.Value",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringValue"
+    },
+    {
+     "name": "map_string_list_value",
+     "type": "google.protobuf.ListValue",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringListValue"
+    },
+    {
+     "name": "map_string_int64_wrapper",
+     "type": "google.protobuf.Int64Value",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringInt64Wrapper"
+    },
+    {
+     "name": "map_string_int32_wrapper",
+     "type": "google.protobuf.Int32Value",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringInt32Wrapper"
+    },
+    {
+     "name": "map_string_double_wrapper",
+     "type": "google.protobuf.DoubleValue",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringDoubleWrapper"
+    },
+    {
+     "name": "map_string_float_wrapper",
+     "type": "google.protobuf.FloatValue",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringFloatWrapper"
+    },
+    {
+     "name": "map_string_uint64_wrapper",
+     "type": "google.protobuf.UInt64Value",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringUint64Wrapper"
+    },
+    {
+     "name": "map_string_uint32_wrapper",
+     "type": "google.protobuf.UInt32Value",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringUint32Wrapper"
+    },
+    {
+     "name": "map_string_string_wrapper",
+     "type": "google.protobuf.StringValue",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringStringWrapper"
+    },
+    {
+     "name": "map_string_bool_wrapper",
+     "type": "google.protobuf.BoolValue",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringBoolWrapper"
+    },
+    {
+     "name": "map_string_bytes_wrapper",
+     "type": "google.protobuf.BytesValue",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringBytesWrapper"
+    },
+    {
+     "name": "oneof_type",
+     "type": "cel.expr.conformance.proto2.NestedTestAllTypes",
+     "label": "singular",
+     "presence": "explicit",
+     "oneof": "kind",
+     "jsonName": "oneofType"
+    },
+    {
+     "name": "oneof_msg",
+     "type": "cel.expr.conformance.proto2.TestAllTypes.NestedMessage",
+     "label": "singular",
+     "presence": "explicit",
+     "oneof": "kind",
+     "jsonName": "oneofMsg"
+    },
+    {
+     "name": "oneof_bool",
+     "type": "bool",
+     "label": "singular",
+     "presence": "explicit",
+     "oneof": "kind",
+     "jsonName": "oneofBool"
+    },
+    {
+     "name": "nestedgroup",
+     "type": "cel.expr.conformance.proto2.TestAllTypes.NestedGroup",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "nestedgroup"
+    },
+    {
+     "name": "as",
+     "type": "bool",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "as"
+    },
+    {
+     "name": "break",
+     "type": "bool",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "break"
+    },
+    {
+     "name": "const",
+     "type": "bool",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "const"
+    },
+    {
+     "name": "continue",
+     "type": "bool",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "continue"
+    },
+    {
+     "name": "else",
+     "type": "bool",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "else"
+    },
+    {
+     "name": "for",
+     "type": "bool",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "for"
+    },
+    {
+     "name": "function",
+     "type": "bool",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "function"
+    },
+    {
+     "name": "if",
+     "type": "bool",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "if"
+    },
+    {
+     "name": "import",
+     "type": "bool",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "import"
+    },
+    {
+     "name": "let",
+     "type": "bool",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "let"
+    },
+    {
+     "name": "loop",
+     "type": "bool",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "loop"
+    },
+    {
+     "name": "package",
+     "type": "bool",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "package"
+    },
+    {
+     "name": "namespace",
+     "type": "bool",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "namespace"
+    },
+    {
+     "name": "return",
+     "type": "bool",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "return"
+    },
+    {
+     "name": "var",
+     "type": "bool",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "var"
+    },
+    {
+     "name": "void",
+     "type": "bool",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "void"
+    },
+    {
+     "name": "while",
+     "type": "bool",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "while"
+    }
+   ]
+  },
+  {
+   "name": "cel.expr.conformance.proto2.TestAllTypes.NestedMessage",
+   "fields": [
+    {
+     "name": "bb",
+     "type": "int32",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "bb"
+    }
+   ]
+  },
+  {
+   "name": "cel.expr.conformance.proto2.TestAllTypes.NestedGroup",
+   "fields": [
+    {
+     "name": "single_id",
+     "type": "int32",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "singleId"
+    },
+    {
+     "name": "single_name",
+     "type": "string",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "singleName"
+    }
+   ]
+  },
+  {
+   "name": "cel.expr.conformance.proto2.NestedTestAllTypes",
+   "fields": [
+    {
+     "name": "child",
+     "type": "cel.expr.conformance.proto2.NestedTestAllTypes",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "child"
+    },
+    {
+     "name": "payload",
+     "type": "cel.expr.conformance.proto2.TestAllTypes",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "payload"
+    }
+   ]
+  },
+  {
+   "name": "cel.expr.conformance.proto2.TestRequired",
+   "fields": [
+    {
+     "name": "required_int32",
+     "type": "int32",
+     "label": "singular",
+     "presence": "required",
+     "jsonName": "requiredInt32"
+    }
+   ]
+  },
+  {
+   "name": "cel.expr.conformance.proto2.Proto2ExtensionScopedMessage",
+   "fields": []
+  },
+  {
+   "name": "cel.expr.conformance.proto3.TestAllTypes",
+   "fields": [
+    {
+     "name": "single_int32",
+     "type": "int32",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "singleInt32"
+    },
+    {
+     "name": "single_int64",
+     "type": "int64",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "singleInt64"
+    },
+    {
+     "name": "single_uint32",
+     "type": "uint32",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "singleUint32"
+    },
+    {
+     "name": "single_uint64",
+     "type": "uint64",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "singleUint64"
+    },
+    {
+     "name": "single_sint32",
+     "type": "sint32",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "singleSint32"
+    },
+    {
+     "name": "single_sint64",
+     "type": "sint64",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "singleSint64"
+    },
+    {
+     "name": "single_fixed32",
+     "type": "fixed32",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "singleFixed32"
+    },
+    {
+     "name": "single_fixed64",
+     "type": "fixed64",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "singleFixed64"
+    },
+    {
+     "name": "single_sfixed32",
+     "type": "sfixed32",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "singleSfixed32"
+    },
+    {
+     "name": "single_sfixed64",
+     "type": "sfixed64",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "singleSfixed64"
+    },
+    {
+     "name": "single_float",
+     "type": "float",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "singleFloat"
+    },
+    {
+     "name": "single_double",
+     "type": "double",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "singleDouble"
+    },
+    {
+     "name": "single_bool",
+     "type": "bool",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "singleBool"
+    },
+    {
+     "name": "single_string",
+     "type": "string",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "singleString"
+    },
+    {
+     "name": "single_bytes",
+     "type": "bytes",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "singleBytes"
+    },
+    {
+     "name": "optional_bool",
+     "type": "bool",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "optionalBool"
+    },
+    {
+     "name": "optional_string",
+     "type": "string",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "optionalString"
+    },
+    {
+     "name": "in",
+     "type": "bool",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "in"
+    },
+    {
+     "name": "single_any",
+     "type": "google.protobuf.Any",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "singleAny"
+    },
+    {
+     "name": "single_duration",
+     "type": "google.protobuf.Duration",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "singleDuration"
+    },
+    {
+     "name": "single_timestamp",
+     "type": "google.protobuf.Timestamp",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "singleTimestamp"
+    },
+    {
+     "name": "single_struct",
+     "type": "google.protobuf.Struct",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "singleStruct"
+    },
+    {
+     "name": "single_value",
+     "type": "google.protobuf.Value",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "singleValue"
+    },
+    {
+     "name": "single_int64_wrapper",
+     "type": "google.protobuf.Int64Value",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "singleInt64Wrapper"
+    },
+    {
+     "name": "single_int32_wrapper",
+     "type": "google.protobuf.Int32Value",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "singleInt32Wrapper"
+    },
+    {
+     "name": "single_double_wrapper",
+     "type": "google.protobuf.DoubleValue",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "singleDoubleWrapper"
+    },
+    {
+     "name": "single_float_wrapper",
+     "type": "google.protobuf.FloatValue",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "singleFloatWrapper"
+    },
+    {
+     "name": "single_uint64_wrapper",
+     "type": "google.protobuf.UInt64Value",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "singleUint64Wrapper"
+    },
+    {
+     "name": "single_uint32_wrapper",
+     "type": "google.protobuf.UInt32Value",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "singleUint32Wrapper"
+    },
+    {
+     "name": "single_string_wrapper",
+     "type": "google.protobuf.StringValue",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "singleStringWrapper"
+    },
+    {
+     "name": "single_bool_wrapper",
+     "type": "google.protobuf.BoolValue",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "singleBoolWrapper"
+    },
+    {
+     "name": "single_bytes_wrapper",
+     "type": "google.protobuf.BytesValue",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "singleBytesWrapper"
+    },
+    {
+     "name": "list_value",
+     "type": "google.protobuf.ListValue",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "listValue"
+    },
+    {
+     "name": "null_value",
+     "type": "google.protobuf.NullValue",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "nullValue"
+    },
+    {
+     "name": "optional_null_value",
+     "type": "google.protobuf.NullValue",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "optionalNullValue"
+    },
+    {
+     "name": "field_mask",
+     "type": "google.protobuf.FieldMask",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "fieldMask"
+    },
+    {
+     "name": "empty",
+     "type": "google.protobuf.Empty",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "empty"
+    },
+    {
+     "name": "single_nested_message",
+     "type": "cel.expr.conformance.proto3.TestAllTypes.NestedMessage",
+     "label": "singular",
+     "presence": "explicit",
+     "oneof": "nested_type",
+     "jsonName": "singleNestedMessage"
+    },
+    {
+     "name": "single_nested_enum",
+     "type": "cel.expr.conformance.proto3.TestAllTypes.NestedEnum",
+     "label": "singular",
+     "presence": "explicit",
+     "oneof": "nested_type",
+     "jsonName": "singleNestedEnum"
+    },
+    {
+     "name": "standalone_message",
+     "type": "cel.expr.conformance.proto3.TestAllTypes.NestedMessage",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "standaloneMessage"
+    },
+    {
+     "name": "standalone_enum",
+     "type": "cel.expr.conformance.proto3.TestAllTypes.NestedEnum",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "standaloneEnum"
+    },
+    {
+     "name": "repeated_int32",
+     "type": "int32",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedInt32"
+    },
+    {
+     "name": "repeated_int64",
+     "type": "int64",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedInt64"
+    },
+    {
+     "name": "repeated_uint32",
+     "type": "uint32",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedUint32"
+    },
+    {
+     "name": "repeated_uint64",
+     "type": "uint64",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedUint64"
+    },
+    {
+     "name": "repeated_sint32",
+     "type": "sint32",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedSint32"
+    },
+    {
+     "name": "repeated_sint64",
+     "type": "sint64",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedSint64"
+    },
+    {
+     "name": "repeated_fixed32",
+     "type": "fixed32",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedFixed32"
+    },
+    {
+     "name": "repeated_fixed64",
+     "type": "fixed64",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedFixed64"
+    },
+    {
+     "name": "repeated_sfixed32",
+     "type": "sfixed32",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedSfixed32"
+    },
+    {
+     "name": "repeated_sfixed64",
+     "type": "sfixed64",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedSfixed64"
+    },
+    {
+     "name": "repeated_float",
+     "type": "float",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedFloat"
+    },
+    {
+     "name": "repeated_double",
+     "type": "double",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedDouble"
+    },
+    {
+     "name": "repeated_bool",
+     "type": "bool",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedBool"
+    },
+    {
+     "name": "repeated_string",
+     "type": "string",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedString"
+    },
+    {
+     "name": "repeated_bytes",
+     "type": "bytes",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedBytes"
+    },
+    {
+     "name": "repeated_nested_message",
+     "type": "cel.expr.conformance.proto3.TestAllTypes.NestedMessage",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedNestedMessage"
+    },
+    {
+     "name": "repeated_nested_enum",
+     "type": "cel.expr.conformance.proto3.TestAllTypes.NestedEnum",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedNestedEnum"
+    },
+    {
+     "name": "repeated_string_piece",
+     "type": "string",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedStringPiece"
+    },
+    {
+     "name": "repeated_cord",
+     "type": "string",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedCord"
+    },
+    {
+     "name": "repeated_lazy_message",
+     "type": "cel.expr.conformance.proto3.TestAllTypes.NestedMessage",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedLazyMessage"
+    },
+    {
+     "name": "repeated_any",
+     "type": "google.protobuf.Any",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedAny"
+    },
+    {
+     "name": "repeated_duration",
+     "type": "google.protobuf.Duration",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedDuration"
+    },
+    {
+     "name": "repeated_timestamp",
+     "type": "google.protobuf.Timestamp",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedTimestamp"
+    },
+    {
+     "name": "repeated_struct",
+     "type": "google.protobuf.Struct",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedStruct"
+    },
+    {
+     "name": "repeated_value",
+     "type": "google.protobuf.Value",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedValue"
+    },
+    {
+     "name": "repeated_int64_wrapper",
+     "type": "google.protobuf.Int64Value",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedInt64Wrapper"
+    },
+    {
+     "name": "repeated_int32_wrapper",
+     "type": "google.protobuf.Int32Value",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedInt32Wrapper"
+    },
+    {
+     "name": "repeated_double_wrapper",
+     "type": "google.protobuf.DoubleValue",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedDoubleWrapper"
+    },
+    {
+     "name": "repeated_float_wrapper",
+     "type": "google.protobuf.FloatValue",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedFloatWrapper"
+    },
+    {
+     "name": "repeated_uint64_wrapper",
+     "type": "google.protobuf.UInt64Value",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedUint64Wrapper"
+    },
+    {
+     "name": "repeated_uint32_wrapper",
+     "type": "google.protobuf.UInt32Value",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedUint32Wrapper"
+    },
+    {
+     "name": "repeated_string_wrapper",
+     "type": "google.protobuf.StringValue",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedStringWrapper"
+    },
+    {
+     "name": "repeated_bool_wrapper",
+     "type": "google.protobuf.BoolValue",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedBoolWrapper"
+    },
+    {
+     "name": "repeated_bytes_wrapper",
+     "type": "google.protobuf.BytesValue",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedBytesWrapper"
+    },
+    {
+     "name": "repeated_list_value",
+     "type": "google.protobuf.ListValue",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedListValue"
+    },
+    {
+     "name": "repeated_null_value",
+     "type": "google.protobuf.NullValue",
+     "label": "repeated",
+     "presence": "implicit",
+     "jsonName": "repeatedNullValue"
+    },
+    {
+     "name": "map_int64_nested_type",
+     "type": "cel.expr.conformance.proto3.NestedTestAllTypes",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64NestedType"
+    },
+    {
+     "name": "map_bool_bool",
+     "type": "bool",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolBool"
+    },
+    {
+     "name": "map_bool_string",
+     "type": "string",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolString"
+    },
+    {
+     "name": "map_bool_bytes",
+     "type": "bytes",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolBytes"
+    },
+    {
+     "name": "map_bool_int32",
+     "type": "int32",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolInt32"
+    },
+    {
+     "name": "map_bool_int64",
+     "type": "int64",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolInt64"
+    },
+    {
+     "name": "map_bool_uint32",
+     "type": "uint32",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolUint32"
+    },
+    {
+     "name": "map_bool_uint64",
+     "type": "uint64",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolUint64"
+    },
+    {
+     "name": "map_bool_float",
+     "type": "float",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolFloat"
+    },
+    {
+     "name": "map_bool_double",
+     "type": "double",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolDouble"
+    },
+    {
+     "name": "map_bool_enum",
+     "type": "cel.expr.conformance.proto3.TestAllTypes.NestedEnum",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolEnum"
+    },
+    {
+     "name": "map_bool_message",
+     "type": "cel.expr.conformance.proto3.TestAllTypes.NestedMessage",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolMessage"
+    },
+    {
+     "name": "map_bool_duration",
+     "type": "google.protobuf.Duration",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolDuration"
+    },
+    {
+     "name": "map_bool_timestamp",
+     "type": "google.protobuf.Timestamp",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolTimestamp"
+    },
+    {
+     "name": "map_bool_null_value",
+     "type": "google.protobuf.NullValue",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolNullValue"
+    },
+    {
+     "name": "map_bool_any",
+     "type": "google.protobuf.Any",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolAny"
+    },
+    {
+     "name": "map_bool_struct",
+     "type": "google.protobuf.Struct",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolStruct"
+    },
+    {
+     "name": "map_bool_value",
+     "type": "google.protobuf.Value",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolValue"
+    },
+    {
+     "name": "map_bool_list_value",
+     "type": "google.protobuf.ListValue",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolListValue"
+    },
+    {
+     "name": "map_bool_int64_wrapper",
+     "type": "google.protobuf.Int64Value",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolInt64Wrapper"
+    },
+    {
+     "name": "map_bool_int32_wrapper",
+     "type": "google.protobuf.Int32Value",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolInt32Wrapper"
+    },
+    {
+     "name": "map_bool_double_wrapper",
+     "type": "google.protobuf.DoubleValue",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolDoubleWrapper"
+    },
+    {
+     "name": "map_bool_float_wrapper",
+     "type": "google.protobuf.FloatValue",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolFloatWrapper"
+    },
+    {
+     "name": "map_bool_uint64_wrapper",
+     "type": "google.protobuf.UInt64Value",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolUint64Wrapper"
+    },
+    {
+     "name": "map_bool_uint32_wrapper",
+     "type": "google.protobuf.UInt32Value",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolUint32Wrapper"
+    },
+    {
+     "name": "map_bool_string_wrapper",
+     "type": "google.protobuf.StringValue",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolStringWrapper"
+    },
+    {
+     "name": "map_bool_bool_wrapper",
+     "type": "google.protobuf.BoolValue",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolBoolWrapper"
+    },
+    {
+     "name": "map_bool_bytes_wrapper",
+     "type": "google.protobuf.BytesValue",
+     "key": "bool",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapBoolBytesWrapper"
+    },
+    {
+     "name": "map_int32_bool",
+     "type": "bool",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32Bool"
+    },
+    {
+     "name": "map_int32_string",
+     "type": "string",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32String"
+    },
+    {
+     "name": "map_int32_bytes",
+     "type": "bytes",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32Bytes"
+    },
+    {
+     "name": "map_int32_int32",
+     "type": "int32",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32Int32"
+    },
+    {
+     "name": "map_int32_int64",
+     "type": "int64",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32Int64"
+    },
+    {
+     "name": "map_int32_uint32",
+     "type": "uint32",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32Uint32"
+    },
+    {
+     "name": "map_int32_uint64",
+     "type": "uint64",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32Uint64"
+    },
+    {
+     "name": "map_int32_float",
+     "type": "float",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32Float"
+    },
+    {
+     "name": "map_int32_double",
+     "type": "double",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32Double"
+    },
+    {
+     "name": "map_int32_enum",
+     "type": "cel.expr.conformance.proto3.TestAllTypes.NestedEnum",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32Enum"
+    },
+    {
+     "name": "map_int32_message",
+     "type": "cel.expr.conformance.proto3.TestAllTypes.NestedMessage",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32Message"
+    },
+    {
+     "name": "map_int32_duration",
+     "type": "google.protobuf.Duration",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32Duration"
+    },
+    {
+     "name": "map_int32_timestamp",
+     "type": "google.protobuf.Timestamp",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32Timestamp"
+    },
+    {
+     "name": "map_int32_null_value",
+     "type": "google.protobuf.NullValue",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32NullValue"
+    },
+    {
+     "name": "map_int32_any",
+     "type": "google.protobuf.Any",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32Any"
+    },
+    {
+     "name": "map_int32_struct",
+     "type": "google.protobuf.Struct",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32Struct"
+    },
+    {
+     "name": "map_int32_value",
+     "type": "google.protobuf.Value",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32Value"
+    },
+    {
+     "name": "map_int32_list_value",
+     "type": "google.protobuf.ListValue",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32ListValue"
+    },
+    {
+     "name": "map_int32_int64_wrapper",
+     "type": "google.protobuf.Int64Value",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32Int64Wrapper"
+    },
+    {
+     "name": "map_int32_int32_wrapper",
+     "type": "google.protobuf.Int32Value",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32Int32Wrapper"
+    },
+    {
+     "name": "map_int32_double_wrapper",
+     "type": "google.protobuf.DoubleValue",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32DoubleWrapper"
+    },
+    {
+     "name": "map_int32_float_wrapper",
+     "type": "google.protobuf.FloatValue",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32FloatWrapper"
+    },
+    {
+     "name": "map_int32_uint64_wrapper",
+     "type": "google.protobuf.UInt64Value",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32Uint64Wrapper"
+    },
+    {
+     "name": "map_int32_uint32_wrapper",
+     "type": "google.protobuf.UInt32Value",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32Uint32Wrapper"
+    },
+    {
+     "name": "map_int32_string_wrapper",
+     "type": "google.protobuf.StringValue",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32StringWrapper"
+    },
+    {
+     "name": "map_int32_bool_wrapper",
+     "type": "google.protobuf.BoolValue",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32BoolWrapper"
+    },
+    {
+     "name": "map_int32_bytes_wrapper",
+     "type": "google.protobuf.BytesValue",
+     "key": "int32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt32BytesWrapper"
+    },
+    {
+     "name": "map_int64_bool",
+     "type": "bool",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64Bool"
+    },
+    {
+     "name": "map_int64_string",
+     "type": "string",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64String"
+    },
+    {
+     "name": "map_int64_bytes",
+     "type": "bytes",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64Bytes"
+    },
+    {
+     "name": "map_int64_int32",
+     "type": "int32",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64Int32"
+    },
+    {
+     "name": "map_int64_int64",
+     "type": "int64",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64Int64"
+    },
+    {
+     "name": "map_int64_uint32",
+     "type": "uint32",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64Uint32"
+    },
+    {
+     "name": "map_int64_uint64",
+     "type": "uint64",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64Uint64"
+    },
+    {
+     "name": "map_int64_float",
+     "type": "float",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64Float"
+    },
+    {
+     "name": "map_int64_double",
+     "type": "double",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64Double"
+    },
+    {
+     "name": "map_int64_enum",
+     "type": "cel.expr.conformance.proto3.TestAllTypes.NestedEnum",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64Enum"
+    },
+    {
+     "name": "map_int64_message",
+     "type": "cel.expr.conformance.proto3.TestAllTypes.NestedMessage",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64Message"
+    },
+    {
+     "name": "map_int64_duration",
+     "type": "google.protobuf.Duration",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64Duration"
+    },
+    {
+     "name": "map_int64_timestamp",
+     "type": "google.protobuf.Timestamp",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64Timestamp"
+    },
+    {
+     "name": "map_int64_null_value",
+     "type": "google.protobuf.NullValue",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64NullValue"
+    },
+    {
+     "name": "map_int64_any",
+     "type": "google.protobuf.Any",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64Any"
+    },
+    {
+     "name": "map_int64_struct",
+     "type": "google.protobuf.Struct",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64Struct"
+    },
+    {
+     "name": "map_int64_value",
+     "type": "google.protobuf.Value",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64Value"
+    },
+    {
+     "name": "map_int64_list_value",
+     "type": "google.protobuf.ListValue",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64ListValue"
+    },
+    {
+     "name": "map_int64_int64_wrapper",
+     "type": "google.protobuf.Int64Value",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64Int64Wrapper"
+    },
+    {
+     "name": "map_int64_int32_wrapper",
+     "type": "google.protobuf.Int32Value",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64Int32Wrapper"
+    },
+    {
+     "name": "map_int64_double_wrapper",
+     "type": "google.protobuf.DoubleValue",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64DoubleWrapper"
+    },
+    {
+     "name": "map_int64_float_wrapper",
+     "type": "google.protobuf.FloatValue",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64FloatWrapper"
+    },
+    {
+     "name": "map_int64_uint64_wrapper",
+     "type": "google.protobuf.UInt64Value",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64Uint64Wrapper"
+    },
+    {
+     "name": "map_int64_uint32_wrapper",
+     "type": "google.protobuf.UInt32Value",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64Uint32Wrapper"
+    },
+    {
+     "name": "map_int64_string_wrapper",
+     "type": "google.protobuf.StringValue",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64StringWrapper"
+    },
+    {
+     "name": "map_int64_bool_wrapper",
+     "type": "google.protobuf.BoolValue",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64BoolWrapper"
+    },
+    {
+     "name": "map_int64_bytes_wrapper",
+     "type": "google.protobuf.BytesValue",
+     "key": "int64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapInt64BytesWrapper"
+    },
+    {
+     "name": "map_uint32_bool",
+     "type": "bool",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32Bool"
+    },
+    {
+     "name": "map_uint32_string",
+     "type": "string",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32String"
+    },
+    {
+     "name": "map_uint32_bytes",
+     "type": "bytes",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32Bytes"
+    },
+    {
+     "name": "map_uint32_int32",
+     "type": "int32",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32Int32"
+    },
+    {
+     "name": "map_uint32_int64",
+     "type": "int64",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32Int64"
+    },
+    {
+     "name": "map_uint32_uint32",
+     "type": "uint32",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32Uint32"
+    },
+    {
+     "name": "map_uint32_uint64",
+     "type": "uint64",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32Uint64"
+    },
+    {
+     "name": "map_uint32_float",
+     "type": "float",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32Float"
+    },
+    {
+     "name": "map_uint32_double",
+     "type": "double",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32Double"
+    },
+    {
+     "name": "map_uint32_enum",
+     "type": "cel.expr.conformance.proto3.TestAllTypes.NestedEnum",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32Enum"
+    },
+    {
+     "name": "map_uint32_message",
+     "type": "cel.expr.conformance.proto3.TestAllTypes.NestedMessage",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32Message"
+    },
+    {
+     "name": "map_uint32_duration",
+     "type": "google.protobuf.Duration",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32Duration"
+    },
+    {
+     "name": "map_uint32_timestamp",
+     "type": "google.protobuf.Timestamp",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32Timestamp"
+    },
+    {
+     "name": "map_uint32_null_value",
+     "type": "google.protobuf.NullValue",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32NullValue"
+    },
+    {
+     "name": "map_uint32_any",
+     "type": "google.protobuf.Any",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32Any"
+    },
+    {
+     "name": "map_uint32_struct",
+     "type": "google.protobuf.Struct",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32Struct"
+    },
+    {
+     "name": "map_uint32_value",
+     "type": "google.protobuf.Value",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32Value"
+    },
+    {
+     "name": "map_uint32_list_value",
+     "type": "google.protobuf.ListValue",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32ListValue"
+    },
+    {
+     "name": "map_uint32_int64_wrapper",
+     "type": "google.protobuf.Int64Value",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32Int64Wrapper"
+    },
+    {
+     "name": "map_uint32_int32_wrapper",
+     "type": "google.protobuf.Int32Value",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32Int32Wrapper"
+    },
+    {
+     "name": "map_uint32_double_wrapper",
+     "type": "google.protobuf.DoubleValue",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32DoubleWrapper"
+    },
+    {
+     "name": "map_uint32_float_wrapper",
+     "type": "google.protobuf.FloatValue",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32FloatWrapper"
+    },
+    {
+     "name": "map_uint32_uint64_wrapper",
+     "type": "google.protobuf.UInt64Value",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32Uint64Wrapper"
+    },
+    {
+     "name": "map_uint32_uint32_wrapper",
+     "type": "google.protobuf.UInt32Value",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32Uint32Wrapper"
+    },
+    {
+     "name": "map_uint32_string_wrapper",
+     "type": "google.protobuf.StringValue",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32StringWrapper"
+    },
+    {
+     "name": "map_uint32_bool_wrapper",
+     "type": "google.protobuf.BoolValue",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32BoolWrapper"
+    },
+    {
+     "name": "map_uint32_bytes_wrapper",
+     "type": "google.protobuf.BytesValue",
+     "key": "uint32",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint32BytesWrapper"
+    },
+    {
+     "name": "map_uint64_bool",
+     "type": "bool",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64Bool"
+    },
+    {
+     "name": "map_uint64_string",
+     "type": "string",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64String"
+    },
+    {
+     "name": "map_uint64_bytes",
+     "type": "bytes",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64Bytes"
+    },
+    {
+     "name": "map_uint64_int32",
+     "type": "int32",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64Int32"
+    },
+    {
+     "name": "map_uint64_int64",
+     "type": "int64",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64Int64"
+    },
+    {
+     "name": "map_uint64_uint32",
+     "type": "uint32",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64Uint32"
+    },
+    {
+     "name": "map_uint64_uint64",
+     "type": "uint64",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64Uint64"
+    },
+    {
+     "name": "map_uint64_float",
+     "type": "float",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64Float"
+    },
+    {
+     "name": "map_uint64_double",
+     "type": "double",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64Double"
+    },
+    {
+     "name": "map_uint64_enum",
+     "type": "cel.expr.conformance.proto3.TestAllTypes.NestedEnum",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64Enum"
+    },
+    {
+     "name": "map_uint64_message",
+     "type": "cel.expr.conformance.proto3.TestAllTypes.NestedMessage",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64Message"
+    },
+    {
+     "name": "map_uint64_duration",
+     "type": "google.protobuf.Duration",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64Duration"
+    },
+    {
+     "name": "map_uint64_timestamp",
+     "type": "google.protobuf.Timestamp",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64Timestamp"
+    },
+    {
+     "name": "map_uint64_null_value",
+     "type": "google.protobuf.NullValue",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64NullValue"
+    },
+    {
+     "name": "map_uint64_any",
+     "type": "google.protobuf.Any",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64Any"
+    },
+    {
+     "name": "map_uint64_struct",
+     "type": "google.protobuf.Struct",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64Struct"
+    },
+    {
+     "name": "map_uint64_value",
+     "type": "google.protobuf.Value",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64Value"
+    },
+    {
+     "name": "map_uint64_list_value",
+     "type": "google.protobuf.ListValue",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64ListValue"
+    },
+    {
+     "name": "map_uint64_int64_wrapper",
+     "type": "google.protobuf.Int64Value",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64Int64Wrapper"
+    },
+    {
+     "name": "map_uint64_int32_wrapper",
+     "type": "google.protobuf.Int32Value",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64Int32Wrapper"
+    },
+    {
+     "name": "map_uint64_double_wrapper",
+     "type": "google.protobuf.DoubleValue",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64DoubleWrapper"
+    },
+    {
+     "name": "map_uint64_float_wrapper",
+     "type": "google.protobuf.FloatValue",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64FloatWrapper"
+    },
+    {
+     "name": "map_uint64_uint64_wrapper",
+     "type": "google.protobuf.UInt64Value",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64Uint64Wrapper"
+    },
+    {
+     "name": "map_uint64_uint32_wrapper",
+     "type": "google.protobuf.UInt32Value",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64Uint32Wrapper"
+    },
+    {
+     "name": "map_uint64_string_wrapper",
+     "type": "google.protobuf.StringValue",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64StringWrapper"
+    },
+    {
+     "name": "map_uint64_bool_wrapper",
+     "type": "google.protobuf.BoolValue",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64BoolWrapper"
+    },
+    {
+     "name": "map_uint64_bytes_wrapper",
+     "type": "google.protobuf.BytesValue",
+     "key": "uint64",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapUint64BytesWrapper"
+    },
+    {
+     "name": "map_string_bool",
+     "type": "bool",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringBool"
+    },
+    {
+     "name": "map_string_string",
+     "type": "string",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringString"
+    },
+    {
+     "name": "map_string_bytes",
+     "type": "bytes",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringBytes"
+    },
+    {
+     "name": "map_string_int32",
+     "type": "int32",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringInt32"
+    },
+    {
+     "name": "map_string_int64",
+     "type": "int64",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringInt64"
+    },
+    {
+     "name": "map_string_uint32",
+     "type": "uint32",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringUint32"
+    },
+    {
+     "name": "map_string_uint64",
+     "type": "uint64",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringUint64"
+    },
+    {
+     "name": "map_string_float",
+     "type": "float",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringFloat"
+    },
+    {
+     "name": "map_string_double",
+     "type": "double",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringDouble"
+    },
+    {
+     "name": "map_string_enum",
+     "type": "cel.expr.conformance.proto3.TestAllTypes.NestedEnum",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringEnum"
+    },
+    {
+     "name": "map_string_message",
+     "type": "cel.expr.conformance.proto3.TestAllTypes.NestedMessage",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringMessage"
+    },
+    {
+     "name": "map_string_duration",
+     "type": "google.protobuf.Duration",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringDuration"
+    },
+    {
+     "name": "map_string_timestamp",
+     "type": "google.protobuf.Timestamp",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringTimestamp"
+    },
+    {
+     "name": "map_string_null_value",
+     "type": "google.protobuf.NullValue",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringNullValue"
+    },
+    {
+     "name": "map_string_any",
+     "type": "google.protobuf.Any",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringAny"
+    },
+    {
+     "name": "map_string_struct",
+     "type": "google.protobuf.Struct",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringStruct"
+    },
+    {
+     "name": "map_string_value",
+     "type": "google.protobuf.Value",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringValue"
+    },
+    {
+     "name": "map_string_list_value",
+     "type": "google.protobuf.ListValue",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringListValue"
+    },
+    {
+     "name": "map_string_int64_wrapper",
+     "type": "google.protobuf.Int64Value",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringInt64Wrapper"
+    },
+    {
+     "name": "map_string_int32_wrapper",
+     "type": "google.protobuf.Int32Value",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringInt32Wrapper"
+    },
+    {
+     "name": "map_string_double_wrapper",
+     "type": "google.protobuf.DoubleValue",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringDoubleWrapper"
+    },
+    {
+     "name": "map_string_float_wrapper",
+     "type": "google.protobuf.FloatValue",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringFloatWrapper"
+    },
+    {
+     "name": "map_string_uint64_wrapper",
+     "type": "google.protobuf.UInt64Value",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringUint64Wrapper"
+    },
+    {
+     "name": "map_string_uint32_wrapper",
+     "type": "google.protobuf.UInt32Value",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringUint32Wrapper"
+    },
+    {
+     "name": "map_string_string_wrapper",
+     "type": "google.protobuf.StringValue",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringStringWrapper"
+    },
+    {
+     "name": "map_string_bool_wrapper",
+     "type": "google.protobuf.BoolValue",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringBoolWrapper"
+    },
+    {
+     "name": "map_string_bytes_wrapper",
+     "type": "google.protobuf.BytesValue",
+     "key": "string",
+     "label": "map",
+     "presence": "implicit",
+     "jsonName": "mapStringBytesWrapper"
+    },
+    {
+     "name": "oneof_type",
+     "type": "cel.expr.conformance.proto3.NestedTestAllTypes",
+     "label": "singular",
+     "presence": "explicit",
+     "oneof": "kind",
+     "jsonName": "oneofType"
+    },
+    {
+     "name": "oneof_msg",
+     "type": "cel.expr.conformance.proto3.TestAllTypes.NestedMessage",
+     "label": "singular",
+     "presence": "explicit",
+     "oneof": "kind",
+     "jsonName": "oneofMsg"
+    },
+    {
+     "name": "oneof_bool",
+     "type": "bool",
+     "label": "singular",
+     "presence": "explicit",
+     "oneof": "kind",
+     "jsonName": "oneofBool"
+    },
+    {
+     "name": "as",
+     "type": "bool",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "as"
+    },
+    {
+     "name": "break",
+     "type": "bool",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "break"
+    },
+    {
+     "name": "const",
+     "type": "bool",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "const"
+    },
+    {
+     "name": "continue",
+     "type": "bool",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "continue"
+    },
+    {
+     "name": "else",
+     "type": "bool",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "else"
+    },
+    {
+     "name": "for",
+     "type": "bool",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "for"
+    },
+    {
+     "name": "function",
+     "type": "bool",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "function"
+    },
+    {
+     "name": "if",
+     "type": "bool",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "if"
+    },
+    {
+     "name": "import",
+     "type": "bool",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "import"
+    },
+    {
+     "name": "let",
+     "type": "bool",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "let"
+    },
+    {
+     "name": "loop",
+     "type": "bool",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "loop"
+    },
+    {
+     "name": "package",
+     "type": "bool",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "package"
+    },
+    {
+     "name": "namespace",
+     "type": "bool",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "namespace"
+    },
+    {
+     "name": "return",
+     "type": "bool",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "return"
+    },
+    {
+     "name": "var",
+     "type": "bool",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "var"
+    },
+    {
+     "name": "void",
+     "type": "bool",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "void"
+    },
+    {
+     "name": "while",
+     "type": "bool",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "while"
+    }
+   ]
+  },
+  {
+   "name": "cel.expr.conformance.proto3.TestAllTypes.NestedMessage",
+   "fields": [
+    {
+     "name": "bb",
+     "type": "int32",
+     "label": "singular",
+     "presence": "implicit",
+     "jsonName": "bb"
+    }
+   ]
+  },
+  {
+   "name": "cel.expr.conformance.proto3.NestedTestAllTypes",
+   "fields": [
+    {
+     "name": "child",
+     "type": "cel.expr.conformance.proto3.NestedTestAllTypes",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "child"
+    },
+    {
+     "name": "payload",
+     "type": "cel.expr.conformance.proto3.TestAllTypes",
+     "label": "singular",
+     "presence": "explicit",
+     "jsonName": "payload"
+    }
+   ]
+  }
+ ],
+ "extensions": [
+  {
+   "name": "cel.expr.conformance.proto2.int32_ext",
+   "type": "int32",
+   "label": "singular",
+   "presence": "explicit",
+   "extends": "cel.expr.conformance.proto2.TestAllTypes",
+   "jsonName": "[cel.expr.conformance.proto2.int32_ext]"
+  },
+  {
+   "name": "cel.expr.conformance.proto2.nested_ext",
+   "type": "cel.expr.conformance.proto2.TestAllTypes",
+   "label": "singular",
+   "presence": "explicit",
+   "extends": "cel.expr.conformance.proto2.TestAllTypes",
+   "jsonName": "[cel.expr.conformance.proto2.nested_ext]"
+  },
+  {
+   "name": "cel.expr.conformance.proto2.test_all_types_ext",
+   "type": "cel.expr.conformance.proto2.TestAllTypes",
+   "label": "singular",
+   "presence": "explicit",
+   "extends": "cel.expr.conformance.proto2.TestAllTypes",
+   "jsonName": "[cel.expr.conformance.proto2.test_all_types_ext]"
+  },
+  {
+   "name": "cel.expr.conformance.proto2.nested_enum_ext",
+   "type": "cel.expr.conformance.proto2.TestAllTypes.NestedEnum",
+   "label": "singular",
+   "presence": "explicit",
+   "extends": "cel.expr.conformance.proto2.TestAllTypes",
+   "jsonName": "[cel.expr.conformance.proto2.nested_enum_ext]"
+  },
+  {
+   "name": "cel.expr.conformance.proto2.repeated_test_all_types",
+   "type": "cel.expr.conformance.proto2.TestAllTypes",
+   "label": "repeated",
+   "presence": "implicit",
+   "extends": "cel.expr.conformance.proto2.TestAllTypes",
+   "jsonName": "[cel.expr.conformance.proto2.repeated_test_all_types]"
+  },
+  {
+   "name": "cel.expr.conformance.proto2.Proto2ExtensionScopedMessage.int64_ext",
+   "type": "int64",
+   "label": "singular",
+   "presence": "explicit",
+   "extends": "cel.expr.conformance.proto2.TestAllTypes",
+   "jsonName": "[cel.expr.conformance.proto2.Proto2ExtensionScopedMessage.int64_ext]"
+  },
+  {
+   "name": "cel.expr.conformance.proto2.Proto2ExtensionScopedMessage.message_scoped_nested_ext",
+   "type": "cel.expr.conformance.proto2.TestAllTypes",
+   "label": "singular",
+   "presence": "explicit",
+   "extends": "cel.expr.conformance.proto2.TestAllTypes",
+   "jsonName": "[cel.expr.conformance.proto2.Proto2ExtensionScopedMessage.message_scoped_nested_ext]"
+  },
+  {
+   "name": "cel.expr.conformance.proto2.Proto2ExtensionScopedMessage.nested_enum_ext",
+   "type": "cel.expr.conformance.proto2.TestAllTypes.NestedEnum",
+   "label": "singular",
+   "presence": "explicit",
+   "extends": "cel.expr.conformance.proto2.TestAllTypes",
+   "jsonName": "[cel.expr.conformance.proto2.Proto2ExtensionScopedMessage.nested_enum_ext]"
+  },
+  {
+   "name": "cel.expr.conformance.proto2.Proto2ExtensionScopedMessage.message_scoped_repeated_test_all_types",
+   "type": "cel.expr.conformance.proto2.TestAllTypes",
+   "label": "repeated",
+   "presence": "implicit",
+   "extends": "cel.expr.conformance.proto2.TestAllTypes",
+   "jsonName": "[cel.expr.conformance.proto2.Proto2ExtensionScopedMessage.message_scoped_repeated_test_all_types]"
+  }
+ ],
+ "packed": [
+  {
+   "typeUrl": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+   "bytes": "CJYB",
+   "fields": {
+    "single_int32": 150
+   }
+  },
+  {
+   "typeUrl": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+   "bytes": "EK72/////////wFyBDEyMzQ=",
+   "fields": {
+    "single_int64": -1234,
+    "single_string": "1234"
+   }
+  },
+  {
+   "typeUrl": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+   "bytes": "YQAAAAAASJPAcgQxMjM0",
+   "fields": {
+    "single_double": -1234,
+    "single_string": "1234"
+   }
+  },
+  {
+   "typeUrl": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+   "bytes": "cgQxMjM0EK72/////////wE=",
+   "fields": {
+    "single_int64": -1234,
+    "single_string": "1234"
+   }
+  },
+  {
+   "typeUrl": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+   "bytes": "ogYTEhEQrvb/////////AXIEMTIzNA==",
+   "fields": {
+    "single_any": {
+     "value": "EK72/////////wFyBDEyMzQ="
+    }
+   }
+  },
+  {
+   "typeUrl": "type.googleapis.com/cel.expr.conformance.proto2.TestAllTypes",
+   "bytes": "ogYTEhFyBDEyMzQQrvb/////////AQ==",
+   "fields": {
+    "single_any": {
+     "value": "cgQxMjM0EK72/////////wE="
+    }
+   }
+  }
+ ]
+}

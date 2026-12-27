@@ -51,6 +51,7 @@ CELLibraryTest >> testAllExtensionsAreFound [
 			CELMathLibrary.
 			CELNetworkLibrary.
 			CELOptionalLibrary.
+			CELProtobufLibrary.
 			CELRegexLibrary.
 			CELSetsLibrary.
 			CELStringsLibrary }

@@ -10,4 +10,28 @@ To make them again, clone the suite at that commit, and the [specification](http
 go run ./suite-json <cel-conformance> <cel-spec> ../conformance
 ```
 
-`CELConformanceTest` and `CELTypeSignaturesTest`, in the package `CEL-Tests`, run them. [`docs/conformance.md`](../docs/conformance.md) lists the tests that are left out, with the reason.
+`CELConformanceTest` and `CELTypeSignaturesTest`, in the package `CEL-Tests`, run them. [`docs/conformance.md`](../docs/conformance.md) says what is compared, and which one is left out.
+
+## The messages of the suite
+
+[`schemas/test_all_types.json`](schemas/test_all_types.json) holds the messages and enumerations that the suite defines in its `.proto` files, at the same commit: names, types, labels, presence and defaults. So the tests need no reader of `.proto` files. The field `packed` has each `google.protobuf.Any` that a test writes as bytes, with what is in it. So they need no reader of bytes either.
+
+To make it again, run this in `tools/`:
+
+```bash
+go run ./schema-json -packed ../conformance <cel-conformance>/proto ../conformance/schemas/test_all_types.json \
+  cel/expr/conformance/proto2/test_all_types.proto \
+  cel/expr/conformance/proto2/test_all_types_extensions.proto \
+  cel/expr/conformance/proto3/test_all_types.proto
+```
+
+It holds no answers. The expected values stay in the files of the suite, which nobody changed.
+
+## The messages of the shop
+
+[`schemas/shop.json`](schemas/shop.json) has the same form. It holds the messages of [`tools/shop`](../tools/shop), which are no part of the suite. The [comparison with cel-go](cel-go/README.md) uses them to see that nothing works only for the messages of the suite. To make the file and the Go code of the messages again, run this in `tools/`:
+
+```bash
+go run ./proto-go . shop/legacy/legacy.proto shop/shop.proto
+go run ./schema-json . ../conformance/schemas/shop.json shop/legacy/legacy.proto shop/shop.proto
+```
