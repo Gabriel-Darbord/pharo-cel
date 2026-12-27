@@ -16,6 +16,14 @@ Class {
 	#tag : 'Evaluation'
 }
 
+{ #category : 'class initialization' }
+CEL class >> codeChanged: anAnnouncement [
+	"A method of this package changed, or one of a library of the program. This is so when a new version is loaded, too."
+
+	((anAnnouncement affectsMethodsDefinedInPackage: self package) or: [
+		 anAnnouncement methodClass instanceSide includesBehavior: CELLibrary ]) ifTrue: [ self reset ]
+]
+
 { #category : 'evaluating' }
 CEL class >> evaluate: aString [
 
@@ -31,4 +39,35 @@ CEL class >> evaluate: aString with: aDictionary [
 	bindings := aDictionary asDictionary.
 	bindings keysDo: [ :name | environment variable: name type: CELType dyn ].
 	^ (environment compileUnchecked: aString) valueWith: bindings
+]
+
+{ #category : 'class initialization' }
+CEL class >> initialize [
+	"A load of my first version finds what an older one kept. Later I hear of each change. The baseline cannot tell me: Metacello does not read it again when it loads a new version over an old one."
+
+	| announcer |
+	announcer := self class codeChangeAnnouncer.
+	announcer unsubscribe: self.
+	#( MethodAdded MethodModified MethodRemoved ) do: [ :each |
+		announcer weak when: (self environment at: each) send: #codeChanged: to: self ].
+	self reset
+]
+
+{ #category : 'class initialization' }
+CEL class >> reset [
+	"Forget what the classes of this package made once and keep for all rules. I do it when their code changes, because the code of a new version can need something else than what the old one kept. An environment and a rule stay as they are, so make those of an old version again."
+
+	<script>
+	CELEnvironment forgetTypeConstants.
+	{
+		CELDurationFormat.
+		CELFormatter.
+		CELInterruption.
+		CELLibrary.
+		CELMessageType.
+		CELOperatorNode.
+		CELRegexCaseFolding.
+		CELRegexCharacterSet.
+		CELScanner.
+		CELTimeZone } do: [ :class | class reset ]
 ]

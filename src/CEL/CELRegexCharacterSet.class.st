@@ -79,6 +79,13 @@ CELRegexCharacterSet class >> ranges: aString [
 	^ set
 ]
 
+{ #category : 'class initialization' }
+CELRegexCharacterSet class >> reset [
+	"See CEL class>>#reset."
+
+	namedSets := nil
+]
+
 { #category : 'accessing' }
 CELRegexCharacterSet class >> spaces [
 	"What `\s` stands for. The vertical tab is not in it, as in RE2."

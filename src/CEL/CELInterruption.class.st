@@ -36,6 +36,14 @@ CELInterruption class >> errorsOfValues [
 	^ errorsOfValues ifNil: [ errorsOfValues := self - CELLimitExceeded ]
 ]
 
+{ #category : 'class initialization' }
+CELInterruption class >> reset [
+	"See CEL class>>#reset."
+
+	errorsOfTheProgram := nil.
+	errorsOfValues := nil
+]
+
 { #category : 'accessing' }
 CELInterruption >> result [
 

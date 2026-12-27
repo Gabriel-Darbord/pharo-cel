@@ -73,7 +73,7 @@ TextLibrary >> shout: aString
 	^ aString asUppercase , '!'
 ```
 
-These methods work on the values of CEL, not on objects of Pharo, so they are faster. The comment of `CELLibrary` says what they get and what they answer. Send `CELLibrary reset` after you change a method in the image.
+These methods work on the values of CEL, not on objects of Pharo, so they are faster. The comment of `CELLibrary` says what they get and what they answer. After you change a method in the image, or load a new version of this package, make your environments and rules again: they keep the functions that they had.
 
 ## Macros
 

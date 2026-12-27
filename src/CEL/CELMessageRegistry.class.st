@@ -23,7 +23,8 @@ Class {
 		'schemas',
 		'types',
 		'unpackers',
-		'kinds'
+		'kinds',
+		'lastFound'
 	],
 	#category : 'CEL-Protobuf',
 	#package : 'CEL',
@@ -246,9 +247,17 @@ CELMessageRegistry >> signalDeclared: aName [
 
 { #category : 'accessing' }
 CELMessageRegistry >> typeNamed: aName [
-	"Answer a CELProtobufType or nil."
+	"Answer a CELProtobufType or nil. A rule often reads many messages of one type, so I look at the last one first. Processes can share me, so its name and the type are in one object. A type never goes away."
 
-	^ types at: aName ifAbsent: [ nil ]
+	| last |
+	last := lastFound.
+	(last isNotNil and: [ last key = aName ]) ifTrue: [ ^ last value ].
+	^ types
+		  at: aName
+		  ifPresent: [ :type |
+				  lastFound := type name asString -> type.
+				  type ]
+		  ifAbsent: [ nil ]
 ]
 
 { #category : 'evaluating' }

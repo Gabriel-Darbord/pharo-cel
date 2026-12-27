@@ -30,7 +30,7 @@ Class {
 
 { #category : 'accessing' }
 CELLibrary class >> default [
-	"Answer the only instance that environments need. It reads its pragmas once: send `reset` after a change of its methods."
+	"Answer the only instance that environments need. It reads its pragmas once, and again after a change of the code: see CEL class>>#reset."
 
 	^ default ifNil: [ default := self new ]
 ]

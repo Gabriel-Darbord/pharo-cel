@@ -71,6 +71,14 @@ CELScanner class >> on: aString [
 	^ self new setSource: aString
 ]
 
+{ #category : 'class initialization' }
+CELScanner class >> reset [
+	"See CEL class>>#reset."
+
+	Escapes := nil.
+	Signs := nil
+]
+
 { #category : 'accessing - tokens' }
 CELScanner class >> signs [
 	"The longest signs come first, so that `<=` is not read as `<`."

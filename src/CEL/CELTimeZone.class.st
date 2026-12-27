@@ -124,6 +124,15 @@ CELTimeZone class >> readPlacesIn: aFolder prefix: aString into: aDictionary [
 				ifFalse: [ aDictionary at: place ifAbsentPut: [ CELTimeZoneFile on: entry reference ] ] ]
 ]
 
+{ #category : 'class initialization' }
+CELTimeZone class >> reset [
+	"See CEL class>>#reset. The folders stay, because the program can have chosen them."
+
+	aliases := nil.
+	places := nil.
+	session := nil
+]
+
 { #category : 'accessing' }
 CELTimeZone >> offsetAt: anInteger [
 	"Answer how many seconds the time of the place is before UTC. The argument is in seconds since 1970, in UTC."

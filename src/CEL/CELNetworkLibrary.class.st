@@ -25,6 +25,14 @@ CELNetworkLibrary class >> addressType [
 	^ addressType ifNil: [ addressType := CELType named: 'net.IP' ]
 ]
 
+{ #category : 'class initialization' }
+CELNetworkLibrary class >> forgetDefault [
+
+	super forgetDefault.
+	addressType := nil.
+	networkType := nil
+]
+
 { #category : 'testing' }
 CELNetworkLibrary class >> isExtra [
 

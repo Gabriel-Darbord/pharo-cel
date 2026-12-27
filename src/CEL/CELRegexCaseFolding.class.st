@@ -47,6 +47,13 @@ CELRegexCaseFolding class >> readRuns [
 	^ result
 ]
 
+{ #category : 'class initialization' }
+CELRegexCaseFolding class >> reset [
+	"See CEL class>>#reset."
+
+	others := nil
+]
+
 { #category : 'private' }
 CELRegexCaseFolding class >> runs [
 	"Each run has its first character, its last one, the step from one to the next, and what to add to get the smallest character of the group. A character that is the smallest one is in no run."

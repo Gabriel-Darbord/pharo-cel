@@ -76,6 +76,13 @@ CELDurationFormat class >> readPartFrom: aStream [
 	^ (('0' , whole , fraction) asInteger * unit / (10 raisedTo: fraction size)) truncated
 ]
 
+{ #category : 'class initialization' }
+CELDurationFormat class >> reset [
+	"See CEL class>>#reset."
+
+	units := nil
+]
+
 { #category : 'writing' }
 CELDurationFormat class >> textOf: aDuration [
 
