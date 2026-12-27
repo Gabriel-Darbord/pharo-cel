@@ -37,6 +37,13 @@ CELComparisonTest >> cases [
 	^ CELComparedCase casesIn: (CELRepository fileNamed: 'conformance/cel-go/expressions.jsonl')
 ]
 
+{ #category : 'asserting' }
+CELComparisonTest >> kindsOfDifferencesIn: aString [
+	"The text is one line of a file that `differential -messages` writes."
+
+	^ (CELComparedMessageCase differencesIn: { (CELComparedMessageCase fromJSON: aString) }) keys asArray
+]
+
 { #category : 'accessing' }
 CELComparisonTest >> messageCases [
 
@@ -65,4 +72,28 @@ CELComparisonTest >> testEveryDifferenceIsKnown [
 CELComparisonTest >> testEveryDifferenceOfMessagesIsKnown [
 
 	self assertDifferencesAreKnown: self messageCases
+]
+
+{ #category : 'tests' }
+CELComparisonTest >> testMessagesWithoutARequiredFieldAreCompared [
+	"An address needs a city. cel-go does not write a message without it, so the command does it."
+
+	| line |
+	line := '{"expr":"Address{floor: 1}","container":"shop.legacy","type":{"message_type":"shop.legacy.Address"},"value":{"object_value":{"@type":"type.googleapis.com/shop.legacy.Address"{1}}}}'.
+	self assertEmpty: (self kindsOfDifferencesIn: (line copyReplaceAll: '{1}' with: ',"floor":1')).
+	self assert: (self kindsOfDifferencesIn: (line copyReplaceAll: '{1}' with: ',"floor":2')) equals: #( 'other value' ).
+	self assert: (self kindsOfDifferencesIn: (line copyReplaceAll: '{1}' with: '')) equals: #( 'other value' ).
+	self assertEmpty: (self messageCases select: [ :case | case hasOnlyTypeOfValue ])
+]
+
+{ #category : 'tests' }
+CELComparisonTest >> testSpacesInErrorsOfProtobuf [
+	"Protobuf for Go writes a usual space after `proto:`, or one that does not break the line. This depends on the program."
+
+	| line |
+	line := '{"expr":"shop.Order{value: dyn(shop.legacy.Address{})}","container":"shop","type":{"message_type":"shop.Order"},"error":"field type conversion error for shop.Order.value value type: proto:{1}required field shop.legacy.Address.city not set"}'.
+	{
+		Character space.
+		Character nbsp } do: [ :space |
+		self assertEmpty: (self kindsOfDifferencesIn: (line copyReplaceAll: '{1}' with: space asString)) ]
 ]

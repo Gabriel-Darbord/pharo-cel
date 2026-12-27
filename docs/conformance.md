@@ -70,7 +70,7 @@ Three more things are different, and the random expressions avoid them:
 
 ### Messages of Protobuf
 
-Another 100,000 random expressions, in ten runs of 10,000, are about messages: those of the suite in proto2 and proto3, and those of a small shop that the suite does not know. For cel-go the messages are made with the Go code that Protobuf generates. Here they are `CELRecord`s. For each expression, the type, the chosen functions, the presence of the fields, and the value or the kind of the error were compared. No rule stopped with an error of the library itself.
+Another 100,000 random expressions, in ten runs of 10,000, are about messages: those of the suite in proto2 and proto3, and those of a small shop that the suite does not know. For cel-go the messages are made with the Go code that Protobuf generates. Here they are `CELRecord`s. For each expression, the type, the chosen functions, the presence of the fields, and the value or the kind of the error were compared. A message without a required field is compared too. JSON cannot hold a few values, such as an infinite number in a `google.protobuf.Value`. Of these, only the type was compared. No rule stopped with an error of the library itself.
 
 About 5% of the expressions gave a difference. `CELComparedMessageCase` sorts them. These kinds are only about messages:
 
@@ -79,7 +79,7 @@ About 5% of the expressions gave a difference. `CELComparedMessageCase` sorts th
 | Reading an `Any` that is not set: we give an error, cel-go gives `null` | 661 | An `Any` is the message in it, "or error". The suite wants an error for `Any{}`. |
 | A message with the same field twice: we refuse it, cel-go keeps the last one | 406 | "It is an error to have duplicate keys or field names." |
 | Two fields of one `oneof`: we refuse it, cel-go keeps the last one | 170 | "At most one is set." |
-| A message with two errors: the two libraries name another one | 61 | It leaves the choice open. |
+| A message with two errors: the two libraries name another one | 63 | It leaves the choice open. |
 | A field of an unknown message, such as `has({0: order}[i].id)` without `i`: we say that it is unknown, cel-go gives a value or an error | 16 | A value that needs an unknown part is unknown. |
 | `dyn(order)["id"]`: we say that the operation does not exist, cel-go reads the field | 8 | An index is for lists and maps. |
 | An `Any` in a list without the name of a type: we give an error for the list, cel-go only for the element | 3 | It leaves the time open. |

@@ -43,12 +43,12 @@ CELComparedMessageCase class >> environmentWithContainer: aString [
 
 { #category : 'accessing' }
 CELComparedMessageCase class >> kinds [
-	"What is wrong inside of a value counts more than that the field cannot have it."
+	"What is wrong inside of a value counts more than that the field cannot have it. Protobuf for Go writes one of two different spaces after `proto:`, so no text here has that space."
 
 	^ super kinds , {
 		  ('unmarshal dynamic any' -> #unknownType).
 		  ('UnmarshalNew() failed' -> #unknownType).
-		  ('proto: required field' -> #invalidArgument).
+		  ('required field' -> #invalidArgument).
 		  ('conversion error for' -> #typeMismatch).
 		  ('unsupported field type' -> #typeMismatch).
 		  ('assigning invalid message type' -> #typeMismatch).

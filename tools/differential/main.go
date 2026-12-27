@@ -27,9 +27,13 @@ import (
 
 	"cel.dev/cel-go/cel"
 	"cel.dev/cel-go/common/types"
+	"cel.dev/cel-go/common/types/ref"
+	"cel.dev/cel-go/common/types/traits"
 	"cel.dev/cel-go/ext"
+	"cel.dev/expr"
 	"google.golang.org/protobuf/encoding/protojson"
 	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/types/known/anypb"
 )
 
 type result struct {
@@ -176,16 +180,62 @@ func run(env *cel.Env, g *generator, container string) (r result) {
 	if isOptional && aboutMessages && optional.HasValue() {
 		value, isOptional, r.Optional = optional.GetValue(), false, true
 	}
-	asProto, err := cel.ValueAsAlphaProto(value)
+	asProto, err := asCanonicalProto(value)
 	if err != nil || isOptional {
 		r.Text = value.Type().TypeName()
 		return r
 	}
 	if r.Value, err = marshal(asProto); err != nil {
-		// JSON has no form for a google.protobuf.Value that is infinite.
+		// JSON has no form for a google.protobuf.Value that is infinite or NaN,
+		// or for a text that is not UTF-8.
 		r.Value, r.Text = nil, value.Type().TypeName()
 	}
 	return r
+}
+
+// asCanonicalProto is cel.ValueAsProto, which has an error for a message
+// without a required field. Here such a message is written as it is.
+func asCanonicalProto(value ref.Val) (*expr.Value, error) {
+	asProto, err := cel.ValueAsProto(value)
+	if err == nil {
+		return asProto, nil
+	}
+	switch value := value.(type) {
+	case traits.Mapper:
+		entries := &expr.MapValue{}
+		for it := value.Iterator(); it.HasNext() == types.True; {
+			key := it.Next()
+			keyAsProto, err := asCanonicalProto(key)
+			if err != nil {
+				return nil, err
+			}
+			valueAsProto, err := asCanonicalProto(value.Get(key))
+			if err != nil {
+				return nil, err
+			}
+			entries.Entries = append(entries.Entries, &expr.MapValue_Entry{Key: keyAsProto, Value: valueAsProto})
+		}
+		return &expr.Value{Kind: &expr.Value_MapValue{MapValue: entries}}, nil
+	case traits.Lister:
+		elements := &expr.ListValue{}
+		for it := value.Iterator(); it.HasNext() == types.True; {
+			element, err := asCanonicalProto(it.Next())
+			if err != nil {
+				return nil, err
+			}
+			elements.Values = append(elements.Values, element)
+		}
+		return &expr.Value{Kind: &expr.Value_ListValue{ListValue: elements}}, nil
+	}
+	message, isMessage := value.Value().(proto.Message)
+	if !isMessage {
+		return nil, err
+	}
+	packed := &anypb.Any{}
+	if err := anypb.MarshalFrom(packed, message, proto.MarshalOptions{AllowPartial: true}); err != nil {
+		return nil, err
+	}
+	return &expr.Value{Kind: &expr.Value_ObjectValue{ObjectValue: packed}}, nil
 }
 
 func evaluate(env *cel.Env, text string) (any, error) {

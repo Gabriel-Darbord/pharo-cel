@@ -211,6 +211,13 @@ CELComparedCase >> expression [
 ]
 
 { #category : 'testing' }
+CELComparedCase >> hasOnlyTypeOfValue [
+	"Whether the file has only the name of the type of the value, because JSON has no form for it."
+
+	^ json includesKey: 'text'
+]
+
+{ #category : 'testing' }
 CELComparedCase >> hasTime [
 
 	^ #( 'timestamp(' 'duration(' 'dur' 'at' ) anySatisfy: [ :each | self expression includesSubstring: each ]
