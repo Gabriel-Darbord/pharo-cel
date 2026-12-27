@@ -49,6 +49,13 @@ CELFormatter class >> maximumPrecision [
 	^ 100
 ]
 
+{ #category : 'class initialization' }
+CELFormatter class >> reset [
+	"See CEL class>>#reset."
+
+	conversions := nil
+]
+
 { #category : 'errors' }
 CELFormatter >> conversion: aCharacter cannotTake: aValue [
 
