@@ -34,7 +34,15 @@ A rule of a stranger can hold a pattern of a stranger. With an engine that tries
 | A binding to PCRE2 | It needs a native library, and tries one way after the other too. |
 | The engine of [pharo-jsonpath](https://github.com/Gabriel-Darbord/pharo-jsonpath) | It takes linear time, but RFC 9485 is a small language: no `\d`, no `^`, no groups to extract. |
 
-This one follows all ways at the same time. `(a+)+b` on 100,000 characters takes a few milliseconds. It was compared with the package `regexp` of Go on 30,000 random patterns. The results are the same, except for patterns near the limits of size, which are not the same.
+[pharo-linear-regex](https://github.com/Gabriel-Darbord/pharo-linear-regex) came later. It takes linear time too, and knows more syntax, such as `\p{Greek}`. All of CEL was tried on it in Pharo 14, at the commit `b402df4`, and this library kept its own engine:
+
+- **What is better there.** It searches a text of 100,000 characters about four times faster, and finds the groups of `(a+)+b` in it about a hundred times faster.
+- **What is worse there.** A rule reads most patterns once, on a short text. To read a pattern took 6 to 38 times longer. A pattern with `\p{L}` took three to six times the memory, while smaller patterns took about the same or less. CEL took longer to load, and today it needs nothing but Pharo.
+- **What would be lost.** The cost of a rule must say how long it runs, also when each pattern is a new one. A rule with 100,000 different patterns, such as `\pL` and a number, ran for 18 seconds before its limit stopped it. With this engine it is less than one second.
+
+The question is open again when that engine reads a short pattern as fast as this one, and can say how large a pattern gets before it builds it.
+
+The engine of this library follows all ways at the same time. `(a+)+b` on 100,000 characters takes a few milliseconds. It was compared with the package `regexp` of Go on 30,000 random patterns. The results are the same, except for patterns near the limits of size, which are not the same.
 
 You can use it without CEL:
 
