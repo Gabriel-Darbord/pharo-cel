@@ -220,3 +220,12 @@ CELFieldDefinition >> writer: aSelectorOrBlock [
 
 	writer := aSelectorOrBlock
 ]
+
+{ #category : 'accessing' }
+CELFieldDefinition >> writerBlock [
+	"My writer as a block. In Pharo 13 a selector does not understand `value:value:`."
+
+	^ writer isSymbol
+		  ifTrue: [ [ :object :value | object perform: writer with: value ] ]
+		  ifFalse: [ writer ]
+]

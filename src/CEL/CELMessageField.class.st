@@ -188,7 +188,7 @@ CELMessageField >> setDefinition: aDefinition kind: aKind [
 	jsonName := aDefinition jsonName.
 	reader := aDefinition reader.
 	tester := aDefinition tester.
-	writer := aDefinition writer.
+	writer := aDefinition writerBlock.
 	siblings := #(  )
 ]
 
