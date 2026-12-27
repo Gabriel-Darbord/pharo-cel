@@ -492,6 +492,13 @@ CELEnvironment >> unpack: anAny in: aRun [
 	^ messages unpack: anAny in: aRun
 ]
 
+{ #category : 'evaluating' }
+CELEnvironment >> valueOf: anObject in: anAny in: aRun [
+	"Answer the value of CEL for an object that the application put into a CELAny, or a CELFailure."
+
+	^ messages valueOf: anObject in: anAny in: aRun
+]
+
 { #category : 'declaring' }
 CELEnvironment >> variable: aName type: aType [
 	"The type is a CELType or a text such as `map<string, int>`."

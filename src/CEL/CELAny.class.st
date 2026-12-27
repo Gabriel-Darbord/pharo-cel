@@ -11,10 +11,12 @@ rule := CELEnvironment new
 	        schema: schema;
 	        variable: 'note' type: 'google.protobuf.Any';
 	        compile: 'note.text'.
-rule valueWith: { 'note' -> (CELAny typeUrl: 'type.googleapis.com/shop.Note' bytes: 'hello' utf8Encoded) } ""'hello'""
+rule valueWith: { 'note' -> (CELAny typeUrl: 'type.googleapis.com/shop.Note' bytes: 'hello' utf8Encoded) }. ""'hello'""
+held := CELAny holding: (CELRecord type: 'shop.Note' fields: { 'text' -> 'hi' }) named: 'shop.Note'.
+rule valueWith: { 'note' -> held } ""'hi'""
 ```
 
-If a rule or the application already has the message, I hold it without bytes.
+If a rule or the application already has the message, I hold it without bytes. The application gives it in the same forms as the block does.
 "
 Class {
 	#name : 'CELAny',
@@ -31,7 +33,7 @@ Class {
 
 { #category : 'instance creation' }
 CELAny class >> holding: aValue named: aTypeName [
-	"A value of CEL that needs no bytes."
+	"The message itself, so nobody has to read bytes. The application can give what it gives for a message anywhere else, such as a CELRecord."
 
 	^ self new setTypeUrl: 'type.googleapis.com/' , aTypeName value: aValue
 ]
@@ -74,14 +76,21 @@ CELAny class >> typeUrl: aString bytes: aByteArray [
 
 { #category : 'values' }
 CELAny >> asCELAnyIn: aRun [
+	"What the application put into me can be an object of its own, so it becomes a value of CEL. Bytes are read only if a rule needs the message."
 
-	^ self
+	| held |
+	bytes ifNotNil: [ ^ self ].
+	held := self asCELValueIn: aRun.
+	^ held isCELValue
+		  ifTrue: [ self class holding: held named: self typeName ]
+		  ifFalse: [ held ]
 ]
 
 { #category : 'values' }
 CELAny >> asCELValueIn: aRun [
+	"I come from the application. What a rule packs is a value of CEL already, and `unpackedIn:` answers it."
 
-	^ self unpackedIn: aRun
+	^ bytes ifNil: [ aRun environment valueOf: value in: self in: aRun ] ifNotNil: [ self unpackedIn: aRun ]
 ]
 
 { #category : 'converting' }

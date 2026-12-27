@@ -175,6 +175,13 @@ rule valueWith: { 'box' -> (CELAny typeUrl: 'type.googleapis.com/shop.Order.Line
 
 Here the bytes are only a text. In your program, the block calls your Protobuf library. It is called only when a rule reads the message, and it answers `nil` for a type that it does not know.
 
+If your program already has the message, it needs no bytes and no block:
+
+```smalltalk
+line := CELRecord type: 'shop.Order.Line' fields: { 'name' -> 'tea' }.
+rule valueWith: { 'box' -> (CELAny holding: line named: 'shop.Order.Line') }. "true"
+```
+
 ## Extensions
 
 An extension is a field that somebody else adds to a message of proto2. Its name is the full one.

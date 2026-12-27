@@ -103,6 +103,20 @@ CELAnyTest >> testEveryReadingCosts [
 ]
 
 { #category : 'tests' }
+CELAnyTest >> testMessageOfTheApplicationWithoutBytes [
+	"What the application holds in a CELAny is converted like any other value of it, and nobody is asked to read bytes."
+
+	| held |
+	held := CELAny holding: (CELRecord type: 'shop.Note' fields: { ('text' -> 'hi') }) named: 'shop.Note'.
+	self assert: (self resultOf: '[any.text, box.any.text, box.list[0].text]' with: held) equals: #( 'hi' 'hi' 'hi' ).
+	self assert: (self resultOf: 'type(any) == Note && type(box.any) == Note' with: held).
+	self assert: (self resultOf: 'any == Note{text: "hi"} && box == Box{any: Note{text: "hi"}, list: [any]}' with: held).
+	self assertEmpty: asked.
+	self assert:
+		(self resultOf: 'type(any) == uint && type(box.any) == uint' with: (CELAny holding: 3 named: 'google.protobuf.UInt64Value'))
+]
+
+{ #category : 'tests' }
 CELAnyTest >> testNothingIsReadWithoutNeed [
 	"To ask whether the field is set, or to compare the same bytes, needs no message."
 
@@ -152,4 +166,14 @@ CELAnyTest >> testWrongAnswerOfTheBlock [
 	"The block answered a text for a `shop.Box`."
 
 	self assert: (self resultOf: 'any' with: (CELAny typeUrl: 'x/shop.Box' bytes: #[  ])) kind equals: #typeMismatch
+]
+
+{ #category : 'tests' }
+CELAnyTest >> testWrongMessageOfTheApplicationWithoutBytes [
+
+	| box |
+	box := CELRecord type: 'shop.Box' fields: #(  ).
+	#( 'any' 'box.any' ) do: [ :rule |
+			self assert: (self resultOf: rule with: (CELAny holding: box named: 'shop.Note')) kind equals: #typeMismatch.
+			self assert: (self resultOf: rule with: (CELAny holding: box named: 'shop.Color')) kind equals: #unknownType ]
 ]

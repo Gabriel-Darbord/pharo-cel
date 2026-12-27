@@ -253,16 +253,26 @@ CELMessageRegistry >> typeNamed: aName [
 
 { #category : 'evaluating' }
 CELMessageRegistry >> unpack: anAny in: aRun [
-	"Ask the blocks of the schemas in turn. What they answer must be a message of the type that the CELAny names, and my environment must know the type."
+	"Ask the blocks of the schemas in turn."
 
-	| object kind |
-	kind := self kindNamed: anAny typeName.
-	kind ifNil: [ ^ CELFailure unknownType: anAny typeName ].
+	| object |
+	(self kindNamed: anAny typeName) ifNil: [ ^ CELFailure unknownType: anAny typeName ].
 	object := self objectIn: anAny.
 	object ifNil: [
 		^ CELFailure kind: #unknownType message: ('Nothing can read the "{1}" in "google.protobuf.Any"' format: { anAny typeName }) ].
-	object isCELValue ifFalse: [ ^ object ].
-	object := kind valueFromProgram: object named: 'The message in "google.protobuf.Any"' in: aRun.
+	^ object isCELValue
+		  ifTrue: [ self valueOf: object in: anAny in: aRun ]
+		  ifFalse: [ object ]
+]
+
+{ #category : 'evaluating' }
+CELMessageRegistry >> valueOf: anObject in: anAny in: aRun [
+	"The object of the application must be a message of the type that the CELAny names, and my environment must know the type."
+
+	| kind object |
+	kind := self kindNamed: anAny typeName.
+	kind ifNil: [ ^ CELFailure unknownType: anAny typeName ].
+	object := kind valueFromProgram: anObject named: 'The message in "google.protobuf.Any"' in: aRun.
 	^ object isCELValue
 		  ifTrue: [ kind read: object in: aRun ]
 		  ifFalse: [ object ]
