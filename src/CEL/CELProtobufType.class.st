@@ -21,7 +21,8 @@ Class {
 		'orderedFields',
 		'emptyMessage',
 		'hasRequiredFields',
-		'isRecursive'
+		'isRecursive',
+		'fewNames'
 	],
 	#category : 'CEL-Protobuf',
 	#package : 'CEL',
@@ -103,6 +104,14 @@ CELProtobufType >> forgetReachableTypes [
 ]
 
 { #category : 'testing' }
+CELProtobufType >> hasFieldNamed: aName [
+
+	fewNames ifNil: [ ^ fields includesKey: aName ].
+	1 to: fewNames size do: [ :index | (fewNames at: index) = aName ifTrue: [ ^ true ] ].
+	^ false
+]
+
+{ #category : 'testing' }
 CELProtobufType >> hasRequiredFields [
 	"Whether a message of mine, or one inside of it, can miss a field that must be there."
 
@@ -159,7 +168,7 @@ CELProtobufType >> jsonOf: aMessage in: aRun [
 CELProtobufType >> messageFor: aRecord in: aRun [
 	"Answer the message for a CELRecord with my name, or a CELFailure if it has something that I do not know. I look at no more names than I have fields, so this takes no time that a rule can choose."
 
-	aRecord fields keysDo: [ :key | (fields includesKey: key) ifFalse: [ ^ CELFailure noField: key in: self ] ].
+	aRecord fields keysDo: [ :key | (self hasFieldNamed: key) ifFalse: [ ^ CELFailure noField: key in: self ] ].
 	^ CELRecordMessage on: aRecord type: self
 ]
 
@@ -205,9 +214,11 @@ CELProtobufType >> setDefinition: aDefinition [
 
 { #category : 'initialization' }
 CELProtobufType >> setFields: aCollection [
+	"Most messages have few fields. To compare a name with each of them is faster than to look for it in a dictionary."
 
 	orderedFields := aCollection asArray.
-	fields := (orderedFields collect: [ :field | field name -> field ]) asDictionary
+	fields := (orderedFields collect: [ :field | field name -> field ]) asDictionary.
+	fewNames := orderedFields size > 8 ifFalse: [ orderedFields collect: [ :field | field name asString ] ]
 ]
 
 { #category : 'estimating' }

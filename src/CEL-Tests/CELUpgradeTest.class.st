@@ -87,9 +87,9 @@ CELUpgradeTest >> testResetForgetsEverything [
 
 	self keptVariables do: [ :each | self write: self to: each ].
 	[
-		CEL reset.
-		self keptVariables do: [ :each | self assert: (self valueOf: each) isNil description: each printString , ' was kept' ].
-		CELLibrary allSubclasses do: [ :class | self assert: (class instVarNamed: 'default') isNil ] ] ensure: [
+	CEL reset.
+	self assertEmpty: (self keptVariables reject: [ :each | (self valueOf: each) isNil ]).
+	CELLibrary allSubclasses do: [ :class | self assert: (class instVarNamed: 'default') isNil ] ] ensure: [
 		self keptVariables do: [ :each | self write: nil to: each ] ]
 ]
 

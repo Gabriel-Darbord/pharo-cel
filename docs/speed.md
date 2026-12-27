@@ -21,17 +21,17 @@ The same rules and people, but `user` is now a [message](protobuf.md). The first
 
 | Rule | Declared objects | Objects as messages | Records |
 | --- | --- | --- | --- |
-| `user.age >= 18` | 53 ms, 1.5 kB | 61 ms, 1.5 kB | 136 ms, 2.2 kB |
-| `user.age >= 18 && user.roles.exists(r, r == "editor")` | 80 ms, 1.6 kB | 108 ms, 2.2 kB | 183 ms, 2.8 kB |
-| `user.age * 2 + 1 > 30 \|\| user.nickname.startsWith("x")` | 83 ms, 1.5 kB | 96 ms, 1.7 kB | 176 ms, 2.7 kB |
-| `user.name.matches("^P[0-9]+ .*$")` | 147 ms, 3.4 kB | 158 ms, 3.7 kB | 203 ms, 4.3 kB |
-| `user.age > 3 ? user.roles.map(r, r + "!").size() > 1 : false` | 128 ms, 1.8 kB | 167 ms, 2.6 kB | 231 ms, 3.2 kB |
-| `has(user.nickname) && user.age != 0` | – | 102 ms, 2.5 kB | 168 ms, 3.1 kB |
-| `shop.Person{name: user.name, age: user.age + 1}` | – | 284 ms, 7.5 kB | 345 ms, 6.8 kB |
-| `user == shop.Person{…}`, with all four fields | – | 665 ms, 13.3 kB | 728 ms, 13.6 kB |
+| `user.age >= 18` | 53 ms, 1.6 kB | 61 ms, 1.6 kB | 98 ms, 2.3 kB |
+| `user.age >= 18 && user.roles.exists(r, r == "editor")` | 80 ms, 1.7 kB | 104 ms, 2.3 kB | 142 ms, 2.9 kB |
+| `user.age * 2 + 1 > 30 \|\| user.nickname.startsWith("x")` | 79 ms, 1.6 kB | 93 ms, 1.8 kB | 143 ms, 2.9 kB |
+| `user.name.matches("^P[0-9]+ .*$")` | 117 ms, 3.5 kB | 133 ms, 3.7 kB | 166 ms, 4.3 kB |
+| `user.age > 3 ? user.roles.map(r, r + "!").size() > 1 : false` | 115 ms, 1.9 kB | 146 ms, 2.7 kB | 202 ms, 3.3 kB |
+| `has(user.nickname) && user.age != 0` | – | 105 ms, 2.6 kB | 152 ms, 3.2 kB |
+| `shop.Person{name: user.name, age: user.age + 1}` | – | 302 ms, 7.6 kB | 343 ms, 6.9 kB |
+| `user == shop.Person{…}`, with all four fields | – | 642 ms, 13.4 kB | 743 ms, 13.7 kB |
 
 - An object as a message takes about a third more time at most than a declared object, because each value is compared with the type of its field.
-- A record takes about one microsecond more, because the names of its fields are checked first.
+- A record takes about half a microsecond more, because the names of its fields are checked first. With more fields it takes longer.
 - The memory is mostly garbage of the evaluation. Nothing stays after it.
 
 ## How a rule runs

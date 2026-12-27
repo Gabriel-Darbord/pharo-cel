@@ -276,6 +276,27 @@ CELProtobufTest >> testPresenceOfMessages [
 ]
 
 { #category : 'tests' }
+CELProtobufTest >> testRecordsOfSmallAndLargeMessages [
+	"A message with few fields looks for a name in another way than one with many."
+
+	#( 0 1 8 9 20 ) do: [ :size |
+			| names rule fields |
+			names := (1 to: size) collect: [ :index | 'field' , index printString ].
+			rule := (CELEnvironment new schema: (CELProtobufSchema new
+					          message: 'test.Sized' do: [ :message | names do: [ :name | message field: name type: 'int32' ] ];
+					          yourself))
+				        variable: 'm' type: 'test.Sized';
+				        compile: 'm == m'.
+			fields := (names collect: [ :name | name copy -> 1 ]) asDictionary.
+			self assert: (rule valueWith: { 'm' -> (CELRecord type: 'test.Sized' fields: fields) }).
+			fields at: 'fielt1' put: 1.
+			self
+				should: [ rule valueWith: { 'm' -> (CELRecord type: 'test.Sized' fields: fields) } ]
+				raise: CELEvaluationError
+				withExceptionDo: [ :error | self assert: error kind equals: #noSuchField ] ]
+]
+
+{ #category : 'tests' }
 CELProtobufTest >> testRequiredField [
 	"It can be read, but Protobuf cannot write the message."
 

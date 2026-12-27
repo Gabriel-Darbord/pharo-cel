@@ -48,8 +48,8 @@ CEL class >> initialize [
 	| announcer |
 	announcer := self class codeChangeAnnouncer.
 	announcer unsubscribe: self.
-	#( MethodAdded MethodModified MethodRemoved ) do: [ :name |
-		announcer weak when: (self environment at: name) send: #codeChanged: to: self ].
+	#( MethodAdded MethodModified MethodRemoved ) do: [ :each |
+		announcer weak when: (self environment at: each) send: #codeChanged: to: self ].
 	self reset
 ]
 

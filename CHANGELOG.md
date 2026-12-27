@@ -16,6 +16,10 @@
 - **The Protobuf messages that stand for values**, such as `Int64Value` and `Struct`.
 - **Messages of Protobuf.** A `CELProtobufSchema` says which messages and enumerations there are, and how to read them. Rules read, write and compare messages of proto2 and proto3, with presence, defaults, `oneof`, maps, extensions and `google.protobuf.Any`. The messages are objects of your classes, or `CELRecord`s. The types stay in their environment.
 
+### Changed
+
+- **A rule reads a `CELRecord` faster.** The names of its fields are checked in less time.
+
 ### Fixed
 
 - **A new version that is loaded over an old one works at once.** What the old version kept for all rules, such as the functions of the libraries, is made again. `CELLibrary reset` is not needed any more, also after a method of a library is changed.
